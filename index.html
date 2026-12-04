@@ -3674,12 +3674,38 @@ F({ id: "psychostim", nom: "Psychostimulants (TDAH)", spe: "psy", sous: "Inhibit
    phytothérapie. Puis tables de correspondance et réflexes. */
 
 /* ================= Endocrinologie ================= */
-F({ id: "insulines", nom: "Insulines", spe: "endocrino", sous: "Hormone hypoglycémiante", drugs: ["insuline-glargine", "insuline-asparte"],
+SRC.hasInsuline = { label: "HAS · DT2, initiation de l’insuline basale (R.87)", url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/strategie_therapeutique_du_patient_vivant_avec_un_diabete_de_type_2_-_recommandations.pdf#page=25" };
+SRC.adaInsuline = { label: "ADA 2026 · DT1, insulinothérapie basal-bolus", url: "https://doi.org/10.2337/dc26-S009" };
+SRC.ansmMethotrexateHebdo = { label: "ANSM · Méthotrexate oral hebdomadaire", url: "https://ansm.sante.fr/uploads/2024/11/15/marr-methotrexate-brochure-clean.pdf" };
+
+CARDS.push(
+  { id: "reflexe-ordo-simvastatine-macrolide", miniOrdo: true, notion: "cyp3a4-statine", drug: "simvastatine",
+    recto: "Traitement habituel : simvastatine 40 mg le soir. Nouvelle ordonnance : clarithromycine 500 mg matin et soir pendant 7 jours. Que fais-tu avant de délivrer ?",
+    cle: "**Contacter le prescripteur avant la délivrance** : association contre-indiquée.",
+    points: [["Risque", "La clarithromycine inhibe le CYP3A4, ce qui augmente l’exposition à la simvastatine et le risque de rhabdomyolyse."], ["Conduite", "Faire valider une alternative à la clarithromycine ou, si elle est indispensable, l’interruption temporaire de la simvastatine."]], sources: ["clari"] },
+  { id: "reflexe-ordo-methotrexate-quotidien", miniOrdo: true, notion: "dose-calcul",
+    recto: "Polyarthrite rhumatoïde. Ordonnance : méthotrexate oral 10 mg, un comprimé tous les matins. Quelle est ta priorité au comptoir ?",
+    cle: "**Suspendre la délivrance et clarifier avec le prescripteur** : la prise est hebdomadaire dans cette indication.",
+    points: [["Risque", "La prise quotidienne expose à un surdosage grave. Demander si des doses quotidiennes ont déjà été prises et, si oui, organiser une évaluation médicale urgente."], ["Après correction", "Inscrire le jour de prise sur la boîte et demander au patient de reformuler."]], sources: ["ansmMethotrexateHebdo"] },
+  { id: "reflexe-ordo-basale-dt2", miniOrdo: true, notion: "insuline", drug: "insuline-glargine",
+    recto: "DT2, adulte de 80 kg. Première ordonnance de glargine U100 : 8 unités le soir. Quel repère permet de situer la dose et quelle glycémie guide l’adaptation ?",
+    cle: "**8 unités/j = 0,1 unité/kg/j**, repère HAS de départ en ambulatoire.",
+    points: [["Adaptation", "Vérifier l’objectif de glycémie au réveil, le protocole de titration et la conduite à tenir en cas d’hypoglycémie."]], sources: ["hasInsuline"] },
+  { id: "repere-insuline-dt1-basal-bolus", notion: "insuline", drug: "insuline-asparte",
+    recto: "Chez l’adulte avec un DT1 métaboliquement stable, quelle dose totale initiale et quelle répartition pour un schéma basal-bolus ?",
+    cle: "**Environ 0,5 unité/kg/j au total**, moitié basale et moitié prandiale.",
+    points: [["Bolus", "Répartir la part prandiale sur la journée selon les glucides, la glycémie et le protocole de correction."]], sources: ["adaInsuline"] }
+);
+
+F({ id: "insulines", nom: "Insulines", spe: "endocrino", sous: "Hormone hypoglycémiante", drugs: ["insuline-glargine", "insuline-asparte"], src: ["hasInsuline", "adaInsuline"],
   mols: [["Analogues rapides (prandiaux)"], ["Insuline asparte", "NovoRapid ; Fiasp (plus rapide)"], ["Insuline lispro", "Humalog ; Lyumjev (plus rapide)"], ["Insuline glulisine", "Apidra"], ["Insulines humaines"], ["Insuline humaine rapide", "Actrapid, Umuline Rapide"], ["Insuline NPH (intermédiaire)", "Insulatard, Umuline NPH"], ["Analogues lents (basaux)"], ["Insuline glargine U100", "Lantus ; Abasaglar (biosimilaire)"], ["Insuline glargine U300", "Toujeo"], ["Insuline dégludec", "Tresiba"], ["Insuline détémir", "Levemir (arrêt de commercialisation à vérifier)"], ["Mélanges"], ["Biphasiques", "NovoMix 30, Humalog Mix 25 et 50, Umuline Profil 30"]],
   refl: ["Hypoglycémie : **15 g de sucre** (3 morceaux, 1 verre de jus), contrôle à 15 minutes, puis collation. Inconscience : **glucagon** (Baqsimi nasal, Glucagen) et 15.", "Stylo **en cours** : température ambiante (4 semaines en général) ; stylos neufs au **réfrigérateur**, jamais congelés.", "Toujours **la même zone** au même moment de la journée, mais en changeant de point : pas d'injection dans une lipodystrophie."],
   meca: ["Insuline → récepteur → captation du **glucose** (muscle, tissu adipeux) ↑, production hépatique de glucose ↓ → **glycémie ↓**", "Schéma **basal-bolus** : une basale (lente) couvre les besoins de fond, des bolus (rapides) couvrent les repas", "Le profil (délai, pic, durée) dépend de la **forme** de l'insuline"],
   ind: ["Diabète de type 1", "Diabète de type 2 après échec ou contre-indication des autres traitements", "Diabète gestationnel non équilibré par le régime"],
-  poso: [["Analogues rapides", "Selon glycémie et glucides du repas (insulinothérapie fonctionnelle)", "**0 à 15 min avant** le repas (Fiasp : jusqu'à 20 min après)", "SC, IV"], ["Insuline humaine rapide", "Selon glycémie", "**15 à 30 min avant** le repas", "SC, IV"], ["NPH", "Selon glycémie", "1 à 2×/j", "SC"], ["Glargine U100", "Dose initiale souvent 0,2 UI/kg (type 2 : 10 UI), titration", "**1×/j à heure fixe**", "SC"], ["Glargine U300", "Doses souvent **10-20 % plus élevées** que la U100", "1×/j", "SC"], ["Dégludec", "Selon glycémie", "1×/j, **horaire souple** (8 heures d'écart au minimum)", "SC"]],
+  poso: [
+    ["DT2 — initiation d’une basale", "**0,1 unité/kg/j** en général en ambulatoire (HAS). Exemple : **7 unités/j à 70 kg**.", "1 injection/j. Selon la glycémie au réveil et le protocole prescrit, ajustement en général de 1 à 2 unités tous les 3 jours", "SC"],
+    ["DT1 — initiation basal-bolus", "**Environ 0,5 unité/kg/j au total** chez l’adulte métaboliquement stable. Exemple à 70 kg : **35 unités/j au total**. Besoins initiaux usuels : 0,2 à 0,6 unité/kg/j.", "Environ 50 % en basale, 50 % en rapide répartie sur les repas", "SC"],
+    ["Analogues rapides", "Bolus adapté aux glucides, à la glycémie préprandiale et au protocole de correction", "**0 à 15 min avant** le repas (Fiasp : jusqu'à 20 min après)", "SC, IV"], ["Insuline humaine rapide", "Selon glycémie", "**15 à 30 min avant** le repas", "SC, IV"], ["NPH", "Selon glycémie", "1 à 2×/j", "SC"], ["Glargine U100", "Dose individualisée selon l’indication et la glycémie à jeun", "**1×/j à heure fixe**", "SC"], ["Glargine U300", "Doses souvent **10-20 % plus élevées** que la U100", "1×/j", "SC"], ["Dégludec", "Selon glycémie", "1×/j, **horaire souple** (8 heures d'écart au minimum)", "SC"]],
   adm: ["Injection SC : abdomen (absorption rapide), cuisses, fesses, bras ; **rotation** des points", "Nouvelle aiguille à chaque injection ; purge de 2 unités avant", "Suspensions (NPH, mélanges) : **rouler et retourner** le stylo une dizaine de fois"],
   admS: [["Glargine U300, insulines U200", "**Jamais prélevées à la seringue** dans le stylo (concentration différente)"], ["Glargine", "Ne pas mélanger avec une autre insuline"]],
   ci: ["**Hypoglycémie**"],
@@ -9273,6 +9299,23 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   const cartesActives = () => toutesCartes().filter((c) => !store.susp[c.id]);
   const DV = () => Object.assign({}, D, { CARDS: cartesActives() });
   const verso = (c) => `<p class="cle">${fmt(c.cle)}</p>${(c.points || []).length ? `<dl class="pts">${c.points.map(([l, t]) => `<div>${l ? `<dt>${esc(l)}</dt>` : ""}<dd>${fmt(t)}</dd></div>`).join("")}</dl>` : ""}`;
+  function exempleOrdo(c) {
+    if (c.miniOrdo) return "";
+    for (const ordonnance of D.ORDOS) {
+      for (const probleme of ordonnance.problemes) {
+        if (probleme.notion !== c.notion || probleme.statut !== "verifie" ||
+            !probleme.conduite || !probleme.lignes.length || probleme.lignes.length > 3) continue;
+        const lignes = ordonnance.lignes.filter(ligne => probleme.lignes.includes(ligne.id));
+        if (lignes.length !== probleme.lignes.length || (c.drug && !lignes.some(ligne => ligne.drug === c.drug))) continue;
+        const extrait = lignes.map(ligne => [ligne.libelle, ligne.poso, ligne.duree].filter(Boolean).join(" · "));
+        return `<section class="stack"><h3>Exemple d’ordonnance</h3>${ulf(extrait)}
+          <p><strong>À repérer</strong> · ${fmt(probleme.titre)}</p>
+          <p><strong>Au comptoir</strong> · ${fmt(probleme.conduite)}</p>
+          ${probleme.sources?.length ? `<p class="small">${sources(probleme.sources)}</p>` : ""}</section>`;
+      }
+    }
+    return "";
+  }
 
   const dernier = (kind, id) => { const a = store.attempts.filter((x) => x.kind === kind && x.id === id); return a.length ? a[a.length - 1] : null; };
   const faitAujourdhui = (kind) => store.attempts.some((x) => x.kind === kind && x.day === day());
@@ -9333,22 +9376,61 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       { a: "cas-open", id: c.id, icone: "cas", titre: `Cas : ${c.titre}`, sous: `Niveau ${c.niveau} · ${c.type}`, fait: faitAujourdhui("cas") }
     ] };
   }
+  function fileSeanceDuJour() {
+    const d = day();
+    const answered = new Set(store.reviews.filter(review => review.day === d).map(review => review.id));
+    const { due, nouvelles } = C.stats(store, DV(), d);
+    let newSlots = Math.max(0, 8 - Object.values(store.cards).filter(card => card.first === d).length);
+    const eligible = due.concat(nouvelles).filter(card => !answered.has(card.id));
+    const ordos = eligible.filter(card => card.miniOrdo).map(card => card.id);
+    const meds = [];
+    for (const group of [due, nouvelles]) {
+      const byTopic = new Map();
+      for (const card of group) {
+        if (card.miniOrdo || answered.has(card.id)) continue;
+        if (!byTopic.has(card.notion)) byTopic.set(card.notion, []);
+        byTopic.get(card.notion).push(card.id);
+      }
+      const topics = [...byTopic.values()];
+      const offset = topics.length ? d % topics.length : 0;
+      const rotated = topics.slice(offset).concat(topics.slice(0, offset));
+      while (rotated.some(topic => topic.length)) {
+        for (const topic of rotated) if (topic.length) meds.push(topic.shift());
+      }
+    }
+    const pec = pecDueCards().map(card => "pec:" + card.id);
+    const lanes = [ordos, meds, pec];
+    const start = d % lanes.length;
+    const file = [];
+    while (file.length < 8 && lanes.some(lane => lane.length)) {
+      for (let i = 0; i < lanes.length && file.length < 8; i++) {
+        const lane = lanes[(start + i) % lanes.length];
+        while (lane.length) {
+          const id = lane.shift();
+          const isNew = !id.startsWith("pec:") && !store.cards[id]?.reps;
+          if (isNew && !newSlots) continue;
+          if (isNew) newSlots--;
+          file.push(id);
+          break;
+        }
+      }
+    }
+    return file;
+  }
+
   function vAccueil() {
     const { st, items } = programme();
-    const n = items.filter((x) => x.fait).length, h = new Date().getHours();
+    const count = fileSeanceDuJour().length, h = new Date().getHours();
     const d0 = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), date = d0.charAt(0).toUpperCase() + d0.slice(1);
-    const suivant = items.find((x) => !x.fait);
-    const dash = 163, off = dash - (dash * n) / items.length;
     const jse = joursSansExport();
     const rappelExport = jse >= 7 ? `<button class="bandeau tap" data-a="sv-exporter" style="text-align:left;width:100%">${dernierExport() ? "Dernière sauvegarde exportée il y a " + jse + " jours." : "Aucune sauvegarde exportée pour l'instant."} Touchez ici pour l'exporter dans Fichiers ou iCloud.</button>` : "";
-    return `${rappelExport}<header class="row"><div class="grow"><p class="small">${esc(date)}</p><h1>${h >= 18 ? "Bonsoir" : "Bonjour"}</h1></div>
+    return `<header class="row"><div class="grow"><p class="small">${esc(date)}</p><h1>${h >= 18 ? "Bonsoir" : "Bonjour"}</h1></div>
       ${st.serie ? `<span class="chip">${ic("flamme").replace("<svg", '<svg width="15" height="15"')} ${st.serie} jour${st.serie > 1 ? "s" : ""}</span>` : ""}</header>
+    <section class="hero"><div class="grow"><h2>Séance du jour</h2>
+      <p>${count ? `${count} question${count > 1 ? "s" : ""} · Tu peux t’arrêter après chaque réponse.` : "Tu as fait les questions disponibles pour cette séance."}</p>
+      ${count ? '<button class="btn" data-a="seance-du-jour">Lancer la séance</button>' : ""}</div></section>
     ${(() => { const r = D.REFLEXES[S.refl]; return r ? reflexeBox([r.t], `<span class="small">Change à chaque passage</span>`).replace("</div><p>", `</div><h3 class="rtit">${esc(FI[r.fiche].nom)}</h3><p>`).replace("</article>", `<div class="wrap"><button class="chip" data-a="cls-open" data-id="${r.fiche}">Fiche : ${esc(FI[r.fiche].nom)}</button><button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>`) : ""; })()}
-    <section class="hero">
-      <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${n} sur ${items.length}"><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="inherit">${n}/${items.length}</text></svg>
-      <div class="grow"><h2>Séance du jour</h2><p>${suivant ? "Trois étapes, environ 30 minutes" : "Terminée pour aujourd'hui"}</p>
-      ${suivant ? `<button class="btn" data-a="${suivant.a}" data-id="${suivant.id || ""}">${n ? "Reprendre" : "Commencer"}</button>` : ""}</div>
-    </section>
+    ${rappelExport}
     <section class="stack"><h3>Au programme</h3>
       ${items.map((x) => `<button class="card tap ${x.fait ? "done" : ""}" data-a="${x.a}" data-id="${x.id || ""}"><span class="tile">${ic(x.fait ? "check" : x.icone)}</span><span class="grow"><span class="titre" style="font-weight:600;display:block">${esc(x.titre)}</span><span class="small">${esc(x.fait ? "Fait aujourd'hui" : x.sous)}</span></span>${ic("chevron").replace("<svg", '<svg width="18" height="18" style="color:var(--ink-3)"')}</button>`).join("")}
     </section>
@@ -9567,14 +9649,23 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   /* ---------- Révisions ---------- */
   const fmtJ = (n) => (n <= 0 ? "ce jour" : n === 1 ? "1 jour" : n < 30 ? n + " jours" : Math.round(n / 30) + " mois");
   function vRev() {
-    const r = S.rev, tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} Accueil</button><h1>Révisions</h1></div>`;
+    const r = S.rev, tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} Accueil</button><h1>${r.daily ? "Séance du jour" : "Révisions"}</h1></div>`;
     if (!r.file.length) return `${tete}<section class="card stack"><h2>${r.fait ? "Séance terminée" : "Rien à réviser aujourd'hui"}</h2><p class="muted">${r.fait ? `${r.fait} réponse${r.fait > 1 ? "s" : ""} enregistrée${r.fait > 1 ? "s" : ""}. Les cartes reviendront au bon moment.` : "Les prochaines cartes arriveront à leur date."}</p></section><button class="btn block" data-a="rev-close">Retour à l'accueil</button>`;
-    const c = toutesCartes().find((x) => x.id === r.file[0]);
+    const current = r.file[0];
+    if (r.daily && current.startsWith("pec:")) {
+      const card = pecRecallCatalog().cards.get(current.slice(4));
+      const intervals = pecIntervals(store.pecRecall?.[card.id]);
+      return `${tete}<p class="muted">${r.fait + 1} / ${r.fait + r.file.length} · ${esc(card.path.join(" › "))}</p>
+        <section class="flash"><p class="q">${esc(card.title)}</p>${r.montre ? `<div class="r pec-content">${pecRecallAnswer(card)}</div>` : ""}</section>
+        ${r.montre ? `<div class="notes4">${PEC_GRADES.map((label, grade) => `<button data-a="seance-pec-note" data-g="${grade}">${label}<span>${pecTimeLabel(intervals[grade])}</span></button>`).join("")}</div>` :
+          '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
+    }
+    const c = toutesCartes().find((x) => x.id === current);
     if (!c) { r.file.shift(); return vRev(); }
     const pv = C.FSRS.preview(store.cards[c.id], day());
-    return `${tete}<p class="muted">Encore ${r.file.length} carte${r.file.length > 1 ? "s" : ""} · ${esc(D.NOTIONS[c.notion])}</p>
-    <section class="flash"><p class="q">${esc(c.recto)}</p>${r.montre ? `<div class="r">${verso(c)}</div>` : ""}</section>
-    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${g === 1 ? "tout de suite" : fmtJ(pv[g - 1])}</span></button>`).join("")}</div><p class="small">Répondez de tête avant de regarder, puis notez-vous honnêtement. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : `<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>`}`;
+    return `${tete}<p class="muted">${r.daily ? `${r.fait + 1} / ${r.fait + r.file.length}` : `Encore ${r.file.length} carte${r.file.length > 1 ? "s" : ""}`} · ${c.miniOrdo ? "Mini-ordonnance" : esc(D.NOTIONS[c.notion] || "Mes cartes")}</p>
+    <section class="flash"><p class="q">${esc(c.recto)}</p>${r.montre ? `<div class="r">${verso(c)}${c.sources?.length ? `<p class="small">${sources(c.sources)}</p>` : ""}${exempleOrdo(c)}</div>` : ""}</section>
+    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${g === 1 && !r.daily ? "tout de suite" : fmtJ(pv[g - 1])}</span></button>`).join("")}</div><p class="small">Répondez de tête avant de regarder, puis notez-vous honnêtement. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : `<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>`}`;
   }
 
   /* ---------- Cartes : parcourir, trier, modifier, ajouter ---------- */
@@ -9616,7 +9707,7 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       if (!f.ids.includes(c.id)) cartesFiltrees();
       const e = etatCarte(c), k = store.cards[c.id], i = f.ids.indexOf(c.id);
       return `<div><button class="back" data-a="carte-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} Cartes</button><p class="small">${i >= 0 ? `Carte ${i + 1} sur ${f.ids.length}` : ""}</p></div>
-      <section class="flash"><p class="q">${esc(c.recto)}</p><div class="r">${verso(c)}</div></section>
+      <section class="flash"><p class="q">${esc(c.recto)}</p><div class="r">${verso(c)}${exempleOrdo(c)}</div></section>
       <div class="row"><button class="btn grow" data-a="carte-nav" data-d="-1">Précédente</button><button class="btn grow" data-a="carte-nav" data-d="1">Suivante</button></div>
       <div class="wrap"><span class="chip e-${e.code}">${e.txt}</span><span class="chip">${esc(D.NOTIONS[c.notion] || "Mes cartes")}</span>${c.drug ? `<button class="chip" data-a="med-open" data-id="${c.drug}">Fiche ${esc(D.DRUGS[c.drug].dci)}</button>` : ""}${k && k.reps ? `<span class="chip">${k.reps} révision${k.reps > 1 ? "s" : ""}, ${k.lapses} oubli${k.lapses > 1 ? "s" : ""}</span>` : ""}</div>
       <div class="wrap"><button class="btn" data-a="carte-edit" data-id="${c.id}">Modifier</button><button class="btn" data-a="carte-susp" data-id="${c.id}">${store.susp[c.id] ? "Réactiver" : "Suspendre"}</button>${c.modifiee ? `<button class="btn ghost" data-a="carte-reset" data-id="${c.id}">Rétablir l'original</button>` : ""}${c.perso ? `<button class="btn ghost" data-a="carte-del">Supprimer</button>` : ""}</div>
@@ -9744,6 +9835,12 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   const aller = (tab) => { S.tab = tab; S.rev = null; try { if (location.hash !== "#" + tab) location.hash = tab; } catch (e) { /* cadre sans accès à l'adresse */ } };
   const draftVide = () => ({ cat: null, sfpc: null, inter: null, partenaires: [], priorite: null, note: "" });
 
+  function finirCarteRevision() {
+    S.rev.montre = false;
+    S.rev.fait++;
+    marquerJour(); save(); render(true);
+  }
+
   /* ---------- Actions ---------- */
   const A = {
     "pec-mode": (d) => {
@@ -9834,14 +9931,22 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     "cls-close": () => { S.cls = null; S.hl = null; render(true); },
     "cartes-cls": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: "cls:" + d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },
     "refl-autre": () => { autreReflexe(); render(); },
+    "seance-du-jour": () => { S.rev = { file: fileSeanceDuJour(), daily: true, montre: false, fait: 0 }; render(true); },
+    "seance-pec-note": (d) => {
+      const r = S.rev, grade = Number(d.g);
+      if (!r?.daily || !r.montre || !r.file[0]?.startsWith("pec:") || !Number.isInteger(grade) || grade < 0 || grade > 3) return;
+      const id = r.file.shift().slice(4);
+      store.pecRecall = { ...store.pecRecall, [id]: pecSchedule(store.pecRecall?.[id], grade, Date.now()) };
+      finirCarteRevision();
+    },
     "rev-start": () => { S.rev = { file: C.fileRevision(store, DV(), day(), 8), montre: false, fait: 0 }; render(true); },
     "rev-close": () => { aller("accueil"); render(true); },
     "rev-montrer": () => { S.rev.montre = true; render(); },
     "rev-note": (d) => {
       const g = +d.g, id = S.rev.file.shift();
       store.cards[id] = C.FSRS.review(store.cards[id], g, day()); store.reviews.push({ id, g, day: day() });
-      if (g === 1) S.rev.file.push(id);
-      S.rev.montre = false; S.rev.fait++; marquerJour(); save(); render(true);
+      if (g === 1 && !S.rev.daily) S.rev.file.push(id);
+      finirCarteRevision();
     },
     saut: (d) => { const el = document.getElementById("f-" + d.s); if (el) el.scrollIntoView({ block: "start" }); },
     "cartes-drug": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },

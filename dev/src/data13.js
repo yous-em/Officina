@@ -2,12 +2,38 @@
    phytothérapie. Puis tables de correspondance et réflexes. */
 
 /* ================= Endocrinologie ================= */
-F({ id: "insulines", nom: "Insulines", spe: "endocrino", sous: "Hormone hypoglycémiante", drugs: ["insuline-glargine", "insuline-asparte"],
+SRC.hasInsuline = { label: "HAS · DT2, initiation de l’insuline basale (R.87)", url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/strategie_therapeutique_du_patient_vivant_avec_un_diabete_de_type_2_-_recommandations.pdf#page=25" };
+SRC.adaInsuline = { label: "ADA 2026 · DT1, insulinothérapie basal-bolus", url: "https://doi.org/10.2337/dc26-S009" };
+SRC.ansmMethotrexateHebdo = { label: "ANSM · Méthotrexate oral hebdomadaire", url: "https://ansm.sante.fr/uploads/2024/11/15/marr-methotrexate-brochure-clean.pdf" };
+
+CARDS.push(
+  { id: "reflexe-ordo-simvastatine-macrolide", miniOrdo: true, notion: "cyp3a4-statine", drug: "simvastatine",
+    recto: "Traitement habituel : simvastatine 40 mg le soir. Nouvelle ordonnance : clarithromycine 500 mg matin et soir pendant 7 jours. Que fais-tu avant de délivrer ?",
+    cle: "**Contacter le prescripteur avant la délivrance** : association contre-indiquée.",
+    points: [["Risque", "La clarithromycine inhibe le CYP3A4, ce qui augmente l’exposition à la simvastatine et le risque de rhabdomyolyse."], ["Conduite", "Faire valider une alternative à la clarithromycine ou, si elle est indispensable, l’interruption temporaire de la simvastatine."]], sources: ["clari"] },
+  { id: "reflexe-ordo-methotrexate-quotidien", miniOrdo: true, notion: "dose-calcul",
+    recto: "Polyarthrite rhumatoïde. Ordonnance : méthotrexate oral 10 mg, un comprimé tous les matins. Quelle est ta priorité au comptoir ?",
+    cle: "**Suspendre la délivrance et clarifier avec le prescripteur** : la prise est hebdomadaire dans cette indication.",
+    points: [["Risque", "La prise quotidienne expose à un surdosage grave. Demander si des doses quotidiennes ont déjà été prises et, si oui, organiser une évaluation médicale urgente."], ["Après correction", "Inscrire le jour de prise sur la boîte et demander au patient de reformuler."]], sources: ["ansmMethotrexateHebdo"] },
+  { id: "reflexe-ordo-basale-dt2", miniOrdo: true, notion: "insuline", drug: "insuline-glargine",
+    recto: "DT2, adulte de 80 kg. Première ordonnance de glargine U100 : 8 unités le soir. Quel repère permet de situer la dose et quelle glycémie guide l’adaptation ?",
+    cle: "**8 unités/j = 0,1 unité/kg/j**, repère HAS de départ en ambulatoire.",
+    points: [["Adaptation", "Vérifier l’objectif de glycémie au réveil, le protocole de titration et la conduite à tenir en cas d’hypoglycémie."]], sources: ["hasInsuline"] },
+  { id: "repere-insuline-dt1-basal-bolus", notion: "insuline", drug: "insuline-asparte",
+    recto: "Chez l’adulte avec un DT1 métaboliquement stable, quelle dose totale initiale et quelle répartition pour un schéma basal-bolus ?",
+    cle: "**Environ 0,5 unité/kg/j au total**, moitié basale et moitié prandiale.",
+    points: [["Bolus", "Répartir la part prandiale sur la journée selon les glucides, la glycémie et le protocole de correction."]], sources: ["adaInsuline"] }
+);
+
+F({ id: "insulines", nom: "Insulines", spe: "endocrino", sous: "Hormone hypoglycémiante", drugs: ["insuline-glargine", "insuline-asparte"], src: ["hasInsuline", "adaInsuline"],
   mols: [["Analogues rapides (prandiaux)"], ["Insuline asparte", "NovoRapid ; Fiasp (plus rapide)"], ["Insuline lispro", "Humalog ; Lyumjev (plus rapide)"], ["Insuline glulisine", "Apidra"], ["Insulines humaines"], ["Insuline humaine rapide", "Actrapid, Umuline Rapide"], ["Insuline NPH (intermédiaire)", "Insulatard, Umuline NPH"], ["Analogues lents (basaux)"], ["Insuline glargine U100", "Lantus ; Abasaglar (biosimilaire)"], ["Insuline glargine U300", "Toujeo"], ["Insuline dégludec", "Tresiba"], ["Insuline détémir", "Levemir (arrêt de commercialisation à vérifier)"], ["Mélanges"], ["Biphasiques", "NovoMix 30, Humalog Mix 25 et 50, Umuline Profil 30"]],
   refl: ["Hypoglycémie : **15 g de sucre** (3 morceaux, 1 verre de jus), contrôle à 15 minutes, puis collation. Inconscience : **glucagon** (Baqsimi nasal, Glucagen) et 15.", "Stylo **en cours** : température ambiante (4 semaines en général) ; stylos neufs au **réfrigérateur**, jamais congelés.", "Toujours **la même zone** au même moment de la journée, mais en changeant de point : pas d'injection dans une lipodystrophie."],
   meca: ["Insuline → récepteur → captation du **glucose** (muscle, tissu adipeux) ↑, production hépatique de glucose ↓ → **glycémie ↓**", "Schéma **basal-bolus** : une basale (lente) couvre les besoins de fond, des bolus (rapides) couvrent les repas", "Le profil (délai, pic, durée) dépend de la **forme** de l'insuline"],
   ind: ["Diabète de type 1", "Diabète de type 2 après échec ou contre-indication des autres traitements", "Diabète gestationnel non équilibré par le régime"],
-  poso: [["Analogues rapides", "Selon glycémie et glucides du repas (insulinothérapie fonctionnelle)", "**0 à 15 min avant** le repas (Fiasp : jusqu'à 20 min après)", "SC, IV"], ["Insuline humaine rapide", "Selon glycémie", "**15 à 30 min avant** le repas", "SC, IV"], ["NPH", "Selon glycémie", "1 à 2×/j", "SC"], ["Glargine U100", "Dose initiale souvent 0,2 UI/kg (type 2 : 10 UI), titration", "**1×/j à heure fixe**", "SC"], ["Glargine U300", "Doses souvent **10-20 % plus élevées** que la U100", "1×/j", "SC"], ["Dégludec", "Selon glycémie", "1×/j, **horaire souple** (8 heures d'écart au minimum)", "SC"]],
+  poso: [
+    ["DT2 — initiation d’une basale", "**0,1 unité/kg/j** en général en ambulatoire (HAS). Exemple : **7 unités/j à 70 kg**.", "1 injection/j. Selon la glycémie au réveil et le protocole prescrit, ajustement en général de 1 à 2 unités tous les 3 jours", "SC"],
+    ["DT1 — initiation basal-bolus", "**Environ 0,5 unité/kg/j au total** chez l’adulte métaboliquement stable. Exemple à 70 kg : **35 unités/j au total**. Besoins initiaux usuels : 0,2 à 0,6 unité/kg/j.", "Environ 50 % en basale, 50 % en rapide répartie sur les repas", "SC"],
+    ["Analogues rapides", "Bolus adapté aux glucides, à la glycémie préprandiale et au protocole de correction", "**0 à 15 min avant** le repas (Fiasp : jusqu'à 20 min après)", "SC, IV"], ["Insuline humaine rapide", "Selon glycémie", "**15 à 30 min avant** le repas", "SC, IV"], ["NPH", "Selon glycémie", "1 à 2×/j", "SC"], ["Glargine U100", "Dose individualisée selon l’indication et la glycémie à jeun", "**1×/j à heure fixe**", "SC"], ["Glargine U300", "Doses souvent **10-20 % plus élevées** que la U100", "1×/j", "SC"], ["Dégludec", "Selon glycémie", "1×/j, **horaire souple** (8 heures d'écart au minimum)", "SC"]],
   adm: ["Injection SC : abdomen (absorption rapide), cuisses, fesses, bras ; **rotation** des points", "Nouvelle aiguille à chaque injection ; purge de 2 unités avant", "Suspensions (NPH, mélanges) : **rouler et retourner** le stylo une dizaine de fois"],
   admS: [["Glargine U300, insulines U200", "**Jamais prélevées à la seringue** dans le stylo (concentration différente)"], ["Glargine", "Ne pas mélanger avec une autre insuline"]],
   ci: ["**Hypoglycémie**"],
