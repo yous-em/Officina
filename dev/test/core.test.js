@@ -1,6 +1,6 @@
 // Contrôle de la logique : correction, scores, répétition espacée, cohérence des données.
 const assert = require("assert");
-const fs = require("fs"); fs.writeFileSync("/tmp/officina-data.cjs", fs.readFileSync(__dirname + "/../src/data.js", "utf8") + fs.readFileSync(__dirname + "/../src/data2.js", "utf8") + fs.readFileSync(__dirname + "/../src/data3.js", "utf8") + fs.readFileSync(__dirname + "/../src/data4.js", "utf8") + fs.readFileSync(__dirname + "/../src/data5.js", "utf8") + fs.readFileSync(__dirname + "/../src/data6.js", "utf8") + fs.readFileSync(__dirname + "/../src/data7.js", "utf8") + fs.readFileSync(__dirname + "/../src/data8.js", "utf8") + fs.readFileSync(__dirname + "/../src/data9.js", "utf8") + fs.readFileSync(__dirname + "/../src/data10.js", "utf8") + fs.readFileSync(__dirname + "/../src/data11.js", "utf8") + fs.readFileSync(__dirname + "/../src/data12.js", "utf8") + ["data13", "data14", "data15", "data16", "data18", "data19", "data20", "data17"].map((f) => fs.readFileSync(__dirname + "/../src/" + f + ".js", "utf8")).join(""));
+const fs = require("fs"); fs.writeFileSync("/tmp/officina-data.cjs", fs.readFileSync(__dirname + "/../src/data.js", "utf8") + fs.readFileSync(__dirname + "/../src/data2.js", "utf8") + fs.readFileSync(__dirname + "/../src/data3.js", "utf8") + fs.readFileSync(__dirname + "/../src/data4.js", "utf8") + fs.readFileSync(__dirname + "/../src/data5.js", "utf8") + fs.readFileSync(__dirname + "/../src/data6.js", "utf8") + fs.readFileSync(__dirname + "/../src/data7.js", "utf8") + fs.readFileSync(__dirname + "/../src/data8.js", "utf8") + fs.readFileSync(__dirname + "/../src/data9.js", "utf8") + fs.readFileSync(__dirname + "/../src/data10.js", "utf8") + fs.readFileSync(__dirname + "/../src/data11.js", "utf8") + fs.readFileSync(__dirname + "/../src/data12.js", "utf8") + ["data13", "data14", "data15", "data16", "data18", "data19", "data20", "data21", "data17"].map((f) => fs.readFileSync(__dirname + "/../src/" + f + ".js", "utf8")).join(""));
 const D = require("/tmp/officina-data.cjs"), C = require("../src/core.js");
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log("ok  " + name); };
 
@@ -16,7 +16,7 @@ ok("données : références valides", () => {
       assert(p.cle.every((l) => p.lignes.includes(l)));
     });
   });
-  assert.strictEqual(D.ORDOS.length, 50); assert.strictEqual(D.CAS.length, 42); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, 42); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, 50);
+  assert.strictEqual(D.ORDOS.length, 55); assert.strictEqual(D.CAS.length, 46); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, D.CAS.length); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, D.ORDOS.length);
   D.CAS.forEach((c) => { c.drugs.forEach((d) => assert(D.DRUGS[d])); assert(D.NOTIONS[c.notion]); c.sources.forEach((x) => assert(D.SRC[x], x)); c.domaines.forEach((x) => assert(D.DOMAINES[x], x)); assert(c.questions.filter((q) => q.attendue).length >= 4); assert.strictEqual(new Set(c.questions.map((q) => q.id)).size, c.questions.length); assert.strictEqual(c.options.filter((o) => o.correct).length, 1); });
   D.CARDS.forEach((k) => { assert(D.NOTIONS[k.notion], k.notion); assert(!k.drug || D.DRUGS[k.drug], k.drug); assert(k.cle && Array.isArray(k.points)); });
   assert.strictEqual(new Set(D.CARDS.map((k) => k.id)).size, D.CARDS.length);
@@ -187,7 +187,7 @@ ok("lot 16 : calculs de dose justes et sourcés", () => {
 });
 
 ok("lot 16 : cas de comptoir", () => {
-  const nv = D.CAS.filter((c) => +c.id.slice(1) >= 22);
+  const nv = D.CAS.filter((c) => +c.id.slice(1) >= 22 && +c.id.slice(1) <= 42);
   assert.strictEqual(nv.length, 21);
   nv.forEach((c) => {
     const att = c.questions.filter((q) => q.attendue).map((q) => q.id), bon = c.options.filter((o) => o.correct);
