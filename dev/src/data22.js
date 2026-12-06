@@ -396,3 +396,168 @@ Object.assign(DATA.PRODUITS_COMPTOIR, {
 const casNicorette = CAS.find(cas => cas.id === "petit-tabac-envies");
 casNicorette.produits = ["gommeNicorette"];
 casNicorette.sources.push("rcpGommeNicotine");
+
+/* Situations travaillées le 27 novembre 2026. Reformulation des comptes rendus de l’ED 1. */
+Object.assign(SRC, {
+  petitEd1A: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 1 · compte rendu", url: "" },
+  petitEd1B: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 2 · compte rendu", url: "" },
+  edOeilAllergique: { label: "Assurance Maladie · Conjonctivite, quand consulter", url: "https://www.ameli.fr/assure/sante/themes/conjonctivite/que-faire-quand-consulter" },
+  edSommeil: { label: "Assurance Maladie · Traitement de l’insomnie", url: "https://www.ameli.fr/assure/sante/themes/insomnie-adulte/traitement-medical" },
+  edContraception: { label: "Assurance Maladie · Méthodes de contraception d’urgence", url: "https://www.ameli.fr/assure/sante/themes/contraception-urgence/comprendre-contraception-urgence" },
+  edApresContraception: { label: "Assurance Maladie · Après une contraception d’urgence", url: "https://www.ameli.fr/assure/sante/themes/contraception-urgence/bons-reflexes-contraception-urgence" },
+  rcpCromabak: { label: "RCP · Cromabak 20 mg/mL", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67898381/extrait" },
+  rcpEllaone: { label: "Base publique · ellaOne 30 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62764909/extrait" },
+  rcpNorlevo: { label: "RCP · NorLevo 1,5 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60812935/extrait" },
+  edPoux: { label: "Assurance Maladie · Poux, les bons réflexes", url: "https://www.ameli.fr/assure/sante/themes/poux/bons-reflexes" }
+});
+
+Object.assign(DATA.PRODUITS_COMPTOIR, {
+  cromabak: {
+    nom: "Cromabak 20 mg/mL · cromoglicate de sodium", type: "Collyre antiallergique",
+    usage: "Exemple si les signes sont compatibles avec une conjonctivite allergique sans signe de gravité et que le traitement local est approprié.",
+    posologie: "Chez l’adulte, une goutte dans l’œil atteint deux à six fois par jour à intervalles réguliers, selon la sévérité. Expliquer le geste d’instillation et le retrait des lentilles en cas d’irritation.",
+    source: "rcpCromabak"
+  },
+  ellaone: {
+    nom: "ellaOne 30 mg · ulipristal", type: "Contraception d’urgence orale",
+    usage: "Après vérification du délai, des interactions et de la situation contraceptive. Éviter en cas de prise récente d’un inducteur enzymatique.",
+    posologie: "Un comprimé dès que possible, au plus tard dans les 120 heures. Reprendre un comprimé en cas de vomissement dans les trois heures. Vérifier les consignes de reprise de la contraception hormonale et expliquer la protection des rapports suivants.",
+    source: "rcpEllaone"
+  },
+  norlevoInducteur: {
+    nom: "NorLevo 1,5 mg · lévonorgestrel", type: "Contraception d’urgence · situation avec inducteur",
+    usage: "En cas d’inducteur utilisé dans les quatre dernières semaines, proposer en priorité le DIU au cuivre. Cette option orale concerne la personne qui ne peut pas ou ne veut pas utiliser le DIU.",
+    posologie: "Dans cette situation et dans les 72 heures suivant le rapport, le RCP prévoit 3 mg en une seule prise, soit deux comprimés de 1,5 mg.",
+    source: "rcpNorlevo"
+  }
+});
+
+DATA.COURS_COMPTOIR["contraception-urgence"] = {
+  title: "Contraception d’urgence — application de l’ED 1", source: SRC.petitEd1A.label + " et partie 2",
+  sections: [
+    { title: "Préciser le délai et la contraception habituelle", items: [
+      "Demander l’heure du rapport, le nom de la pilule, le retard, la semaine de la plaquette et les rapports précédents. Vérifier l’ensemble des traitements avant de choisir une option.",
+      "Expliquer le délai de chaque méthode. Présenter le DIU au cuivre quand il est indiqué et organiser le recours avec le professionnel habilité."
+    ], produits: ["ellaone"] },
+    { title: "Rechercher un inducteur enzymatique", items: [
+      "Un traitement tel que l’éfavirenz modifie le choix. Le DIU au cuivre est à privilégier ; vérifier l’option orale auprès du RCP quand le DIU n’est pas possible.",
+      "Expliquer la protection pour les rapports suivants, le calendrier du test de grossesse et la conduite à tenir en cas de vomissement ou de retard de règles."
+    ], produits: ["norlevoInducteur"] }
+  ],
+  references: ["petitEd1A", "petitEd1B", "edContraception", "edApresContraception"]
+};
+
+function applicationPetit(numero, partie, chapitre, domaines, titre, demande, patient, entretien, decision, distracteurs, sources, produits) {
+  const id = "petit-ed1-" + numero;
+  const source = partie === 1 ? "petitEd1A" : "petitEd1B";
+  casCours(id, chapitre, domaines, titre, demande, patient, entretien, decision, distracteurs, [source, ...sources], produits);
+  const cas = CAS[CAS.length - 1];
+  cas.numeroED = numero;
+  cas.resume = `ED 1 · M. Petit · cas n°${numero}`;
+  cas.note = "Situation adaptée du compte rendu de l’ED 1 du 27 novembre 2026. Les conseils de dispensation renvoient aux références indiquées.";
+  (DATA.CAS_COURS[chapitre] ??= []).push(id);
+}
+
+applicationPetit(1, 1, "ophtalmo", ["ophtalmo"], "Un œil douloureux après un séjour à la montagne",
+  "Depuis ce matin, la lumière me gêne et j’ai mal à l’œil.", "Homme de 23 ans.",
+  [["Votre vue a-t-elle diminué ?", "Oui, je vois moins net.", "Chercher un signe de gravité."],
+   ["Quand la douleur est-elle apparue ?", "Ce matin, après mon séjour.", "Préciser la chronologie."],
+   ["Avez-vous été exposé au soleil ou à une projection ?", "J’étais en montagne sans lunettes de soleil. Je n’ai pas reçu de projection.", "Évoquer une exposition aux UV sans la tenir pour certaine."],
+   ["Portez-vous des lentilles ou avez-vous mis un produit ?", "Non.", "Écarter un facteur aggravant."]],
+  ["Atteinte cornéenne possible après exposition aux UV", "Orienter pour un avis ophtalmologique urgent en raison de la baisse de vision, de la douleur et de la photophobie.",
+   "L’orientation est acceptée dans l’ED pour ce tableau. À l’officine, la baisse d’acuité fait rechercher rapidement un avis spécialisé."],
+  [["Donner seulement un collyre antiallergique.", "Le tableau comporte des signes de gravité."], ["Attendre une semaine avant de consulter.", "Le délai n’est pas adapté à une baisse de vision."]],
+  ["ameliOeilRouge"]);
+
+applicationPetit(6, 1, "ophtalmo", ["ophtalmo", "allergie"], "Un œil qui gratte au printemps",
+  "Mon œil est rouge et j’ai aussi le nez qui coule.", "Femme de 19 ans, au printemps.",
+  [["Avez-vous mal, une baisse de vision ou une vraie photophobie ?", "Non, ça gratte un peu.", "Écarter les signes qui changent l’orientation."],
+   ["Depuis quand et y a-t-il eu un choc ?", "Une semaine, sans choc.", "Préciser la durée et les circonstances."],
+   ["Avez-vous d’autres symptômes ?", "Nez qui coule et gorge qui gratte.", "L’ensemble oriente le choix des conseils."],
+   ["Lentilles et traitements habituels ?", "Lentilles, lamotrigine et contraception orale.", "Adapter le conseil de port et vérifier les traitements."]],
+  ["Tableau compatible avec une allergie, à réévaluer", "Conseiller de retirer les lentilles irritantes, faire un lavage au sérum physiologique et discuter d’un traitement antiallergique adapté.",
+   "Expliquer le choix selon les symptômes. Orienter si l’irritation persiste malgré le retrait, ou si douleur, baisse visuelle ou photophobie apparaissent."],
+  [["Conseiller de garder les lentilles malgré l’irritation.", "Le retrait aide à évaluer la gêne et évite de la prolonger."],
+   ["Reprendre un collyre corticoïde ancien.", "Il nécessite une indication et un avis adaptés."]],
+  ["edOeilAllergique", "rcpCromabak"], ["cromabak"]);
+
+applicationPetit(10, 1, "ophtalmo", ["otologie"], "Des gouttes après plusieurs séances de natation",
+  "Mon oreille gratte et me fait mal. Je voudrais des gouttes.", "Homme de 40 ans.",
+  [["Douleur ou simple démangeaison ?", "Une vraie douleur, avec démangeaison.", "La douleur motive l’examen de l’oreille."],
+   ["Depuis combien de temps ?", "Une semaine.", "Évaluer la durée."],
+   ["Écoulement, fièvre ou baisse d’audition ?", "Rien de tout ça.", "Rechercher les signes associés."],
+   ["Natation, coton-tige ou antécédent du tympan ?", "Je nage trois fois par semaine, pas d’autre antécédent connu.", "Identifier le contexte sans conclure au diagnostic."]],
+  ["Otalgie chez un nageur, examen nécessaire", "Orienter pour examen de l’oreille et garder l’oreille au sec dans l’attente.",
+   "Une douleur de l’oreille ne s’interprète pas comme un bouchon sans examen. Suspendre la baignade dans l’attente de l’avis."],
+  [["Donner un céruménolytique par défaut.", "La douleur ne permet pas de conclure à un bouchon."], ["Conseiller de nettoyer profondément au coton-tige.", "Le geste peut aggraver l’irritation."]],
+  []);
+
+applicationPetit(13, 1, "anxiete", ["psy"], "Du mal à s’endormir depuis deux semaines",
+  "Je mets longtemps à m’endormir et je me réveille tôt.", "Femme de 35 ans.",
+  [["Depuis quand, et combien de soirs ?", "Deux semaines, presque chaque nuit.", "Qualifier l’ancienneté et la fréquence."],
+   ["Quel impact dans la journée ?", "Je suis fatiguée, mais je poursuis mes activités.", "Évaluer le retentissement."],
+   ["Écrans, stimulants et horaires ?", "Je regarde mon téléphone au lit et bois du café le soir.", "Trouver des mesures concrètes."],
+   ["Quels traitements prenez-vous ?", "Une contraception et deux médicaments pour la tension dont je n’ai pas les noms.", "Vérifier les médicaments avant tout conseil de produit."]],
+  ["Trouble récent avec retentissement limité", "Commencer par les mesures de sommeil et vérifier les traitements habituels avant d’envisager un produit.",
+   "Fixer un point de réévaluation, demander un avis si les troubles persistent ou retentissent davantage. Le compte rendu évoque la mélatonine après les mesures d’hygiène et la vérification des interactions."],
+  [["Conseiller un sédatif au long cours.", "Le cas ne le justifie pas."], ["Supposer que les médicaments sont sans rapport.", "La liste réelle doit être vérifiée."]],
+  ["edSommeil"]);
+
+applicationPetit(32, 1, "contraception-urgence", ["gyn"], "Un oubli de pilule et un rapport il y a quatre jours",
+  "J’ai oublié mon comprimé hier soir. Est-ce qu’il faut une contraception d’urgence ?", "Patiente de 17 ans, vendredi après-midi.",
+  [["Quel produit et à quelle heure le prenez-vous ?", "Leeloo, normalement à 20 heures.", "Identifier le type de pilule et le temps de retard."],
+   ["Depuis quand la plaquette est-elle commencée ?", "Environ une semaine.", "Situer l’oubli dans la plaquette."],
+   ["Quand a eu lieu le rapport non protégé ?", "Lundi soir.", "Choisir une méthode compatible avec le délai."],
+   ["Avez-vous pris d’autres médicaments ou du millepertuis ?", "Non.", "Rechercher les interactions avant de délivrer."]],
+  ["Demande de contraception d’urgence à plus de 72 heures et moins de 120 heures", "Aborder le DIU au cuivre et, en l’absence d’interaction ou de contre-indication, l’ulipristal dans le délai indiqué.",
+   "Expliquer les consignes de reprise propres à la contraception utilisée, les préservatifs pour les rapports suivants et le test de grossesse de contrôle."],
+  [["Donner du lévonorgestrel au quatrième jour.", "Le délai de 72 heures est dépassé."], ["Ignorer le rapport survenu avant l’oubli.", "Son délai fait partie de l’évaluation."]],
+  ["edContraception", "edApresContraception", "rcpEllaone"], ["ellaone"]);
+
+applicationPetit(33, 2, "contraception-urgence", ["gyn"], "Contraception d’urgence avec un inducteur enzymatique",
+  "J’ai eu un rapport non protégé hier soir. Que puis-je faire ?", "Patiente de 36 ans.",
+  [["Quand précisément le rapport a-t-il eu lieu ?", "Hier soir.", "Établir le délai réel."],
+   ["Utilisez-vous une contraception régulière ?", "Non.", "Adapter les conseils ultérieurs."],
+   ["Quel traitement prenez-vous ?", "Atripla, contenant de l’éfavirenz.", "Identifier l’induction enzymatique."],
+   ["Une consultation pour un DIU est-elle envisageable rapidement ?", "Je souhaite connaître cette option et le recours si elle ne peut pas se faire.", "Organiser la solution la plus adaptée."]],
+  ["Interaction de l’éfavirenz avec la contraception d’urgence orale", "Privilégier un accès rapide au DIU au cuivre. S’il est impossible ou refusé, vérifier l’option lévonorgestrel à dose adaptée au RCP.",
+   "Dans ce cas, le délai est inférieur à 72 heures. L’ulipristal n’est pas le choix adapté avec l’inducteur. Prévoir protection et vérification de grossesse."],
+  [["Délivrer l’ulipristal comme si l’éfavirenz n’était pas pris.", "L’inducteur peut diminuer l’exposition et l’efficacité."],
+   ["Donner le lévonorgestrel à la dose standard sans évoquer l’interaction.", "La dose et le choix de méthode doivent tenir compte de l’inducteur."]],
+  ["edContraception", "edApresContraception", "rcpNorlevo"], ["norlevoInducteur"]);
+
+applicationPetit(37, 2, "sevrage", ["tabac"], "Premier arrêt du tabac et retour après une semaine",
+  "Je veux arrêter d’un coup. Je fume environ un paquet et quelques cigarettes par jour.", "Homme de 32 ans.",
+  [["Combien de cigarettes et quand fumez-vous la première ?", "Environ 25 cigarettes manufacturées par jour, dans la demi-heure après le réveil.", "Apprécier le manque de fond."],
+   ["Première tentative, antécédents ou traitement ?", "Première tentative, pas de traitement ni d’antécédent signalé.", "Préciser les besoins d’accompagnement."],
+   ["Quelle stratégie et quelle forme vous conviendraient ?", "Arrêt immédiat, je préfère essayer des comprimés à sucer en complément.", "Faire participer le patient."],
+   ["Que rapporte-t-il après une semaine ?", "Les comprimés sont épuisés, le goût mentholé me gêne et j’ai encore des envies.", "Réévaluer usage, observance et tolérance."]],
+  ["Dépendance avec manque de fond et envies ponctuelles", "Discuter d’un patch et d’une forme rapide adaptée, puis réévaluer les envies et la tolérance au suivi.",
+   "Le retour à une semaine sert à ajuster le traitement : revoir les prises réelles, le manque ou les signes de surdosage, le confort nocturne et les alternatives de goût ou de forme."],
+  [["Conserver exactement le même schéma sans réévaluation.", "Le retour décrit un problème d’usage et de tolérance."],
+   ["Doubler les doses systématiquement.", "L’ajustement dépend du manque, de la tolérance et des prises réelles."]],
+  ["ameliTns", "rcpGommeNicotine"], ["gommeNicorette"]);
+
+applicationPetit(23, 2, "dermato", ["dermato"], "Des poux chez une seule enfant de la fratrie",
+  "J’en ai trouvé sur ma fille. Il me faut un traitement pour les trois enfants.", "Un parent demande conseil pour trois enfants de 8 à 10 ans.",
+  [["Avez-vous trouvé des poux vivants et chez qui ?", "Chez une seule de mes filles.", "Confirmer l’infestation avant de traiter."],
+   ["Depuis quand et que montre le cuir chevelu ?", "Depuis hier, aucune plaie visible.", "Rechercher une complication ou une irritation."],
+   ["L’enfant infestée est-elle asthmatique ?", "Oui.", "Adapter la présentation."],
+   ["Avez-vous déjà appliqué quelque chose ?", "Non.", "Expliquer le mode d’emploi dès la première application."]],
+  ["Pédiculose confirmée chez une seule enfant", "Traiter l’enfant infestée avec une présentation non pulvérisée adaptée et surveiller les autres enfants.",
+   "Une lotion de diméticone est un exemple. Le temps de pose et le renouvellement se vérifient sur le produit choisi. Éviter les sprays chez l’enfant asthmatique et expliquer le peignage et les gestes simples pour le linge."],
+  [["Traiter systématiquement toute la fratrie sans vérifier.", "On traite les personnes chez qui l’infestation est constatée."],
+   ["Choisir un spray chez l’enfant asthmatique.", "Une forme non pulvérisée est préférable."]],
+  ["edPoux"]);
+
+applicationPetit(39, 2, "sport", ["sportif"], "Une cheville douloureuse après le basket",
+  "Mon fils s’est fait mal à la cheville et il boite.", "Enfant de 11 ans, traumatisme la veille.",
+  [["Comment la cheville s’est-elle tordue ?", "En jouant au basket.", "Identifier le mécanisme."],
+   ["Peut-il marcher et où est localisée la douleur ?", "Il marche en boitant. Pas de point osseux clairement douloureux au toucher selon son parent.", "Documenter appui et localisation."],
+   ["Craquement, bleu ou gonflement important ?", "Non.", "Chercher les signes associés."],
+   ["Qu’avez-vous déjà fait ?", "Glace et jambe surélevée.", "Préciser les gestes d’attente."]],
+  ["Traumatisme de cheville chez un enfant", "Conseiller un examen médical et expliquer les mesures d’attente adaptées.",
+   "Dans l’ED, l’âge et la boiterie justifient l’orientation. Le pharmacien aide à protéger la cheville et ne conclut pas seul à l’absence de fracture."],
+  [["Autoriser la reprise du sport puisqu’il marche.", "L’appui ne permet pas à lui seul d’écarter une lésion."],
+   ["Poser un strap serré puis attendre sans évaluation.", "Le dispositif ne remplace pas l’examen et doit être adapté."]],
+  ["ameliEntorse"]);

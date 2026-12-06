@@ -89,7 +89,7 @@ const path = require("node:path");
     await click("tab", '[data-t="cas"]');
     await click("cas-close");
     await page.locator("#cas-cours").selectOption("petit");
-    assert.equal(await page.locator('[data-a="cas-open"]').count(), 30);
+    assert.equal(await page.locator('[data-a="cas-open"]').count(), 39);
     assert.deepEqual(errors, []);
     console.log("Viewport iPhone, flèches, défilement tactile, abandon et nouvelle copie vérifiés.");
   } finally { await browser.close(); }

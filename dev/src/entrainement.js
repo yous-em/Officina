@@ -14,7 +14,9 @@ const ENTRAINEMENT = (() => {
     ["ED 1 transmis", ["o52", "o53"]],
     ["ED 2 transmis", ["o54"]],
     ["Ordonnance transmise", ["o55"]],
-    ["Cas de prise en charge transmis", ["c43", "c44", "c45", "c46"]]
+    ["Cas de prise en charge transmis", ["c43", "c44", "c45", "c46"]],
+    ["ED 1 · M. Petit · partie 1", ["petit-ed1-1", "petit-ed1-6", "petit-ed1-10", "petit-ed1-13", "petit-ed1-32"]],
+    ["ED 1 · M. Petit · partie 2", ["petit-ed1-33", "petit-ed1-37", "petit-ed1-23", "petit-ed1-39"]]
   ];
   const groupes = { annales: sessions, ed };
   const limite = (debut, minutes) => minutes ? debut + minutes * 60_000 : null;

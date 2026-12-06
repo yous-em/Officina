@@ -79,8 +79,9 @@ const tab = t => ui.click("tab", { t });
 
   tab("examens");
   ui.click("epreuve-mode", { mode: "ed" });
-  assert.equal(ui.count(/data-a="epreuve-choix"/g), 23);
-  ui.click("epreuve-choix", { id: "c43" });
+  assert.equal(ui.count(/data-a="epreuve-choix"/g), 32);
+  ui.click("epreuve-choix", { id: "petit-ed1-6" });
+  ui.text("Cas n°6");
   ui.input("epreuve-duree", "1");
   ui.click("epreuve-lancer");
   ui.text("Temps restant");
@@ -88,6 +89,7 @@ const tab = t => ui.click("tab", { t });
   ui.input("epreuve-texte", "Questions à poser");
   ui.tick(61_000);
   ui.text("Questions attendues");
+  ui.text("Cromabak 20 mg/mL");
   ui.text("Questions à poser");
   assert.equal(saved().simulations.active, null);
 

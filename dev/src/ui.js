@@ -108,7 +108,7 @@
     fiche.source = `Thomas Petit · Diaporama original · ${diapo.pages} diapositives`;
   }
   FICHES_COURS.sort((a, b) => a.title.localeCompare(b.title, "fr", { sensitivity: "base" }));
-  const COURS_PETIT = ["dermato", "ophtalmo", "anxiete", "urgence", "sevrage", "voyage", "sport", "attelles", "commentaire"];
+  const COURS_PETIT = ["dermato", "ophtalmo", "anxiete", "urgence", "sevrage", "voyage", "sport", "attelles", "commentaire", "contraception-urgence"];
   const PRODUITS_COURS = { dermato: ["loceryl", "myconail"], sevrage: ["gommeNicorette"] };
   /* Compléments cliniques vérifiés dans les diapositives Petit (p. 3–64).
      Les orientations sont volontairement placées AVANT les traitements. */
@@ -3001,7 +3001,8 @@
   };
   const cleCopie = (mode, sujet) => mode + ":" + sujet;
   const sujetPour = (id) => id?.startsWith("perso-") ? simulations().sujets[id]
-    : (id?.startsWith("c") ? D.CAS : D.ORDOS).find(sujet => sujet.id === id);
+    : D.ORDOS.find(sujet => sujet.id === id) || D.CAS.find(sujet => sujet.id === id);
+  const libelleSujet = (sujet, index) => sujet?.numeroED ? `Cas n°${sujet.numeroED}` : `Sujet ${index + 1}`;
   const informationsSujet = (mode, id) => {
     if (mode === "perso") {
       const sujet = sujetPour(id);
@@ -3013,7 +3014,7 @@
     }
     for (const [groupe, ids] of ENTRAINEMENT.groupes[mode] || []) {
       const index = ids.indexOf(id);
-      if (index >= 0) return { groupe, libelle: "Sujet " + (index + 1) };
+      if (index >= 0) return { groupe, libelle: libelleSujet(sujetPour(id), index) };
     }
     return null;
   };
@@ -3060,7 +3061,7 @@
     const entree = (id, index) => {
       const sujet = sujetPour(id);
       if (!sujet) return "";
-      const libelle = perso ? sujet.titre : (mode === "oral" ? "Ordonnance " : "Sujet ") + (index + 1);
+      const libelle = perso ? sujet.titre : mode === "oral" ? "Ordonnance " + (index + 1) : libelleSujet(sujet, index);
       const contenu = perso ? "Sujet personnel" : sujet.lignes ? sujet.lignes.length + " lignes d’ordonnance" : "Cas de prise en charge";
       const cle = cleCopie(mode, id);
       return `<div class="row epreuve-ligne"><button class="btn ghost grow epreuve-sujet" data-a="epreuve-choix" data-id="${id}" ${active ? "disabled" : ""}>${esc(libelle)}<span class="small">${contenu}</span></button>

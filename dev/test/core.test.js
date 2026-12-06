@@ -16,7 +16,7 @@ ok("données : références valides", () => {
       assert(p.cle.every((l) => p.lignes.includes(l)));
     });
   });
-  assert.strictEqual(D.ORDOS.length, 55); assert.strictEqual(D.CAS.length, 61); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, D.CAS.length); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, D.ORDOS.length);
+  assert.strictEqual(D.ORDOS.length, 55); assert.strictEqual(D.CAS.length, 70); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, D.CAS.length); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, D.ORDOS.length);
   D.CAS.forEach((c) => { c.drugs.forEach((d) => assert(D.DRUGS[d])); assert(D.NOTIONS[c.notion]); c.sources.forEach((x) => assert(D.SRC[x], x)); c.domaines.forEach((x) => assert(D.DOMAINES[x], x)); assert(c.questions.filter((q) => q.attendue).length >= 4); assert.strictEqual(new Set(c.questions.map((q) => q.id)).size, c.questions.length); assert.strictEqual(c.options.filter((o) => o.correct).length, 1); });
   D.CARDS.forEach((k) => { assert(D.NOTIONS[k.notion], k.notion); assert(!k.drug || D.DRUGS[k.drug], k.drug); assert(k.cle && Array.isArray(k.points)); });
   assert.strictEqual(new Set(D.CARDS.map((k) => k.id)).size, D.CARDS.length);
