@@ -37,6 +37,9 @@ const path = require("node:path");
     const titres = await page.locator("#fc-liste .fc-entry strong").allTextContents();
     assert(titres.includes("Hypertension artérielle"));
     assert(titres.includes("Bronchite / Pneumonie"));
+    for (const titre of ["Anxiété, insomnie & fatigue", "Dermatologie", "Ophtalmologie – Otologie", "Premiers soins & Urgences", "Pathologies du sportif", "Sevrage Tabagique", "Le voyageur"]) {
+      assert(titres.includes(titre), titre);
+    }
     assert.deepEqual(titres, [...titres].sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" })));
     await click("fiche-ouvrir", '[data-id="voyage"]');
     const heading = page.getByRole("heading", { name: "Le voyageur", exact: true });

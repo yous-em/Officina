@@ -223,6 +223,20 @@ casCours("chalumeau-chaleur", "menopause", ["gyn"], "Je me réveille trempée la
 Object.assign(DOMAINES, { gyn: { label: "Gynécologie", icone: "cas" } });
 Object.assign(SRC, { petitComptoir: { label: "Thomas Petit · cours de conseil à l’officine, fiches de cours Officina", url: "" } });
 
+DATA.DIAPORAMAS_PETIT = {
+  anxiete: { title: "Anxiété, insomnie & fatigue", pages: 46, reference: "diapos 39 et 45" },
+  dermato: { title: "Dermatologie", pages: 129, reference: "diapos 42–46" },
+  ophtalmo: { title: "Ophtalmologie – Otologie", pages: 94, reference: "diapos 6, 21–22 et 54" },
+  urgence: { title: "Premiers soins & Urgences", pages: 132, reference: "diapos 63–65" },
+  sport: { title: "Pathologies du sportif", pages: 46, reference: "diapos 20–29" },
+  sevrage: { title: "Sevrage Tabagique", pages: 54, reference: "diapos 18–23 et 34–35" },
+  voyage: { title: "Le voyageur", pages: 45, reference: "diapos 4–7" }
+};
+for (const [chapitre, diapo] of Object.entries(DATA.DIAPORAMAS_PETIT)) {
+  SRC["petit-2026-" + chapitre] = { label: "Thomas Petit · " + diapo.title + " · " + diapo.reference, url: "" };
+}
+SRC.petitAttelles = { label: "Thomas Petit · Pathologies du sportif · diapos 19 et 27–29", url: "" };
+
 const petitCas = [
   ["petit-ongle", "dermato", ["dermato"], "Un vernis pour mon ongle",
     "Mon ongle a changé de couleur. Est-ce que je peux mettre un vernis antifongique ?", "Homme de 62 ans.",
@@ -316,7 +330,9 @@ const petitCas = [
      ["Mettre en cause la seule dose de la statine.", "L’association est le point à traiter."]], ["clari"]]
 ];
 for (const [id, fiche, domaines, titre, demande, patient, entretien, decision, distracteurs, sources] of petitCas) {
-  casCours(id, fiche, domaines, titre, demande, patient, entretien, decision, distracteurs, ["petitComptoir", ...sources]);
+  const sourceCours = DATA.DIAPORAMAS_PETIT[fiche] ? "petit-2026-" + fiche
+    : fiche === "attelles" ? "petitAttelles" : "petitComptoir";
+  casCours(id, fiche, domaines, titre, demande, patient, entretien, decision, distracteurs, [sourceCours, ...sources]);
 }
 
 DATA.CAS_COURS = {
