@@ -14,6 +14,54 @@ DRUGS.amoxicilline = { dci: "Amoxicilline", classe: "Pénicilline A (bêta-lacta
   conseils: ["Montrer jusqu'où compléter le flacon avec de l'eau", "Vérifier le dosage du flacon : 125, 250 ou 500 mg pour 5 mL", "Conservation après reconstitution : variable selon le générique", "Donner avant le repas, aller au bout du traitement", "Deux flacons si l'enfant va à la crèche"],
   statut: "partiel", note: "Doses et durées telles que données en cours (recommandations pédiatriques 2024). Non recoupées avec le RCP.", sources: ["coursPed", "recoOrl"] };
 
+/* CM4 Petit — prise en charge dermatologique, ronéo PH5 S1.
+   Les priorités de mémorisation suivent les annotations orales des étudiants.
+   Les situations non détaillées dans le cours ne reçoivent pas de posologie inventée. */
+Object.assign(SRC, {
+  cm4Petit: { label: "CM4 Petit — prise en charge dermatologique (ronéo annoté, PH5 S1)", url: "" }
+});
+Object.assign(NOTIONS, { "dermato-bacterienne": "Dermatoses bactériennes : traitement exigible au CM4" });
+DRUGS.amoxicilline.poso.push("**Érysipèle / DHBNN non nécrosante, adulte** : **50 mg/kg/j** en **3 prises**, maximum **6 g/j**, pendant **7 jours** (CM4 Petit — à retenir)");
+DRUGS.amoxicilline.complementDermato = "**Indication dermatologique :** érysipèle/DHBNN de l’adulte, en première intention. **50 mg/kg/j en 3 prises, maximum 6 g/j, pendant 7 jours** (CM4 Petit).";
+DRUGS.amoxicilline.sources.push("cm4Petit");
+DRUGS.amoxicilline.note += " Ajout dermatologie : posologie adulte DHBNN et périmètre de mémorisation issus du CM4 Petit (ronéo).";
+DRUGS.pristinamycine = {
+  dci: "Pristinamycine", classe: "Streptogramine (synergistine)", domaine: "infectio",
+  poso: ["**Érysipèle / DHBNN adulte, allergie aux pénicillines** : **1 g, 3 fois par jour, pendant 7 jours** (CM4 Petit)"],
+  alertes: ["Alternative à l'amoxicilline dans le contexte de la DHBNN adulte avec allergie aux pénicillines", "Vérifier les contre-indications et interactions sur le RCP avant dispensation"],
+  conseils: ["Respecter les trois prises quotidiennes et la durée prescrite"],
+  statut: "partiel", note: "Indication et posologie issues du ronéo CM4 Petit ; fiche pharmacologique complète et RCP à vérifier.", sources: ["cm4Petit"]
+};
+DRUGS.clindamycine = {
+  dci: "Clindamycine", classe: "Lincosamide", domaine: "infectio",
+  poso: ["**Érysipèle / DHBNN adulte, allergie aux pénicillines** : **1,8 g/j en 3 prises pendant 7 jours**", "**Poids > 100 kg** : jusqu'à **2,4 g/j en 3 prises** (CM4 Petit)"],
+  alertes: ["Risque de diarrhée sévère / colite à Clostridioides difficile", "Vérifier les contre-indications et interactions sur le RCP avant dispensation"],
+  conseils: ["Respecter les trois prises quotidiennes", "Diarrhée importante ou persistante : consulter rapidement"],
+  statut: "partiel", note: "Indication et posologie issues du ronéo CM4 Petit ; autres données de sécurité à confirmer sur le RCP.", sources: ["cm4Petit"]
+};
+DRUGS.amoxicilline_acide_clavulanique = {
+  dci: "Amoxicilline + acide clavulanique", classe: "Pénicilline A + inhibiteur de bêta-lactamases", domaine: "infectio",
+  poso: ["**DHBNN avec morsure comme porte d'entrée** : connaître l'association ; **posologie non exigée au CM4 Petit**"],
+  alertes: ["Allergie aux pénicillines", "Vérifier les antécédents d'atteinte hépatique sous amoxicilline/acide clavulanique"],
+  conseils: ["Prendre au début du repas selon la prescription", "Respecter la durée prescrite"],
+  statut: "partiel", note: "Indication particulière tirée du CM4 Petit ; posologie volontairement omise car non exigible pour cette indication dans le cours.", sources: ["cm4Petit"]
+};
+const DERMATO_CM4 = [
+  { titre: "Érysipèle (DHBNN) — adulte", essentiel: "**Orientation médicale systématique**. 1re intention : **amoxicilline 50 mg/kg/j en 3 prises, max. 6 g/j, 7 jours**.", complement: "Allergie aux pénicillines : **pristinamycine 1 g × 3/j** ou **clindamycine 1,8 g/j en 3 prises** (jusqu'à **2,4 g/j si > 100 kg**), pendant **7 jours**. En cas de morsure : **amoxicilline + acide clavulanique** (retenir l'association, pas la posologie)." },
+  { titre: "Impétigo", essentiel: "Mesures d'hygiène en première intention ; **mupirocine locale 2 applications/j pendant 5 jours** selon le contexte décrit au cours.", complement: "Formes graves : **antibiothérapie orale, à titre informatif** ; **ni antibiotique ni posologie orale à apprendre**. Orientation si ecthyma, > 2 % de surface corporelle, > 6 lésions ou extension rapide." },
+  { titre: "Furoncle", essentiel: "Isolé : **pas d'antibiotique**, hygiène et protection ; compliqué : **antibiothérapie orale**.", complement: "Le ronéo ne demande pas ici de mémoriser une molécule et sa posologie pour les formes compliquées." },
+  { titre: "Panaris péri-unguéal", essentiel: "Sans abcès : eau et savon, séchage, pansement sec, bains d'eau chaude **15 min, 4 fois/j**.", complement: "Orientation si absence d'amélioration à 3 jours, abcès, terrain à risque. Le ronéo cite la **cloxacilline 50 mg/kg/j en 3 prises (max. 4 g/j) pendant 7 jours** chez les patients à risque de complications." }
+];
+
+DATA.DERMATO_CM4 = DERMATO_CM4;
+CARDS.push(
+  { id: "cm4-dhbn-amox", notion: "dermato-bacterienne", drug: "amoxicilline", recto: "Érysipèle (DHBNN) de l'adulte : antibiotique de 1re intention, dose, prises, durée ?", cle: "**Amoxicilline 50 mg/kg/j en 3 prises**, max. **6 g/j**, **7 jours**.", points: [["Orientation", "**Médicale systématique**"], ["Source", "CM4 Petit — ronéo"]] },
+  { id: "cm4-dhbn-allergie", notion: "dermato-bacterienne", drug: "clindamycine", recto: "DHBNN adulte : alternatives si allergie aux pénicillines ?", cle: "**Pristinamycine 1 g × 3/j** ou **clindamycine 1,8 g/j en 3 prises**, pendant **7 jours**.", points: [["Si > 100 kg", "Clindamycine jusqu'à **2,4 g/j** en 3 prises"]] },
+  { id: "cm4-dhbn-morsure", notion: "dermato-bacterienne", drug: "amoxicilline_acide_clavulanique", recto: "DHBNN : que retenir en cas de morsure comme porte d'entrée ?", cle: "**Amoxicilline + acide clavulanique**.", points: [["Examen", "Posologie particulière **non exigée** dans le CM4 Petit"]] },
+  { id: "cm4-impetigo-grave", notion: "dermato-bacterienne", drug: null, recto: "Impétigo grave : faut-il apprendre l'antibiotique oral et sa posologie ?", cle: "**Non** : retenir **antibiothérapie orale**, mais **molécule et posologie à titre informatif**.", points: [["Source", "CM4 Petit — ronéo"]] }
+);
+
+
 const L = (id, libelle, poso, duree, origine, drug) => ({ id, libelle, poso, duree, origine, drug: drug || null });
 const PB = (o) => Object.assign({ priorite: 2, statut: "partiel", devenir: null }, o);
 const NOTE_PED = "Correction construite à partir des recommandations données en cours ; elle n'a pas été corrigée par l'enseignante.";

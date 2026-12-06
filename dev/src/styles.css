@@ -244,3 +244,112 @@ main > * { flex-shrink: 0; }
 .crit .case svg { width: 16px; height: 16px; }
 .crit[aria-pressed="true"] { border-color: var(--accent, #2b6cb0); }
 .crit[aria-pressed="true"] .case { background: var(--accent, #2b6cb0); border-color: var(--accent, #2b6cb0); color: #fff; }
+
+/* Bibliothèque des fiches de cours */
+.fc-extra{margin:12px 0;font-size:13px;color:var(--muted)}.fc-extra>summary{cursor:pointer;font-weight:600;padding:8px 0}.fc-extra .fc-prose{padding:10px 0;color:var(--ink)}.fc-guidance{font-size:13px;color:var(--muted);line-height:1.5;margin:14px 0}.fc-accordion{border:1px solid var(--line);border-radius:13px;background:var(--surface);margin:10px 0;overflow:hidden}.fc-accordion>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:15px 16px;font-weight:700;line-height:1.35}.fc-accordion>summary::-webkit-details-marker{display:none}.fc-accordion[open]>summary{border-bottom:1px solid var(--line)}.fc-family>summary{font-size:16px}.fc-family>summary small{font-size:12px;font-weight:500;color:var(--muted)}.fc-condition{margin:7px 0;border-radius:10px}.fc-condition>summary{font-size:14px;padding:12px}.fc-chevron{color:var(--muted);transition:transform .2s}.fc-accordion[open]>summary .fc-chevron{transform:rotate(180deg)}.fc-family-body{padding:5px 11px 12px}.fc-detail{padding:14px;line-height:1.55;font-size:14px}.fc-detail h4{margin:16px 0 8px;font-size:14px}.fc-detail ul,.fc-detail ol{padding-left:20px;margin:8px 0}.fc-detail li{margin:5px 0}.fc-product{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:4px}.fc-product strong{font-size:14px}.fc-product small,.fc-secondary{color:var(--muted);font-size:12px}.fc-product p{margin:6px 0}.fc-dose{font-size:17px;font-weight:800;color:var(--accent)}.fc-key{font-size:13px;font-weight:600}.fc-secondary{margin-top:14px;line-height:1.5}.fc-prose{white-space:pre-line;line-height:1.6}.fc-alert p{white-space:pre-line}.fc-focus,.fc-exam{margin:10px 0}
+.fc-pec-intro{padding:15px;border:2px solid #b45309;border-radius:14px;margin:12px 0;background:#fff7ed;color:#7c2d12}.fc-pec-intro p{font-size:13px;line-height:1.55;margin:6px 0 0}.fc-pec{margin:14px 0;padding:16px}.fc-pec h3{font-size:17px;margin:0 0 12px}.fc-pec>div{margin:10px 0;line-height:1.5;font-size:14px}.fc-pec p{margin:5px 0}.fc-alert{padding:11px;border-left:4px solid #c2410c;background:#fff7ed;border-radius:6px}.fc-sticky{position:static;background:transparent;padding:0;box-shadow:none}
+.fc-eyebrow {font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--accent);margin:0 0 5px}
+.fc-search {margin:14px 0}.fc-search input {width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--surface);font:inherit;color:var(--ink)}
+.fc-entry {justify-content:space-between;align-items:center;gap:14px;text-align:left}.fc-entry span{display:flex;flex-direction:column;gap:5px;min-width:0}.fc-entry small{font-size:11px;line-height:1.4;color:var(--ink-2)}.fc-entry svg{width:19px;height:19px;flex-shrink:0}
+.fc-section{margin:12px 0}.fc-section h2{font-size:16px;margin:0 0 10px}.fc-section ul{padding-left:20px;margin:0}.fc-section li{line-height:1.6;margin:0 0 9px;font-size:14px}.fc-section li:last-child{margin-bottom:0}
+.fc-focus,.fc-exam,.fc-info{padding:14px 15px;border-radius:13px;margin:12px 0;border:1px solid var(--line);background:var(--accent-soft)}.fc-focus strong,.fc-exam strong,.fc-info strong{display:block;font-size:14px}.fc-focus p,.fc-exam p,.fc-info p{margin:6px 0 0;line-height:1.6;font-size:14px}.fc-exam{background:#f2f4f8}.fc-info{background:#f8f5ed}.fc-source{font-size:12px;line-height:1.5;margin:14px 0}
+nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
+.fc-travel-key{background:#ffe69b;color:#302509;border-radius:.18em;padding:.06em .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fc-focus-pec mark,.fc-derm-orientation mark{font-weight:750;color:#302509;background:#ffe69b}
+
+/* Présentation des fiches de prise en charge */
+.fc-pec.pec-reading,.fc-travel.pec-reading {
+  display:grid; gap:10px; margin:0; padding:0;
+}
+.pec-reading .fc-family { margin:0; }
+.pec-reading .fc-guidance { margin:0 0 2px; color:var(--ink-2); }
+.pec-reading .fc-family > summary { padding:14px 15px; }
+.pec-reading .fc-family[open] > summary { background:var(--accent-soft); }
+.pec-reading .fc-family > .fc-detail { padding:7px 9px 10px; background:var(--paper); }
+.pec-reading .fc-condition { margin:6px 0 0; }
+.pec-reading .fc-condition > summary { padding:11px 13px; }
+.pec-reading .fc-condition > .fc-detail { padding:13px; }
+.pec-reading .fc-chevron { flex:none; }
+.pec-reading .fc-accordion[open] > summary > .fc-chevron { transform:rotate(180deg); }
+.pec-reading .fc-accordion:not([open]) > summary > .fc-chevron { transform:none; }
+.pec-reading .pec-content { display:grid; gap:13px; }
+.pec-reading .pec-notes { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
+.pec-reading .pec-note { margin:0; padding-left:13px; position:relative; }
+.pec-reading .pec-note::before {
+  content:""; position:absolute; left:1px; top:.72em; width:4px; height:4px;
+  background:var(--accent); border-radius:50%;
+}
+.pec-reading .pec-note.pec-priority {
+  padding:8px 9px; background:#fff9e6; border-radius:7px;
+}
+.pec-reading .pec-note.pec-priority::before { display:none; }
+.pec-reading .pec-content > p,.pec-reading .pec-med p { margin:0; }
+.pec-reading .pec-notes + .pec-notes { border-top:1px solid var(--line); padding-top:12px; }
+.pec-reading .pec-block h4 {
+  margin:0 0 6px; font-size:13px; color:var(--ink-2);
+}
+.pec-reading .pec-med,.pec-reading .fc-product {
+  min-width:0; overflow-wrap:anywhere; margin:0; border:1px solid var(--line);
+  background:#f6faf8; padding:11px 12px; border-radius:9px;
+}
+.pec-reading .pec-med h4 {
+  margin:0 0 4px; font-size:15px; color:var(--accent); line-height:1.35;
+}
+.pec-reading .pec-med .pec-label {
+  margin:0 0 8px; font-size:12px; font-weight:700; color:var(--ink-2);
+}
+.pec-reading .pec-drug { color:#075844; font-weight:760; }
+.pec-reading .fc-product + .fc-product { margin-top:9px; }
+.pec-reading .fc-product > strong { color:var(--accent); }
+.pec-reading .fc-extra > .fc-prose { padding:10px 0 0; }
+.pec-reading .fc-detail .fc-secondary { color:var(--ink-2); }
+@media(max-width:370px) {
+  .pec-reading .fc-family > .fc-detail { padding:5px 6px 8px; }
+  .pec-reading .fc-condition > .fc-detail { padding:10px; }
+}
+
+/* Guide illustré des attelles */
+.ortho-guide { display:grid; gap:12px; }
+.ortho-guide h2 { font-size:18px; }
+.ortho-guide .ortho-first { display:grid; gap:9px; }
+.ortho-guide .ortho-first .pec-content { font-size:14px; line-height:1.55; }
+.ortho-guide .ortho-alert { padding:10px 11px; border-radius:8px; background:#fff4de; font-size:14px; }
+.ortho-guide .ortho-fit { display:grid; gap:5px; padding-left:20px; margin:3px 0; font-size:14px; }
+.ortho-guide .ortho-card { display:grid; grid-template-columns:minmax(100px,1fr) minmax(0,2fr); gap:12px; align-items:start; }
+.ortho-guide figure { margin:0; }
+.ortho-guide figure img { width:100%; height:auto; display:block; border-radius:8px; }
+.ortho-guide dl { display:grid; gap:8px; margin:0; }
+.ortho-guide dl dt { color:var(--accent); font-weight:750; }
+.ortho-guide dl dd { margin:1px 0 0; }
+.ortho-guide .fc-secondary a { font-weight:650; }
+.ortho-guide .ortho-refs { font-size:12px; color:var(--ink-2); }
+@media(max-width:420px) {
+  .ortho-guide .ortho-card { grid-template-columns:1fr; }
+  .ortho-guide figure img { width:min(100%,180px); }
+}
+.pec-recall-modes {display:grid;grid-template-columns:.65fr 1.15fr 1.15fr;gap:5px}
+.pec-recall-modes button {border:1px solid var(--line);color:var(--ink-2);background:var(--surface);border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;min-height:44px}
+.pec-recall-modes button[aria-pressed=true] {background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.pec-recall-modes [data-pec-count] {font-variant-numeric:tabular-nums;font-weight:800}
+.pec-recall-tree {display:grid;gap:9px}
+.pec-recall-card {margin:5px 0;border-radius:9px}
+.pec-recall-card > summary {font-size:14px;padding:10px 11px;overflow-wrap:anywhere}
+.pec-recall-card > .fc-detail {padding:12px;overflow-wrap:anywhere}
+.pec-recall-path {display:block;color:var(--ink-2);font-size:11px;margin-bottom:4px;font-weight:550}
+.pec-recall-evaluation {padding-top:10px;border-top:1px solid var(--line)}
+.pec-recall-evaluation > p {margin:0 0 6px;font-weight:650}
+.pec-recall-evaluation > .pec-recall-feedback {font-size:12px;line-height:1.4;margin:7px 0 0;color:var(--ink-2)}
+.pec-recall-grades {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.pec-recall-grades button {display:grid;gap:2px;min-height:50px;padding:5px 2px;font-size:clamp(10px,2.95vw,13px);border:1px solid #8ab7a3;border-radius:7px;background:#e6f4ec;color:#164332;line-height:1.25}
+.pec-recall-grades button:first-child {background:#fbeae6;color:#812b23;border-color:#d68d85}
+.pec-recall-grades button:nth-child(2) {background:#fff0dc;color:#783c12;border-color:#d6a16d}
+.pec-recall-grades button:last-child {background:#d3ebe0}
+.pec-recall-grades small {font-size:10px}
+.pec-recall-grades button:disabled:not([aria-pressed=true]) {opacity:.56}
+.pec-recall-grades button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-3px}
+.pec-recall-ortho {width:min(100%,220px);height:auto;border-radius:8px}
+
+.epreuve-ligne .epreuve-sujet { display: grid; gap: 2px; text-align: left; }
+.epreuve-ligne button:disabled { opacity: .6; }
+.copie-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+#epreuve-temps { font-variant-numeric: tabular-nums; }

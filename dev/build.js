@@ -39,6 +39,7 @@ ${strip(r("data20.js"))}
 ${strip(r("data21.js"))}
 ${strip(r("data17.js"))}
 ${strip(r("core.js"))}
+${strip(r("entrainement.js"))}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>
 </html>

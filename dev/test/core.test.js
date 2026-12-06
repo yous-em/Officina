@@ -22,7 +22,12 @@ ok("données : références valides", () => {
   assert.strictEqual(new Set(D.CARDS.map((k) => k.id)).size, D.CARDS.length);
   Object.values(D.RAPPELS).forEach((r) => { r.sources.forEach((x) => assert(D.SRC[x], x)); r.lignes.forEach((l) => assert.strictEqual(l.length, r.colonnes.length)); });
   Object.values(D.DRUGS).forEach((m) => { (m.rappels || []).forEach((x) => assert(D.RAPPELS[x])); if (m.complet) { m.complet.interactions.forEach((i) => assert(D.NIVEAUX[i[0]], i[0])); ['g', 'a'].forEach((k) => assert(['ci', 'asdec', 'pe', 'ok'].includes(m.complet.grossesse[k]))); ['identite', 'mecanisme', 'indications', 'posologies', 'administration', 'ci', 'surveillance', 'cinetique'].forEach((k) => assert(m.complet[k].length, k)); } });
-  assert.strictEqual(Object.values(D.DRUGS).filter((m) => m.complet).length, Object.keys(D.DRUGS).length);
+  assert.deepStrictEqual(Object.keys(D.DRUGS).filter(id => !D.DRUGS[id].complet).sort(),
+    ["amoxicilline_acide_clavulanique", "clindamycine", "pristinamycine"]);
+  const sujets = require("../src/entrainement.js").groupes;
+  for (const groupes of Object.values(sujets)) for (const [, ids] of groupes) {
+    for (const id of ids) assert(D.ORDOS.concat(D.CAS).some(sujet => sujet.id === id), id);
+  }
   D.ORDOS.forEach((o) => (o.rappels || []).forEach((x) => assert(D.RAPPELS[x])));
   assert.strictEqual(D.METHODE.length, 10);
   Object.values(D.DRUGS).forEach((m) => m.sources.forEach((s) => assert(D.SRC[s], s)));
@@ -144,7 +149,7 @@ ok("lots 11-12 : fiches de classe", () => {
     f.sources.forEach((s) => assert(D.SRC[s], s)); (f.rappels || []).forEach((r) => assert(D.RAPPELS[r], r));
     f.drugs.forEach((d) => { assert(D.DRUGS[d], d); assert(!vus[d], "deux classes " + d); vus[d] = 1; });
   });
-  Object.keys(D.DRUGS).forEach((d) => assert(D.CLASSE_DE[d], "sans classe " + d));
+  assert.deepStrictEqual(Object.keys(D.DRUGS).filter(id => !D.CLASSE_DE[id]).sort(), ["clindamycine", "pristinamycine"]);
   assert(D.REFLEXES.length > 40);
 });
 

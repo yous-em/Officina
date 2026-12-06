@@ -365,6 +365,11 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .pec-recall-grades button:disabled:not([aria-pressed=true]) {opacity:.56}
 .pec-recall-grades button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-3px}
 .pec-recall-ortho {width:min(100%,220px);height:auto;border-radius:8px}
+
+.epreuve-ligne .epreuve-sujet { display: grid; gap: 2px; text-align: left; }
+.epreuve-ligne button:disabled { opacity: .6; }
+.copie-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+#epreuve-temps { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -7204,6 +7209,67 @@ function fileRevision(store, data, day, maxNouvelles) {
 }
 const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRevision };
 
+/* Provenance des sujets déjà transcrits dans Officina. */
+const ENTRAINEMENT = (() => {
+  const sessions = [
+    ["Annale 2021–2022", ["o20", "o21", "o36"]],
+    ["Annale 2022–2023", ["o22", "o23", "o24", "o25"]],
+    ["Annale 2024–2025", ["o26", "o27", "o28"]]
+  ];
+  const ed = [
+    ["ED · Boulin", ["o13", "o14", "o19"]],
+    ["ED · Fagnoni", ["o15", "o16"]],
+    ["ED · Cransac", ["o17", "o18"]],
+    ["ED · Freppel", ["o29", "o30", "o31", "o32", "o33", "o34", "o35"]],
+    ["Support transmis · Ordo 7c", ["o51"]],
+    ["ED 1 transmis", ["o52", "o53"]],
+    ["ED 2 transmis", ["o54"]],
+    ["Ordonnance transmise", ["o55"]],
+    ["Cas de prise en charge transmis", ["c43", "c44", "c45", "c46"]]
+  ];
+  const groupes = { annales: sessions, ed };
+  const limite = (debut, minutes) => minutes ? debut + minutes * 60_000 : null;
+  const ecoule = (copie, maintenant) => copie.fin ?? (copie.limite === null ? maintenant : Math.min(maintenant, copie.limite));
+
+  function reprises(store, data) {
+    const notions = new Map(), cartes = new Map(data.CARDS.map(carte => [carte.id, carte]));
+    for (const reponse of store.reviews) {
+      const carte = cartes.get(reponse.id);
+      if (carte) ranger(carte.notion, "carte:" + carte.id, reponse.day, reponse.g <= 2, { carte });
+    }
+    for (const essai of store.attempts) {
+      const parNotion = new Map();
+      for (const detail of essai.details || []) {
+        const manque = !detail.trouve || (detail.max > 0 && detail.score < 0.7 * detail.max);
+        parNotion.set(detail.notion, manque || parNotion.get(detail.notion));
+      }
+      for (const [notion, manque] of parNotion) ranger(notion, essai.kind + ":" + essai.id, essai.day, manque, { essai });
+    }
+    for (const copie of Object.values(store.simulations?.copies || {})) {
+      for (const detail of Object.values(copie.relecture || {})) {
+        ranger(detail.notion, "simulation:" + copie.sujet, copie.jour ?? Math.floor(copie.fin / 86_400_000), detail.manque, { copie });
+      }
+    }
+
+    function ranger(notion, activite, jour, manque, origine) {
+      if (!data.NOTIONS[notion]) return;
+      if (!notions.has(notion)) notions.set(notion, new Map());
+      const activites = notions.get(notion);
+      const precedent = activites.get(activite);
+      if (!precedent || precedent.jour <= jour) activites.set(activite, { jour, manque, ...origine });
+    }
+
+    return [...notions].flatMap(([notion, activites]) => {
+      const resultats = [...activites.values()];
+      const jour = Math.max(...resultats.map(resultat => Math.floor(resultat.jour)));
+      const erreurs = resultats.filter(resultat => resultat.manque && Math.floor(resultat.jour) === jour);
+      return erreurs.length ? [{ notion, jour, erreurs }] : [];
+    }).sort((a, b) => b.jour - a.jour || b.erreurs.length - a.erreurs.length);
+  }
+
+  return { groupes, limite, ecoule, reprises };
+})();
+
 /* Interface. Rendu par chaînes HTML, un seul écouteur de clics délégué. */
 (() => {
   const D = DATA, C = CORE;
@@ -7215,7 +7281,7 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
 
   /* ---------- Sauvegarde locale ---------- */
   const KEY = "officina.v1";
-  const vide = () => ({ v: 1, cards: {}, reviews: [], attempts: [], days: {}, pecRecall: {}, custom: [], edits: {}, susp: {}, maj: 0 });
+  const vide = () => ({ v: 1, cards: {}, reviews: [], attempts: [], days: {}, pecRecall: {}, simulations: { active: null, copies: {}, sujets: {} }, custom: [], edits: {}, susp: {}, maj: 0 });
   let store = vide(), stockageOk = true;
   try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(vide(), JSON.parse(raw)); } catch (e) { stockageOk = false; }
   const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { stockageOk = false; } };
@@ -7227,7 +7293,7 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     nuage.set(JSON.parse(JSON.stringify(store))).then(() => { etatNuage = "ok"; }, () => { etatNuage = "erreur"; }).then(() => { ecrit = false; if (sale) pousser(); });
   };
   const save = () => { store.maj = Date.now(); saveLocal(); pousser(); };
-  const aDuContenu = (o) => !!(o && ((o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || Object.keys(o.pecRecall || {}).length || Object.keys(o.edits || {}).length));
+  const aDuContenu = (o) => !!(o && ((o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || Object.keys(o.pecRecall || {}).length || o.simulations?.active || Object.keys(o.simulations?.copies || {}).length || Object.keys(o.simulations?.sujets || {}).length || Object.keys(o.edits || {}).length));
   const brancherNuage = async () => {
     try {
       const cl = window.claude; if (!cl || !cl.use) { etatNuage = "absent"; return; }
@@ -7271,7 +7337,7 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     ordonnances: '<path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 12h7M9 16h5M9 8h3"/>',
     cas: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     medicaments: '<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.6 8.2l4.6 6.6"/>',
-    progres: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    examens: '<path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8M8 16h6"/>',
     fiches: '<path d="M4 5.5C7 4 10 4 12 6v14c-2-2-5-2-8-1zM12 6c2-2 5-2 8-.5V19c-3-1-6-1-8 1z"/>',
     cartes: '<rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v12"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
@@ -9584,9 +9650,10 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       <div id="fc-liste" class="stack">${liste.length ? liste.map(x => `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="${x.id}"><span><strong>${esc(x.title)}</strong><small>${esc(x.source)}</small></span>${ic("chevron")}</button>`).join("") : '<p class="muted">Aucune fiche trouvée.</p>'}</div>
       <p class="muted fc-source">${FICHES_COURS.length} thèmes. Les synthèses distinguent les données des supports et les thèmes réellement vus aux annales.</p>`;
   }
-  const TABS = ["accueil", "ordonnances", "cas", "cartes", "medicaments", "fiches", "progres"];
-  const TAB_LABEL = { accueil: "Accueil", ordonnances: "Ordonnances", cas: "Cas", cartes: "Cartes", medicaments: "Médicaments", fiches: "Fiches", progres: "Progrès" };
+  const TABS = ["accueil", "ordonnances", "cas", "cartes", "medicaments", "fiches", "examens"];
+  const TAB_LABEL = { accueil: "Accueil", ordonnances: "Ordonnances", cas: "Cas", cartes: "Cartes", medicaments: "Médicaments", fiches: "Fiches", examens: "Examens" };
   const S = { pecMode: "cours", ficheCours: null, ficheRecherche: "", tab: "accueil", ordo: null, cas: null, cls: null, hl: null, refl: Math.floor(Math.random() * D.REFLEXES.length), rev: null, filtre: { niveau: 0 }, q: "", outil: null, ordoVue: "ordos", cr: null, dose: null,
+    epreuve: { mode: "annales", liste: false, choix: null, copie: null, nouveau: null, confirme: false },
     cartes: { q: "", etat: "toutes", tri: "echeance", drug: null, ouvert: null, edit: null, ids: [], suppr: false } };
 
   /* ---------- Cartes : celles de l'application, ses modifications, ses propres cartes ---------- */
@@ -9663,60 +9730,66 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
 
   /* ---------- Accueil ---------- */
   function programme() {
-    const d = day(), st = C.stats(store, DV(), d);
-    const file = C.fileRevision(store, DV(), d, 8);
-    const revAuj = store.reviews.some((r) => r.day === d);
+    const st = C.stats(store, DV(), day());
     const o = choisir("ordo", D.ORDOS), c = choisir("cas", D.CAS);
     return { st, items: [
-      { a: "rev-start", icone: "cartes", titre: file.length ? `${file.length} carte${file.length > 1 ? "s" : ""} à réviser` : "Révisions à jour", sous: "Révisions espacées", fait: !file.length && revAuj },
       { a: "ordo-open", id: o.id, icone: "ordonnances", titre: `Ordonnance : ${o.titre}`, sous: `Niveau ${o.niveau} · ${o.resume}`, fait: faitAujourdhui("ordo") },
       { a: "cas-open", id: c.id, icone: "cas", titre: `Cas : ${c.titre}`, sous: `Niveau ${c.niveau} · ${c.type}`, fait: faitAujourdhui("cas") }
     ] };
   }
+
   function fileSeanceDuJour() {
     const d = day();
-    const answered = new Set(store.reviews.filter(review => review.day === d).map(review => review.id));
-    const { due, nouvelles } = C.stats(store, DV(), d);
-    let newSlots = Math.max(0, 8 - Object.values(store.cards).filter(card => card.first === d).length);
-    const eligible = due.concat(nouvelles).filter(card => !answered.has(card.id));
-    const ordos = eligible.filter(card => card.miniOrdo).map(card => card.id);
-    const meds = [];
-    for (const group of [due, nouvelles]) {
-      const byTopic = new Map();
-      for (const card of group) {
-        if (card.miniOrdo || answered.has(card.id)) continue;
-        if (!byTopic.has(card.notion)) byTopic.set(card.notion, []);
-        byTopic.get(card.notion).push(card.id);
-      }
-      const topics = [...byTopic.values()];
-      const offset = topics.length ? d % topics.length : 0;
-      const rotated = topics.slice(offset).concat(topics.slice(0, offset));
-      while (rotated.some(topic => topic.length)) {
-        for (const topic of rotated) if (topic.length) meds.push(topic.shift());
-      }
+    const reponses = new Map();
+    for (const review of store.reviews) {
+      if (review.day !== d) continue;
+      const vues = reponses.get(review.id) || [];
+      vues.push(review.g);
+      reponses.set(review.id, vues);
     }
+    const { due, nouvelles } = C.stats(store, DV(), d);
     const pec = pecDueCards().map(card => "pec:" + card.id);
-    const lanes = [ordos, meds, pec];
-    const start = d % lanes.length;
-    const file = [];
+    const attente = new Set(ENTRAINEMENT.reprises(store, DV()).map(item => item.notion));
+    const ordre = (a, b) => Number(attente.has(b.notion)) - Number(attente.has(a.notion));
+    const aRetester = due.filter(carte => reponses.get(carte.id)?.length === 1 && reponses.get(carte.id)[0] === 1);
+    const echeances = due.filter(carte => !reponses.has(carte.id)).sort(ordre);
+    const priorites = echeances.filter(carte => attente.has(carte.notion));
+    const ordinaires = echeances.filter(carte => !attente.has(carte.notion));
+    const nouvellesTriees = nouvelles.slice().sort(ordre);
+    const medi = ordinaires.filter(carte => !carte.miniOrdo).map(carte => carte.id);
+    const ordos = ordinaires.filter(carte => carte.miniOrdo).map(carte => carte.id);
+    const lanes = [ordos, medi, pec];
+    const file = priorites.map(carte => carte.id).slice(0, 8);
     while (file.length < 8 && lanes.some(lane => lane.length)) {
       for (let i = 0; i < lanes.length && file.length < 8; i++) {
-        const lane = lanes[(start + i) % lanes.length];
-        while (lane.length) {
-          const id = lane.shift();
-          const isNew = !id.startsWith("pec:") && !store.cards[id]?.reps;
-          if (isNew && !newSlots) continue;
-          if (isNew) newSlots--;
-          file.push(id);
-          break;
+        const lane = lanes[(d + i) % lanes.length];
+        if (lane.length) file.push(lane.shift());
+      }
+    }
+    file.push(...aRetester.map(carte => carte.id).slice(0, 8 - file.length));
+    const dejaVues = Object.values(store.cards).filter(carte => carte.first === d).length;
+    const quota = Math.min(8 - file.length, Math.max(0, 8 - dejaVues));
+    if (quota > 0) {
+      const axes = [nouvellesTriees.filter(carte => carte.miniOrdo), nouvellesTriees.filter(carte => !carte.miniOrdo)];
+      const notions = new Set();
+      const choisies = [];
+      while (choisies.length < quota && axes.some(axe => axe.length)) {
+        for (const axe of axes) {
+          if (!axe.length || choisies.length >= quota) continue;
+          const index = Math.max(0, axe.findIndex(carte => !notions.has(carte.notion)));
+          const [carte] = axe.splice(index, 1);
+          notions.add(carte.notion);
+          choisies.push(carte.id);
         }
       }
+      file.push(...choisies);
     }
     return file;
   }
 
   function vAccueil() {
     const { st, items } = programme();
+    const reprises = reprisesCiblees();
     const count = fileSeanceDuJour().length, h = new Date().getHours();
     const d0 = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), date = d0.charAt(0).toUpperCase() + d0.slice(1);
     const jse = joursSansExport();
@@ -9726,19 +9799,15 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     <section class="hero"><div class="grow"><h2>Séance du jour</h2>
       <p>${count ? `${count} question${count > 1 ? "s" : ""} · Tu peux t’arrêter après chaque réponse.` : "Tu as fait les questions disponibles pour cette séance."}</p>
       ${count ? '<button class="btn" data-a="seance-du-jour">Lancer la séance</button>' : ""}</div></section>
+    <button class="card tap" data-a="tab" data-t="examens"><span class="tile">${ic("examens")}</span><span class="grow stack"><b>S’entraîner pour une épreuve</b><span class="small">Annales et ED du PH5 · oral de 6e année</span></span>${ic("chevron")}</button>
+    <button class="card tap" data-a="tab" data-t="progres"><span class="grow stack"><b>À revoir</b><span class="small">${reprises.length ? `${reprises.length} notion${reprises.length > 1 ? "s" : ""} à retravailler` : "Tes exercices à reprendre et ta sauvegarde"}</span></span>${ic("chevron")}</button>
     ${(() => { const r = D.REFLEXES[S.refl]; return r ? reflexeBox([r.t], `<span class="small">Change à chaque passage</span>`).replace("</div><p>", `</div><h3 class="rtit">${esc(FI[r.fiche].nom)}</h3><p>`).replace("</article>", `<div class="wrap"><button class="chip" data-a="cls-open" data-id="${r.fiche}">Fiche : ${esc(FI[r.fiche].nom)}</button><button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>`) : ""; })()}
     ${rappelExport}
     <section class="stack"><h3>Au programme</h3>
       ${items.map((x) => `<button class="card tap ${x.fait ? "done" : ""}" data-a="${x.a}" data-id="${x.id || ""}"><span class="tile">${ic(x.fait ? "check" : x.icone)}</span><span class="grow"><span class="titre" style="font-weight:600;display:block">${esc(x.titre)}</span><span class="small">${esc(x.fait ? "Fait aujourd'hui" : x.sous)}</span></span>${ic("chevron").replace("<svg", '<svg width="18" height="18" style="color:var(--ink-3)"')}</button>`).join("")}
     </section>
-    <section class="stack"><h3>À retravailler</h3>
-      ${st.lacunes.length ? `<div class="card stack">${st.lacunes.map(barreNotion).join("")}</div>` : `<p class="muted">Les notions à revoir apparaîtront ici après vos premiers exercices.</p>`}
-    </section>
-    <section class="jauges"><div class="jauge"><span class="small">Je sais</span><b>${pct(st.sais)}</b><span class="small">Cartes de révision</span></div><div class="jauge"><span class="small">Je sais appliquer</span><b>${pct(st.applique)}</b><span class="small">Ordonnances et cas</span></div></section>
     <p class="bandeau">Outil de formation. Il ne remplace ni le RCP ni la validation pharmaceutique.</p>`;
   }
-  const barreNotion = (n) => `<div class="notion"><div class="tete"><span>${esc(n.label)}</span><span>${pct(n.global)}</span></div><div class="barre"><i style="width:${n.global || 0}%"></i></div></div>`;
-
   /* ---------- Ordonnances ---------- */
   function vOrdoListe() {
     const nivs = [...new Set(D.ORDOS.map((o) => o.niveau))].sort();
@@ -9770,11 +9839,11 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       <div class="row"><button class="btn primary grow" data-a="flag-add" data-l="${l.id}">Enregistrer le signalement</button><button class="btn ghost" data-a="ligne-close">Fermer</button></div>
     </div>`;
   }
-  function blocOrdonnance(o, actif) {
+  function blocOrdonnance(o, actif, flags = S.ordo?.flags || []) {
     const groupes = [...new Set(o.lignes.map((l) => l.origine))];
     let num = 0;
     return `<section class="ordonnance">${groupes.map((g) => `<p class="origine">${esc(g)}</p>${o.lignes.filter((l) => l.origine === g).map((l) => {
-      num++; const fl = S.ordo.flags.filter((f) => f.ligne === l.id), ouv = actif && S.ordo.ouvert === l.id;
+      num++; const fl = flags.filter((f) => f.ligne === l.id), ouv = actif && S.ordo.ouvert === l.id;
       const corps = `<span class="num">${num}</span><span class="grow"><span class="nom">${esc(l.libelle)}</span><br><span class="muted">${esc(l.poso)}${l.duree ? " · " + esc(l.duree) : ""}</span>${fl.length ? `<span class="wrap" style="margin-top:6px">${fl.map(flagChip).join("")}</span>` : ""}</span>`;
       return actif ? `<button class="ligne ${ouv ? "ouverte" : ""}" data-a="ligne-open" data-l="${l.id}" aria-expanded="${ouv}">${corps}</button>${ouv ? editeur(o, l) : ""}` : `<div class="ligne">${corps}</div>`;
     }).join("")}`).join("")}</section>`;
@@ -9923,13 +9992,22 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   };
   const carteFiche = ({ f, hits }) => { const ms = molsDe(f); return `<button class="card tap" data-a="cls-open" data-id="${f.id}"><span class="grow"><span style="font-weight:600;display:block">${esc(f.nom)}</span><span class="small">${esc(hits.length ? hits.slice(0, 3).join(" · ") : ms.slice(0, 4).map((x) => x[0]).join(", ") + (ms.length > 4 ? "…" : ""))}</span></span><span class="nmol">${ms.length}</span></button>`; };
   const medsListe = () => {
-    const l = medsFiltres();
-    if (!l.length) return `<p class="muted">Aucune classe ni molécule ne correspond.</p>`;
-    return D.SPE.map(([s, nom]) => { const r = l.filter((x) => x.f.spe === s); return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : ""; }).join("");
+    const l = medsFiltres(), q = norm(S.q.trim());
+    const complements = Object.entries(D.DRUGS).filter(([id, m]) => !D.CLASSE_DE[id] && norm(m.dci + " " + m.classe).includes(q));
+    if (!l.length && !complements.length) return `<p class="muted">Aucune classe ni molécule ne correspond.</p>`;
+    return D.SPE.map(([s, nom]) => { const r = l.filter((x) => x.f.spe === s); return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : ""; }).join("")
+      + (complements.length ? `<section class="stack"><h2>Compléments de cours</h2>${complements.map(([id, m]) =>
+        `<button class="card tap" data-a="med-open" data-id="${id}"><span class="grow stack"><b>${esc(m.dci)}</b><span class="small">${esc(m.classe)}</span></span>${statut(m.statut)}</button>`).join("")}</section>` : "");
   };
   const retour = (a, t) => `<button class="back" data-a="${a}">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${esc(t)}</button>`;
   const entrainement = (ids) => D.ORDOS.filter((o) => o.lignes.some((l) => ids.includes(l.drug))).map((o) => `<button class="chip" data-a="ordo-open" data-id="${o.id}">Ordonnance : ${esc(o.titre)}</button>`).concat(D.CAS.filter((c) => c.drugs.some((d) => ids.includes(d))).map((c) => `<button class="chip" data-a="cas-open" data-id="${c.id}">Cas : ${esc(c.titre)}</button>`));
   function vMeds() {
+    if (S.complement) {
+      const m = D.DRUGS[S.complement];
+      return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(m.dci)}</h1><p class="muted">${esc(m.classe)}</p></header>
+        <section class="card stack"><h2>Complément de cours</h2>${ulf([...m.poso, ...m.alertes, ...m.conseils])}
+        <p class="small">${statut(m.statut)} ${esc(m.note)} ${sources(m.sources)}</p></section>`;
+    }
     if (S.cls) {
       const f = FI[S.cls], ou = entrainement(f.drugs), nc = toutesCartes().filter((x) => f.drugs.includes(x.drug)).length;
       const spe = (D.SPE.find((x) => x[0] === f.spe) || [0, ""])[1];
@@ -9946,23 +10024,27 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   /* ---------- Révisions ---------- */
   const fmtJ = (n) => (n <= 0 ? "ce jour" : n === 1 ? "1 jour" : n < 30 ? n + " jours" : Math.round(n / 30) + " mois");
   function vRev() {
-    const r = S.rev, tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} Accueil</button><h1>${r.daily ? "Séance du jour" : "Révisions"}</h1></div>`;
-    if (!r.file.length) return `${tete}<section class="card stack"><h2>${r.fait ? "Séance terminée" : "Rien à réviser aujourd'hui"}</h2><p class="muted">${r.fait ? `${r.fait} réponse${r.fait > 1 ? "s" : ""} enregistrée${r.fait > 1 ? "s" : ""}. Les cartes reviendront au bon moment.` : "Les prochaines cartes arriveront à leur date."}</p></section><button class="btn block" data-a="rev-close">Retour à l'accueil</button>`;
+    const r = S.rev;
+    const retour = r.seul ? "À revoir" : "Accueil";
+    const ecrire = `<label class="stack" for="rev-reponse">Ta réponse (facultatif)<textarea id="rev-reponse" data-i="rev-reponse" rows="3" placeholder="Écris les mots-clés ou réponds à voix haute.">${esc(r.reponse)}</textarea></label>`;
+    const maReponse = r.reponse?.trim() ? `<p class="copie-texte"><b>Ta réponse</b><br>${esc(r.reponse)}</p>` : "";
+    const tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${retour}</button><h1>${r.daily ? "Séance du jour" : "Révisions"}</h1></div>`;
+    if (!r.file.length) return `${tete}<section class="card stack"><h2>${r.fait ? "Séance terminée" : "Rien à réviser aujourd'hui"}</h2><p class="muted">${r.fait ? `${r.fait} réponse${r.fait > 1 ? "s" : ""} enregistrée${r.fait > 1 ? "s" : ""}. Les cartes reviendront au bon moment.` : "Les prochaines cartes arriveront à leur date."}</p></section><button class="btn block" data-a="rev-close">Retour · ${retour}</button>`;
     const current = r.file[0];
     if (r.daily && current.startsWith("pec:")) {
       const card = pecRecallCatalog().cards.get(current.slice(4));
       const intervals = pecIntervals(store.pecRecall?.[card.id]);
       return `${tete}<p class="muted">${r.fait + 1} / ${r.fait + r.file.length} · ${esc(card.path.join(" › "))}</p>
-        <section class="flash"><p class="q">${esc(card.title)}</p>${r.montre ? `<div class="r pec-content">${pecRecallAnswer(card)}</div>` : ""}</section>
+        <section class="flash"><p class="q">${esc(card.title)}</p>${r.montre ? `<div class="r pec-content">${maReponse}${pecRecallAnswer(card)}</div>` : ""}</section>
         ${r.montre ? `<div class="notes4">${PEC_GRADES.map((label, grade) => `<button data-a="seance-pec-note" data-g="${grade}">${label}<span>${pecTimeLabel(intervals[grade])}</span></button>`).join("")}</div>` :
-          '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
+          ecrire + '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
     }
     const c = toutesCartes().find((x) => x.id === current);
     if (!c) { r.file.shift(); return vRev(); }
     const pv = C.FSRS.preview(store.cards[c.id], day());
     return `${tete}<p class="muted">${r.daily ? `${r.fait + 1} / ${r.fait + r.file.length}` : `Encore ${r.file.length} carte${r.file.length > 1 ? "s" : ""}`} · ${c.miniOrdo ? "Mini-ordonnance" : esc(D.NOTIONS[c.notion] || "Mes cartes")}</p>
-    <section class="flash"><p class="q">${esc(c.recto)}</p>${r.montre ? `<div class="r">${verso(c)}${c.sources?.length ? `<p class="small">${sources(c.sources)}</p>` : ""}${exempleOrdo(c)}</div>` : ""}</section>
-    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${g === 1 && !r.daily ? "tout de suite" : fmtJ(pv[g - 1])}</span></button>`).join("")}</div><p class="small">Répondez de tête avant de regarder, puis notez-vous honnêtement. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : `<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>`}`;
+    <section class="flash"><p class="q">${esc(c.recto)}</p>${r.montre ? `<div class="r">${maReponse}${verso(c)}${c.sources?.length ? `<p class="small">${sources(c.sources)}</p>` : ""}${exempleOrdo(c)}</div>` : ""}</section>
+    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${g === 1 && !r.daily && !r.seul ? "tout de suite" : fmtJ(pv[g - 1])}</span></button>`).join("")}</div><p class="small">À revoir si un point essentiel manque. Difficile si tu as hésité ou oublié un détail. Correct si tu as retrouvé les points clés. Facile si tu les as retrouvés sans hésiter. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : ecrire + '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
   }
 
   /* ---------- Cartes : parcourir, trier, modifier, ajouter ---------- */
@@ -10019,27 +10101,39 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     <section class="stack" id="liste-cartes">${listeCartes()}</section>`;
   }
 
-  /* ---------- Progrès ---------- */
+  /* ---------- Révisions ciblées ---------- */
+  function reprisesCiblees() {
+    return ENTRAINEMENT.reprises(store, DV()).map(({ notion, erreurs }) => {
+      const ordoRatee = erreurs.find(x => x.essai?.kind === "ordo")?.essai;
+      const casRate = erreurs.find(x => x.essai?.kind === "cas")?.essai;
+      const carteRatee = erreurs.find(x => x.carte)?.carte;
+      const copie = erreurs.find(x => x.copie)?.copie;
+      const sujetRate = ordoRatee?.id || copie?.sujet;
+      const ordos = D.ORDOS.filter(o => o.problemes.some(p => p.notion === notion && p.statut === "verifie"));
+      const cas = D.CAS.filter(c => c.notion === notion && c.statut === "verifie");
+      const alternative = ordos.find(o => o.id !== sujetRate && !dernier("ordo", o.id)) ||
+        ordos.find(o => o.id !== sujetRate);
+      const autreCas = cas.find(c => c.id !== casRate?.id && c.id !== copie?.sujet);
+      const carte = carteRatee || cartesActives().find(c => c.notion === notion);
+      const exercice = alternative ? [ "ordo-open", alternative.id, "Appliquer dans une ordonnance" ]
+        : autreCas ? [ "cas-open", autreCas.id, "Appliquer dans un cas" ]
+        : ordoRatee ? [ "ordo-open", ordoRatee.id, "Reprendre l’ordonnance" ]
+        : casRate ? [ "cas-open", casRate.id, "Reprendre le cas" ]
+        : copie ? [ "epreuve-copie", cleCopie(copie.mode, copie.sujet), "Relire ma copie" ] : null;
+      const boutons = [carte && ["revoir-carte", carte.id, "Revoir une carte"], exercice].filter(Boolean);
+      return { notion, boutons };
+    }).filter(element => element.boutons.length);
+  }
+
+  function cartesARevoir(reprises) {
+    return reprises.map(({ notion, boutons }) => `<article class="card stack"><b>${esc(D.NOTIONS[notion])}</b>
+      <div class="wrap">${boutons.map(([action, id, label]) => `<button class="chip" data-a="${action}" data-id="${esc(id)}">${label}</button>`).join("")}</div></article>`).join("");
+  }
+
   function vProgres() {
-    const st = C.stats(store, DV(), day());
-    const ligne = (n) => `<div class="notion"><div class="tete"><span>${esc(n.label)}</span><span>${n.global === null ? "Pas encore travaillée" : `Je sais ${pct(n.sais)} · J'applique ${pct(n.applique)}`}</span></div><div class="barre"><i style="width:${n.global || 0}%"></i></div></div>`;
-    const tri = st.notions.slice().sort((a, b) => (a.global === null) - (b.global === null) || a.global - b.global);
-    const meds = {}, plus = (id) => { meds[id] = (meds[id] || 0) + 1; };
-    store.attempts.forEach((a) => (a.details || []).filter((d) => !d.trouve).forEach((d) => {
-      if (a.kind === "ordo") {
-        const o = D.ORDOS.find((x) => x.id === a.id); if (!o) return;
-        const ids = new Set(); o.problemes.filter((p) => p.notion === d.notion).forEach((p) => p.cle.forEach((l) => { const dr = o.lignes.find((y) => y.id === l).drug; if (dr) ids.add(dr); }));
-        ids.forEach(plus);
-      } else { const c = D.CAS.find((x) => x.id === a.id); if (c) c.drugs.forEach(plus); }
-    }));
-    const medsTri = Object.keys(meds).sort((a, b) => meds[b] - meds[a]).slice(0, 5);
-    const o = S.outil || {};
-    return `<header><h1>Progrès</h1><p class="muted">Ce que vous savez, et ce que vous savez appliquer.</p></header>
-    <section class="jauges"><div class="jauge"><span class="small">Je sais</span><b>${pct(st.sais)}</b><span class="small">${store.reviews.length} réponse${store.reviews.length > 1 ? "s" : ""} aux cartes</span></div><div class="jauge"><span class="small">Je sais appliquer</span><b>${pct(st.applique)}</b><span class="small">${store.attempts.length} exercice${store.attempts.length > 1 ? "s" : ""}</span></div></section>
-    <section class="card stack"><h2>Par notion</h2>${tri.map(ligne).join("")}</section>
-    <section class="card stack"><h2>Erreurs récurrentes</h2>${st.recurrentes.length ? st.recurrentes.map((n) => `<p>${esc(n.label)} : manquée ${n.rates} fois</p>`).join("") : `<p class="muted">Une notion apparaît ici quand elle est manquée au moins deux fois.</p>`}</section>
-    <section class="card stack"><h2>Médicaments à revoir</h2>${medsTri.length ? `<div class="wrap">${medsTri.map((id) => `<button class="chip" data-a="med-open" data-id="${id}">${esc(D.DRUGS[id].dci)} · ${meds[id]}</button>`).join("")}</div>` : `<p class="muted">Les médicaments liés à vos erreurs apparaîtront ici.</p>`}</section>
-    <section class="card stack"><h2>Code visuel</h2><div class="wrap">${Object.keys(D.NIVEAUX).map((n) => grav(n, true)).join("")}</div><p class="small">Une couleur et une forme par niveau, partout dans l'application.</p></section>
+    const reprises = reprisesCiblees(), o = S.outil || {};
+    return `<header><button class="back" data-a="tab" data-t="accueil">‹ Accueil</button><h1>À revoir</h1></header>
+    ${reprises.length ? `<section class="stack">${cartesARevoir(reprises)}</section>` : `<section class="card stack"><p>Aucune notion signalée dans tes dernières réponses. Après une carte difficile ou un exercice, reviens ici pour choisir quoi reprendre.</p><button class="btn ghost" data-a="tab" data-t="accueil">Aller à l’accueil</button></section>`}
     <section class="card stack"><h2>Sauvegarde</h2>
       <p class="muted">${etatNuage === "ok" ? "Votre progression est enregistrée dans votre compte, à chaque réponse. Vous la retrouvez en rouvrant l'application, sur n'importe quel appareil connecté au même compte." : etatNuage === "attente" ? "Connexion à la sauvegarde en cours…" : etatNuage === "erreur" ? "Le dernier enregistrement dans votre compte a échoué. La progression reste sur cet appareil ; il sera retenté à la prochaine réponse." : stockageOk ? "Votre progression est enregistrée sur ce téléphone, à chaque réponse. Elle ne dépend d'aucun compte. Pour ne jamais la perdre, exportez-la régulièrement." : "Aucun enregistrement possible ici : la progression sera perdue en fermant la page."}</p>
       <p class="small">${dernierExport() ? "Dernier fichier exporté le " + new Date(dernierExport()).toLocaleDateString("fr-FR") + "." : "Aucun fichier exporté pour l'instant."} Exportez une fois par semaine : c'est la copie qui survit à un changement de téléphone.</p>
@@ -10110,6 +10204,166 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       <div class="row"><button class="btn ghost grow" data-a="dose-close">Tous les calculs</button>${D.DOSES.indexOf(x) < D.DOSES.length - 1 ? `<button class="btn primary grow" data-a="dose-open" data-id="${D.DOSES[D.DOSES.indexOf(x) + 1].id}">Calcul suivant</button>` : ""}</div>`;
   }
 
+  /* ---------- Annales, ED et oral ---------- */
+  const modesEpreuve = { annales: "Annales", ed: "ED et cas de cours", oral: "Oral de 6e année", perso: "Mes sujets" };
+  const corpusOral = () => D.ORDOS.filter(o => o.lignes.length >= 4);
+  const simulations = () => {
+    store.simulations ??= { active: null, copies: {}, sujets: {} };
+    store.simulations.sujets ??= {};
+    return store.simulations;
+  };
+  const cleCopie = (mode, sujet) => mode + ":" + sujet;
+  const sujetPour = (id) => id?.startsWith("perso-") ? simulations().sujets[id]
+    : (id?.startsWith("c") ? D.CAS : D.ORDOS).find(sujet => sujet.id === id);
+  const informationsSujet = (mode, id) => {
+    if (mode === "perso") {
+      const sujet = sujetPour(id);
+      return sujet ? { groupe: modesEpreuve.perso, libelle: sujet.titre } : null;
+    }
+    if (mode === "oral") {
+      const index = corpusOral().findIndex(sujet => sujet.id === id);
+      return index < 0 ? null : { groupe: modesEpreuve.oral, libelle: "Ordonnance " + (index + 1) };
+    }
+    for (const [groupe, ids] of ENTRAINEMENT.groupes[mode] || []) {
+      const index = ids.indexOf(id);
+      if (index >= 0) return { groupe, libelle: "Sujet " + (index + 1) };
+    }
+    return null;
+  };
+  const dureeEpreuve = ms => {
+    const secondes = Math.ceil(Math.max(0, ms) / 1000);
+    const minutes = Math.floor(secondes / 60);
+    return minutes + ":" + String(secondes % 60).padStart(2, "0");
+  };
+  function soumettreEpreuve(maintenant = Date.now()) {
+    const historique = simulations(), copie = historique.active;
+    if (!copie) return;
+    copie.fin = ENTRAINEMENT.ecoule(copie, maintenant);
+    copie.jour = day();
+    const cle = cleCopie(copie.mode, copie.sujet);
+    historique.copies[cle] = copie;
+    historique.active = null;
+    S.epreuve.copie = cle;
+    S.epreuve.confirme = false;
+    marquerJour();
+    save();
+  }
+  function actualiserChrono() {
+    const copie = simulations().active;
+    if (!copie || copie.limite === null) return;
+    const restant = copie.limite - Date.now();
+    const visible = S.tab === "examens" && !S.epreuve.liste && !S.epreuve.copie && !S.epreuve.choix && !S.epreuve.nouveau;
+    if (restant <= 0) {
+      soumettreEpreuve();
+      if (visible) render(true);
+      else S.epreuve.copie = null;
+    } else if (visible) {
+      const chrono = document.getElementById("epreuve-temps");
+      if (chrono) chrono.textContent = dureeEpreuve(restant);
+    }
+  }
+
+  function listeEpreuves() {
+    const mode = S.epreuve.mode, { active, copies, sujets } = simulations();
+    const perso = mode === "perso";
+    const entree = (id, index) => {
+      const sujet = sujetPour(id);
+      if (!sujet) return "";
+      const libelle = perso ? sujet.titre : (mode === "oral" ? "Ordonnance " : "Sujet ") + (index + 1);
+      const contenu = perso ? "Sujet personnel" : sujet.lignes ? sujet.lignes.length + " lignes d’ordonnance" : "Cas de prise en charge";
+      const cle = cleCopie(mode, id);
+      return `<div class="row epreuve-ligne"><button class="btn ghost grow epreuve-sujet" data-a="epreuve-choix" data-id="${id}" ${active ? "disabled" : ""}>${esc(libelle)}<span class="small">${contenu}</span></button>
+        ${copies[cle] ? `<button class="chip" data-a="epreuve-copie" data-id="${cle}" aria-label="Relire la dernière copie · ${esc(libelle)}">Dernière copie</button>` : ""}</div>`;
+    };
+    return `<header><h1>Examens</h1><p class="muted">PH5 · premier semestre et préparation à l’oral de 6e année</p></header>
+      ${active ? `<button class="btn primary block" data-a="epreuve-reprendre">Reprendre ma simulation</button>` : ""}
+      <div class="wrap" role="group" aria-label="Type d’entraînement">${Object.entries(modesEpreuve).map(([id, libelle]) =>
+        `<button class="chip" data-a="epreuve-mode" data-mode="${id}" aria-pressed="${mode === id}">${libelle}</button>`).join("")}</div>
+      ${perso ? `<p class="muted">Colle l’énoncé et les consignes d’un sujet complet. Tu peux aussi ajouter le corrigé, qui s’affichera après la remise.</p>
+        <button class="btn primary block" data-a="epreuve-nouveau">Ajouter un sujet</button>
+        ${Object.keys(sujets).map(entree).join("")}`
+        : mode === "oral" ? `<p class="muted">Prépare puis présente une ordonnance complète à voix haute. Toutes les lignes de l’ordonnance sont affichées, puis la correction donne accès aux fiches de médicaments disponibles.</p>
+        <button class="btn ghost block" data-a="tab" data-t="medicaments">Réviser les médicaments par classe</button>
+        <button class="btn primary block" data-a="epreuve-tirage" ${active ? "disabled" : ""}>Tirer une ordonnance</button>
+        <details class="card"><summary>Choisir une ordonnance</summary><div class="stack">${corpusOral().map((sujet, index) => entree(sujet.id, index)).join("")}</div></details>`
+        : `<p class="muted">${mode === "annales" ? "Exercices tirés d’anciennes annales de commentaire d’ordonnance, proposés sujet par sujet." : "Ordonnances d’ED et cas des supports transmis, utilisables comme sujets d’examen potentiels."}</p>
+          ${ENTRAINEMENT.groupes[mode].map(([groupe, ids]) => `<section class="card stack"><h2>${esc(groupe)}</h2>${ids.map(entree).join("")}</section>`).join("")}`}
+      <p class="small">Le chronomètre est réglable. Les consignes générales servent à l’entraînement. Les barèmes et durées officiels dépendent de l’épreuve.</p>`;
+  }
+
+  function correctionEpreuve(copie, sujet) {
+    const problemes = sujet.problemes || [];
+    const critere = (id, notion) => {
+      if (!notion) return "";
+      const status = copie.relecture?.[id]?.manque;
+      return `<div class="auto" role="group" aria-label="Évaluer ce point">${[["oui", "Présent dans ma réponse"], ["non", "À retravailler"]].map(([valeur, texte]) =>
+        `<button data-a="epreuve-relire" data-id="${id}" data-v="${valeur}" aria-pressed="${status === (valeur === "non")}">${texte}</button>`).join("")}</div>`;
+    };
+    const meds = sujet.lignes
+      ? sujet.lignes.map(ligne => [ligne.drug, ligne.libelle])
+      : (sujet.drugs || []).map(id => [id, D.DRUGS[id].dci]);
+    const correction = sujet.enonce
+      ? `<section class="card stack"><p class="copie-texte">${esc(sujet.corrige) || "Aucun corrigé ajouté à ce sujet."}</p></section>`
+      : sujet.lignes ? problemes.map(p =>
+      `<article class="card stack"><h3>${fmt(p.titre)}</h3><p>${fmt(p.conduite)}</p>${ulf(p.mecanisme || [])}
+        <p class="small">${statut(p.statut)} ${esc(p.note)} ${sources(p.sources)}</p>${critere(p.id, p.notion)}</article>`).join("")
+      + `<section class="card stack"><h3>Lignes sans problème dans le corrigé</h3>${ulf(sujet.sansProbleme)}
+        ${sujet.patientDire ? `<h3>Conseils au patient</h3><p>${fmt(sujet.patientDire)}</p>` : ""}</section>`
+      : `<section class="card stack"><h3>Questions attendues</h3>${ulf(sujet.questions.filter(q => q.attendue).map(q => q.q + " · " + q.r))}
+        <h3>Raisonnement et décision</h3><p>${fmt(sujet.hypothese.attendu)}</p>${ulf(sujet.hypothese.mecanisme || [])}
+        ${sujet.options.filter(o => o.correct).map(o => `<p>${fmt(o.texte)} ${fmt(o.pourquoi)}</p>`).join("")}${ulf(sujet.synthese)}
+        <p class="small">${statut(sujet.statut)} ${esc(sujet.note)} ${sources(sujet.sources)}</p>${critere("cas", sujet.notion)}</section>`;
+    const listeMeds = meds.map(([id, nom]) => D.DRUGS[id]
+      ? `<button class="chip" data-a="med-open" data-id="${id}">${esc(nom)}</button>`
+      : `<span class="small">${esc(nom)} · fiche à compléter</span>`).join("");
+    return `<section class="card stack"><h2>Ta copie</h2><p class="small">Temps utilisé · ${dureeEpreuve(copie.fin - copie.debut)}</p><p class="copie-texte">${esc(copie.texte) || "Aucune réponse rédigée."}</p></section>
+      <h2>Correction et relecture</h2>${sujet.enonce ? "" : '<p class="muted">Compare ta réponse aux points attendus. Les points à retravailler alimentent la liste « À revoir ».</p>'}${correction}
+      ${meds.length ? `<section class="card stack"><h2>Médicaments à réviser</h2><div class="wrap">${listeMeds}</div></section>` : ""}`;
+  }
+
+  function vExamens() {
+    const k = S.epreuve, { active, copies } = simulations();
+    if (k.nouveau) {
+      const n = k.nouveau;
+      return `<header><button class="back" data-a="epreuve-liste">‹ Examens</button><h1>Ajouter un sujet</h1></header>
+        <section class="card stack">
+          <label for="sujet-titre">Titre du sujet</label><input id="sujet-titre" data-i="sujet-titre" maxlength="160" value="${esc(n.titre)}">
+          <label for="sujet-enonce">Énoncé et consignes</label><textarea id="sujet-enonce" data-i="sujet-enonce" rows="8" maxlength="60000">${esc(n.enonce)}</textarea>
+          <label for="sujet-corrige">Corrigé (facultatif)</label><textarea id="sujet-corrige" data-i="sujet-corrige" rows="5" maxlength="60000">${esc(n.corrige)}</textarea>
+          ${n.err ? `<p role="alert" class="erreur">${esc(n.err)}</p>` : ""}
+          <button class="btn primary block" data-a="epreuve-ajouter">Enregistrer le sujet</button>
+        </section>`;
+    }
+    const copie = k.copie && copies[k.copie];
+    const choix = k.choix;
+    const current = copie || (!choix && !k.liste ? active : null) || choix;
+    if (!current) return listeEpreuves();
+    const { mode, sujet: id } = current;
+    const infos = informationsSujet(mode, id), sujet = sujetPour(id);
+    if (!infos || !sujet) return listeEpreuves();
+    const tete = `<header class="stack"><div><button class="back" data-a="epreuve-liste">‹ Examens</button><h1>${esc(infos.libelle)}</h1></div><p class="muted">${esc(infos.groupe)}</p></header>`;
+    if (choix) return `${tete}<section class="card stack"><label for="epreuve-duree">Durée de la simulation (minutes)</label>
+      <input id="epreuve-duree" data-i="epreuve-duree" type="number" min="1" max="240" inputmode="numeric" placeholder="Sans limite" value="${esc(choix.minutes)}">
+      <p class="small">Laisse vide pour t’entraîner sans limite. Le corrigé est disponible après remise de la copie.</p>
+      ${choix.err ? `<p class="erreur" role="alert">${esc(choix.err)}</p>` : ""}
+      <button class="btn primary block" data-a="epreuve-lancer">Commencer</button></section>`;
+    const enonce = sujet.enonce
+      ? `<section class="card stack"><h2>Énoncé et consignes</h2><p class="copie-texte">${esc(sujet.enonce)}</p></section>`
+      : sujet.lignes
+      ? patientCard(sujet.patient) + blocOrdonnance(sujet, false, [])
+      : `<section class="card stack"><h2>Situation</h2><p>${esc(sujet.patient)}</p><p>${esc(sujet.demande)}</p></section>`;
+    if (copie) return `${tete}<details class="card"><summary>Relire l’énoncé</summary>${enonce}</details>${correctionEpreuve(copie, sujet)}`;
+    const consigne = !sujet.lignes ? "Rédige les questions utiles, tes hypothèses, ta décision et les conseils à donner."
+      : mode === "oral" ? "Prépare ta présentation, puis explique à voix haute chaque ligne, la cohérence du traitement, les points de vigilance, tes interventions et tes conseils. Tu peux conserver tes notes ci-dessous."
+      : "Analyse l’ordonnance. Justifie les problèmes repérés et leur priorité, explique ce que tu ferais et formule tes conseils au patient.";
+    return `${tete}${active.limite !== null ? `<p class="bandeau">Temps restant · <strong id="epreuve-temps" role="timer">${dureeEpreuve(active.limite - Date.now())}</strong></p>` : ""}
+      ${enonce}<section class="card stack">${sujet.enonce ? "" : `<h2>Consigne d’entraînement</h2><p>${consigne}</p>`}
+      <label for="epreuve-texte">${mode === "oral" ? "Tes notes d’oral" : "Ta réponse"}</label>
+      <textarea id="epreuve-texte" data-i="epreuve-texte" rows="8" maxlength="16000">${esc(active.texte)}</textarea>
+      ${k.confirme ? `<p class="muted">Une fois remise, la copie est verrouillée.</p><div class="row"><button class="btn ghost grow" data-a="epreuve-annuler-remise">Continuer</button><button class="btn primary grow" data-a="epreuve-remettre">Confirmer la remise</button></div>`
+        : '<button class="btn primary block" data-a="epreuve-confirmer">Remettre ma copie</button>'}</section>`;
+  }
+
   /* ---------- Rendu ---------- */
   const app = document.getElementById("app");
   function vue() {
@@ -10121,6 +10375,7 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     if (S.tab === "fiches") return vFichesCours();
     if (S.tab === "cartes") return vCartes();
     if (S.tab === "progres") return vProgres();
+    if (S.tab === "examens") return vExamens();
     return vAccueil();
   }
   function render(haut) {
@@ -10134,12 +10389,85 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
 
   function finirCarteRevision() {
     S.rev.montre = false;
+    S.rev.reponse = "";
     S.rev.fait++;
     marquerJour(); save(); render(true);
   }
 
   /* ---------- Actions ---------- */
   const A = {
+    "epreuve-mode": (d) => {
+      Object.assign(S.epreuve, { mode: d.mode, liste: true, choix: null, copie: null, nouveau: null }); render(true);
+    },
+    "epreuve-liste": () => {
+      Object.assign(S.epreuve, { liste: true, choix: null, copie: null, nouveau: null, confirme: false }); render(true);
+    },
+    "epreuve-reprendre": () => {
+      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false }); actualiserChrono(); render(true);
+    },
+    "epreuve-nouveau": () => { S.epreuve.nouveau = { titre: "", enonce: "", corrige: "" }; render(true); },
+    "epreuve-ajouter": () => {
+      const n = S.epreuve.nouveau;
+      if (!n) return;
+      const titre = n.titre.trim(), enonce = n.enonce.trim(), corrige = n.corrige.trim();
+      if (!titre || !enonce) { n.err = "Ajoute un titre et l’énoncé."; return render(); }
+      const id = "perso-" + Date.now().toString(36);
+      simulations().sujets[id] = { titre, enonce, corrige };
+      S.epreuve.nouveau = null;
+      save(); render(true);
+    },
+    "epreuve-choix": (d) => {
+      const mode = S.epreuve.mode;
+      if (simulations().active || !informationsSujet(mode, d.id)) return;
+      Object.assign(S.epreuve, { choix: { mode, sujet: d.id, minutes: "" }, copie: null }); render(true);
+    },
+    "epreuve-tirage": () => {
+      const historique = simulations().copies, tous = corpusOral();
+      const nouveaux = tous.filter(sujet => !historique[cleCopie("oral", sujet.id)]);
+      const candidats = nouveaux.length ? nouveaux : tous;
+      if (candidats.length) A["epreuve-choix"]({ id: candidats[Math.floor(Math.random() * candidats.length)].id });
+    },
+    "epreuve-lancer": () => {
+      const choix = S.epreuve.choix;
+      if (!choix || simulations().active) return;
+      const minutes = Number(choix.minutes);
+      if (choix.minutes !== "" && (!Number.isInteger(minutes) || minutes < 1 || minutes > 240)) {
+        choix.err = "Indique entre 1 et 240 minutes, ou laisse le champ vide.";
+        return render();
+      }
+      const debut = Date.now();
+      simulations().active = { mode: choix.mode, sujet: choix.sujet, debut, limite: ENTRAINEMENT.limite(debut, minutes), texte: "", relecture: {} };
+      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false }); save(); render(true);
+    },
+    "epreuve-confirmer": () => { S.epreuve.confirme = true; render(); },
+    "epreuve-annuler-remise": () => { S.epreuve.confirme = false; render(); },
+    "epreuve-remettre": () => {
+      if (!S.epreuve.confirme) return;
+      soumettreEpreuve(); render(true);
+    },
+    "epreuve-copie": (d) => {
+      const copie = simulations().copies[d.id];
+      if (!copie) return;
+      aller("examens");
+      Object.assign(S.epreuve, { mode: copie.mode, liste: true, choix: null, copie: d.id, confirme: false }); render(true);
+    },
+    "epreuve-relire": (d) => {
+      const copie = simulations().copies[S.epreuve.copie];
+      const sujet = sujetPour(copie?.sujet);
+      if (d.v !== "oui" && d.v !== "non" || !sujet) return;
+      const notion = sujet.problemes ? sujet.problemes.find(p => p.id === d.id)?.notion : sujet.notion;
+      if (!notion) return;
+      const relecture = copie.relecture[d.id];
+      const manque = d.v === "non";
+      if (relecture?.manque === manque) delete copie.relecture[d.id];
+      else copie.relecture[d.id] = { notion, manque };
+      save(); render();
+    },
+    "revoir-carte": (d) => {
+      if (!cartesActives().some(carte => carte.id === d.id)) return;
+      S.rev = { file: [d.id], seul: true, montre: false, fait: 0 };
+      render(true);
+    },
     "pec-mode": (d) => {
       if (!["cours", "actif", "jour"].includes(d.mode)) return;
       S.pecMode = d.mode; render(true);
@@ -10148,7 +10476,15 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     "fiche-ouvrir": (d) => { if (S.pecMode === "jour") S.pecMode = "cours"; S.ficheCours = d.id; history.pushState({officinaFiche:d.id}, "", "#fiches/" + encodeURIComponent(d.id)); render(true); },
     "med-vers-fiche": (d) => { S.pecMode="cours"; S.tab="fiches"; S.ficheCours=d.id; history.pushState({officinaFiche:d.id},"","#fiches/"+encodeURIComponent(d.id)); render(true); },
     "fiche-retour": () => { S.ficheCours = null; history.replaceState({officinaFiche:null}, "", "#fiches"); render(true); },
-    tab: (d) => { aller(d.t); if (d.t !== "fiches") S.ficheCours = null; if (d.t === "ordonnances") { S.cr = null; S.dose = null; } if (d.t !== "medicaments") { S.cls = null; S.hl = null; } if (d.t === "accueil") autreReflexe(); render(true); },
+    tab: (d) => {
+      aller(d.t);
+      if (d.t !== "fiches") S.ficheCours = null;
+      if (d.t === "ordonnances") { S.cr = null; S.dose = null; }
+      if (d.t !== "medicaments") { S.cls = null; S.hl = null; S.complement = null; }
+      if (d.t === "accueil") autreReflexe();
+      if (d.t === "examens") Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false });
+      render(true);
+    },
     filtre: (d) => { S.filtre.niveau = +d.n; render(); },
     theme: (d) => { S.filtre.theme = d.n || null; render(); },
     dom: (d) => { S.filtre.dom = d.n || null; render(); },
@@ -10223,9 +10559,13 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       store.attempts.push({ kind: "cas", id: k.id, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); k.saved = true; k.err = ""; render();
     },
-    "med-open": (d) => { aller("medicaments"); S.cls = D.CLASSE_DE[d.id]; S.hl = D.DRUGS[d.id] ? D.DRUGS[d.id].dci : null; render(true); },
-    "cls-open": (d) => { aller("medicaments"); S.cls = d.id; S.hl = null; render(true); },
-    "cls-close": () => { S.cls = null; S.hl = null; render(true); },
+    "med-open": (d) => {
+      const m = D.DRUGS[d.id];
+      if (!m) return;
+      aller("medicaments"); S.cls = D.CLASSE_DE[d.id]; S.complement = S.cls ? null : d.id; S.hl = m.dci; render(true);
+    },
+    "cls-open": (d) => { aller("medicaments"); S.cls = d.id; S.hl = null; S.complement = null; render(true); },
+    "cls-close": () => { S.cls = null; S.hl = null; S.complement = null; render(true); },
     "cartes-cls": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: "cls:" + d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },
     "refl-autre": () => { autreReflexe(); render(); },
     "seance-du-jour": () => { S.rev = { file: fileSeanceDuJour(), daily: true, montre: false, fait: 0 }; render(true); },
@@ -10237,12 +10577,12 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
       finirCarteRevision();
     },
     "rev-start": () => { S.rev = { file: C.fileRevision(store, DV(), day(), 8), montre: false, fait: 0 }; render(true); },
-    "rev-close": () => { aller("accueil"); render(true); },
+    "rev-close": () => { aller(S.rev.seul ? "progres" : "accueil"); render(true); },
     "rev-montrer": () => { S.rev.montre = true; render(); },
     "rev-note": (d) => {
       const g = +d.g, id = S.rev.file.shift();
       store.cards[id] = C.FSRS.review(store.cards[id], g, day()); store.reviews.push({ id, g, day: day() });
-      if (g === 1 && !S.rev.daily) S.rev.file.push(id);
+      if (g === 1 && !S.rev.daily && !S.rev.seul) S.rev.file.push(id);
       finirCarteRevision();
     },
     saut: (d) => { const el = document.getElementById("f-" + d.s); if (el) el.scrollIntoView({ block: "start" }); },
@@ -10297,6 +10637,15 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
     else if (k === "cr-txt") S.cr.txt = v;
     else if (k === "dose-val") S.dose.val = v;
     else if (k === "sv-in") S.outil.txt = v;
+    else if (k?.startsWith("sujet-") && S.epreuve.nouveau) S.epreuve.nouveau[k.slice(6)] = v;
+    else if (k === "epreuve-duree" && S.epreuve.choix) S.epreuve.choix.minutes = v;
+    else if (k === "epreuve-texte" && simulations().active) {
+      const copie = simulations().active;
+      if (copie.limite !== null && Date.now() >= copie.limite) return actualiserChrono();
+      copie.texte = v;
+      save();
+    }
+    else if (k === "rev-reponse" && S.rev) S.rev.reponse = v;
     else if (k === "fiche-q") { S.ficheRecherche = v; const q = norm(v); document.getElementById("fc-liste").innerHTML = FICHES_COURS.filter(x => norm(x.title + " " + x.source + " " + x.sections.map(y => y.title).join(" ")).includes(q)).map(x => `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="${x.id}"><span><strong>${esc(x.title)}</strong><small>${esc(x.source)}</small></span>${ic("chevron")}</button>`).join("") || '<p class="muted">Aucune fiche trouvée.</p>'; }
     else if (k === "med-q") { S.q = v; document.getElementById("liste-meds").innerHTML = medsListe(); }
     else if (k === "carte-q") { S.cartes.q = v; document.getElementById("liste-cartes").innerHTML = listeCartes(); }
@@ -10306,20 +10655,22 @@ const CORE = { FSRS, matchFlag, corrigerOrdo, scoreOrdo, scoreCas, stats, fileRe
   const depuisHash = () => {
     const h = decodeURIComponent((location.hash || "").slice(1));
     if (h.startsWith("fiches/")) { if (S.pecMode === "jour") S.pecMode = "cours"; const id = h.slice(7); if (FICHES_COURS.some(f=>f.id===id)) { S.tab="fiches"; S.ficheCours=id; S.rev=null; render(true); } return; }
-    if (TABS.includes(h)) { S.tab=h; S.ficheCours=null; S.rev=null; render(true); }
+    if (h === "progres" || TABS.includes(h)) { S.tab=h; S.ficheCours=null; S.rev=null; render(true); }
   };
   window.addEventListener("hashchange", depuisHash);
   window.addEventListener("popstate", depuisHash);
   let ficheTouch = null;
   app.addEventListener("touchstart", e => { if (S.tab !== "fiches" || !S.ficheCours || e.touches.length !== 1) { ficheTouch=null; return; } const t=e.touches[0]; ficheTouch={x:t.clientX,y:t.clientY}; }, {passive:true});
   app.addEventListener("touchend", e => { if (!ficheTouch || !S.ficheCours || !e.changedTouches.length) return; const t=e.changedTouches[0], dx=t.clientX-ficheTouch.x,dy=t.clientY-ficheTouch.y; ficheTouch=null; if(dx>85 && Math.abs(dy)<Math.abs(dx)*0.65) { S.ficheCours=null; history.replaceState({officinaFiche:null},"","#fiches"); render(true); } }, {passive:true});
-  const h0 = decodeURIComponent((location.hash || "").slice(1)); if (TABS.includes(h0)) S.tab = h0; else if (h0.startsWith("fiches/") && FICHES_COURS.some(f=>f.id===h0.slice(7))) { S.tab="fiches"; S.ficheCours=h0.slice(7); }
+  const h0 = decodeURIComponent((location.hash || "").slice(1)); if (h0 === "progres" || TABS.includes(h0)) S.tab = h0; else if (h0.startsWith("fiches/") && FICHES_COURS.some(f=>f.id===h0.slice(7))) { S.tab="fiches"; S.ficheCours=h0.slice(7); }
   app.addEventListener("toggle", (e) => {
     if (S.pecMode === "jour" && e.target.matches("details[data-pec-card]") && !e.target.open) pecRefreshQueue();
   }, true);
   window.addEventListener("focus", pecRefreshQueue);
   setInterval(pecRefreshQueue, 30000);
   render(true);
+  actualiserChrono();
+  setInterval(actualiserChrono, 250);
   brancherNuage();
 })();
 </script>
