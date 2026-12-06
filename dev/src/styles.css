@@ -24,8 +24,15 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
-#app { height: 100%; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; background: var(--paper); }
-main { flex: 1; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 16px; -webkit-overflow-scrolling: touch; }
+#app { min-height: 100%; max-width: 560px; margin: 0 auto; background: var(--paper); }
+main {
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    calc(84px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.2; }
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
 h2 { font-size: 19px; font-weight: 600; }
@@ -42,7 +49,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .grow { flex: 1; min-width: 0; }
 
 /* Barre d'onglets */
-nav.tabs { display: flex; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 4px 8px; }
+nav.tabs {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  max-width: 560px;
+  margin-inline: auto;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px max(4px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+    max(4px, env(safe-area-inset-left));
+}
 nav.tabs button { flex: 1; min-width: 0; background: none; border: 0; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; letter-spacing: -0.01em; color: var(--ink-3); border-radius: 10px; min-height: 48px; }
 nav.tabs button svg { width: 22px; height: 22px; }
 nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
@@ -51,6 +69,9 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .card.tap { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; }
 .card.tap:active { background: var(--accent-soft); }
+.card.tap > svg, .back > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.card.tap > svg { color: var(--ink-2); }
+.rflx.home-reflex h1 { font-size: 19px; }
 .hero { background: var(--accent); color: #fff; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 16px; }
 .hero h2 { color: #fff; }
 .hero p { color: #D5EEE7; font-size: 14px; }
@@ -199,7 +220,7 @@ td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-alig
 .elim { background: var(--g-ci-bg); color: var(--g-ci); border-radius: 12px; padding: 12px 14px; }
 .methode { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 @media (max-width: 360px) { dl.pts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .gas { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 380px) { nav.tabs { padding-left: 0; padding-right: 0; } nav.tabs button { font-size: 9.5px; letter-spacing: -0.03em; } nav.tabs button svg { width: 20px; height: 20px; } }
+@media (max-width: 380px) { nav.tabs button { font-size: 9.5px; letter-spacing: -0.03em; } nav.tabs button svg { width: 20px; height: 20px; } }
 
 /* Les blocs d'un écran ne doivent jamais se tasser : sur iPhone, le contenu débordait de sa carte. */
 main > * { flex-shrink: 0; }
@@ -353,3 +374,11 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .epreuve-ligne button:disabled { opacity: .6; }
 .copie-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
 #epreuve-temps { font-variant-numeric: tabular-nums; }
+
+.epreuve-annulation { border-color: var(--g-ci); }
+.epreuve-abandon { color: var(--g-ci); text-align: left; }
+
+.produit-conseil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+.produit-conseil > img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
+.produit-conseil > div:only-child { grid-column: 1 / -1; }
+.produit-conseil h3 { font-size: 15px; color: var(--ink); }

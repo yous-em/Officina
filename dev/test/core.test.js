@@ -1,6 +1,6 @@
 // Contrôle de la logique : correction, scores, répétition espacée, cohérence des données.
 const assert = require("assert");
-const fs = require("fs"); fs.writeFileSync("/tmp/officina-data.cjs", fs.readFileSync(__dirname + "/../src/data.js", "utf8") + fs.readFileSync(__dirname + "/../src/data2.js", "utf8") + fs.readFileSync(__dirname + "/../src/data3.js", "utf8") + fs.readFileSync(__dirname + "/../src/data4.js", "utf8") + fs.readFileSync(__dirname + "/../src/data5.js", "utf8") + fs.readFileSync(__dirname + "/../src/data6.js", "utf8") + fs.readFileSync(__dirname + "/../src/data7.js", "utf8") + fs.readFileSync(__dirname + "/../src/data8.js", "utf8") + fs.readFileSync(__dirname + "/../src/data9.js", "utf8") + fs.readFileSync(__dirname + "/../src/data10.js", "utf8") + fs.readFileSync(__dirname + "/../src/data11.js", "utf8") + fs.readFileSync(__dirname + "/../src/data12.js", "utf8") + ["data13", "data14", "data15", "data16", "data18", "data19", "data20", "data21", "data17"].map((f) => fs.readFileSync(__dirname + "/../src/" + f + ".js", "utf8")).join(""));
+const fs = require("fs"); fs.writeFileSync("/tmp/officina-data.cjs", fs.readFileSync(__dirname + "/../src/data.js", "utf8") + fs.readFileSync(__dirname + "/../src/data2.js", "utf8") + fs.readFileSync(__dirname + "/../src/data3.js", "utf8") + fs.readFileSync(__dirname + "/../src/data4.js", "utf8") + fs.readFileSync(__dirname + "/../src/data5.js", "utf8") + fs.readFileSync(__dirname + "/../src/data6.js", "utf8") + fs.readFileSync(__dirname + "/../src/data7.js", "utf8") + fs.readFileSync(__dirname + "/../src/data8.js", "utf8") + fs.readFileSync(__dirname + "/../src/data9.js", "utf8") + fs.readFileSync(__dirname + "/../src/data10.js", "utf8") + fs.readFileSync(__dirname + "/../src/data11.js", "utf8") + fs.readFileSync(__dirname + "/../src/data12.js", "utf8") + ["data13", "data14", "data15", "data16", "data18", "data19", "data20", "data21", "data22", "data17"].map((f) => fs.readFileSync(__dirname + "/../src/" + f + ".js", "utf8")).join(""));
 const D = require("/tmp/officina-data.cjs"), C = require("../src/core.js");
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log("ok  " + name); };
 
@@ -16,14 +16,14 @@ ok("données : références valides", () => {
       assert(p.cle.every((l) => p.lignes.includes(l)));
     });
   });
-  assert.strictEqual(D.ORDOS.length, 55); assert.strictEqual(D.CAS.length, 46); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, D.CAS.length); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, D.ORDOS.length);
+  assert.strictEqual(D.ORDOS.length, 55); assert.strictEqual(D.CAS.length, 61); assert.strictEqual(new Set(D.CAS.map((c) => c.id)).size, D.CAS.length); assert.strictEqual(new Set(D.ORDOS.map((o) => o.id)).size, D.ORDOS.length);
   D.CAS.forEach((c) => { c.drugs.forEach((d) => assert(D.DRUGS[d])); assert(D.NOTIONS[c.notion]); c.sources.forEach((x) => assert(D.SRC[x], x)); c.domaines.forEach((x) => assert(D.DOMAINES[x], x)); assert(c.questions.filter((q) => q.attendue).length >= 4); assert.strictEqual(new Set(c.questions.map((q) => q.id)).size, c.questions.length); assert.strictEqual(c.options.filter((o) => o.correct).length, 1); });
   D.CARDS.forEach((k) => { assert(D.NOTIONS[k.notion], k.notion); assert(!k.drug || D.DRUGS[k.drug], k.drug); assert(k.cle && Array.isArray(k.points)); });
   assert.strictEqual(new Set(D.CARDS.map((k) => k.id)).size, D.CARDS.length);
   Object.values(D.RAPPELS).forEach((r) => { r.sources.forEach((x) => assert(D.SRC[x], x)); r.lignes.forEach((l) => assert.strictEqual(l.length, r.colonnes.length)); });
   Object.values(D.DRUGS).forEach((m) => { (m.rappels || []).forEach((x) => assert(D.RAPPELS[x])); if (m.complet) { m.complet.interactions.forEach((i) => assert(D.NIVEAUX[i[0]], i[0])); ['g', 'a'].forEach((k) => assert(['ci', 'asdec', 'pe', 'ok'].includes(m.complet.grossesse[k]))); ['identite', 'mecanisme', 'indications', 'posologies', 'administration', 'ci', 'surveillance', 'cinetique'].forEach((k) => assert(m.complet[k].length, k)); } });
   assert.deepStrictEqual(Object.keys(D.DRUGS).filter(id => !D.DRUGS[id].complet).sort(),
-    ["amoxicilline_acide_clavulanique", "clindamycine", "pristinamycine"]);
+    ["amoxicilline_acide_clavulanique", "clindamycine", "empagliflozine", "fezolinetant", "ondansetron", "pristinamycine", "salbutamol", "sitagliptine", "tiotropium"]);
   const sujets = require("../src/entrainement.js").groupes;
   for (const groupes of Object.values(sujets)) for (const [, ids] of groupes) {
     for (const id of ids) assert(D.ORDOS.concat(D.CAS).some(sujet => sujet.id === id), id);
@@ -149,7 +149,7 @@ ok("lots 11-12 : fiches de classe", () => {
     f.sources.forEach((s) => assert(D.SRC[s], s)); (f.rappels || []).forEach((r) => assert(D.RAPPELS[r], r));
     f.drugs.forEach((d) => { assert(D.DRUGS[d], d); assert(!vus[d], "deux classes " + d); vus[d] = 1; });
   });
-  assert.deepStrictEqual(Object.keys(D.DRUGS).filter(id => !D.CLASSE_DE[id]).sort(), ["clindamycine", "pristinamycine"]);
+  assert.deepStrictEqual(Object.keys(D.DRUGS).filter(id => !D.CLASSE_DE[id]).sort(), ["clindamycine", "fezolinetant", "pristinamycine"]);
   assert(D.REFLEXES.length > 40);
 });
 

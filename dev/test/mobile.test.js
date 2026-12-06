@@ -1,0 +1,86 @@
+const assert = require("node:assert/strict");
+const { chromium, devices } = require("playwright");
+const { pathToFileURL } = require("node:url");
+const path = require("node:path");
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.OFFICINA_CHROMIUM, args: ["--no-sandbox"] });
+  try {
+    const page = await browser.newPage(devices["iPhone 13"]);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(pathToFileURL(path.resolve(__dirname, "../dist/index.html")).href);
+    const click = (action, other = "") => page.locator(`[data-a="${action}"]${other}`).first().click();
+    const session = await page.context().newCDPSession(page);
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    async function swipe() {
+      const touch = (type, y) => session.send("Input.dispatchTouchEvent", {
+        type, touchPoints: type === "touchEnd" ? [] : [{ x: 160, y }] });
+      await touch("touchStart", 590);
+      for (let y = 520; y >= 170; y -= 70) await touch("touchMove", y);
+      await touch("touchEnd");
+    }
+    assert.equal(await page.locator("main > :first-child h1").textContent(), "Réflexe au comptoir");
+    assert(await page.locator("main .card.tap > svg").first().evaluate(svg => svg.getBoundingClientRect().width <= 20));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const navbar = () => page.locator("nav").evaluate(nav => nav.getBoundingClientRect().top);
+    const homeNav = await navbar();
+    await swipe();
+    await page.waitForFunction(() => window.scrollY > 50);
+    assert(await scrollY() > 50);
+    assert.equal(await navbar(), homeNav);
+
+    await click("tab", '[data-t="fiches"]');
+    await click("fiche-ouvrir", '[data-id="voyage"]');
+    const heading = page.getByRole("heading", { name: "Le voyageur", exact: true });
+    await heading.waitFor();
+    await swipe();
+    await page.waitForFunction(() => window.scrollY > 30);
+    assert.equal(await heading.count(), 1);
+    assert(page.url().endsWith("#fiches/voyage"));
+
+    await click("tab", '[data-t="examens"]');
+    await click("epreuve-choix", '[data-id="o20"]');
+    await click("epreuve-lancer");
+    const reponse = page.getByLabel("Ta réponse");
+    await reponse.fill("Mon brouillon");
+    await click("epreuve-annuler");
+    await click("epreuve-garder");
+    assert.equal(await reponse.inputValue(), "Mon brouillon");
+    await page.getByRole("button", { name: "‹ Examens", exact: true }).click();
+    await click("epreuve-annuler");
+    await click("epreuve-annuler-ok");
+    await click("epreuve-choix", '[data-id="o21"]');
+    await click("epreuve-lancer");
+    assert.equal(await reponse.inputValue(), "");
+    await reponse.fill("Nouvelle copie");
+    await click("epreuve-confirmer");
+    await click("epreuve-remettre");
+    assert(await page.getByRole("heading", { name: "Correction et relecture" }).isVisible());
+    await click("tab", '[data-t="fiches"]');
+    await click("fiche-ouvrir", '[data-id="menopause"]');
+    assert(await page.getByRole("heading", { name: "Conseils à la ménopause" }).isVisible());
+    assert.match(await page.getByRole("article").filter({ hasText: "Replens Hydratation vaginale" }).innerText(), /tous les trois jours/);
+    assert(await page.getByAltText("Boîte de Replens Hydratation vaginale").count());
+    await click("cas-par-cours", '[data-id="menopause"]');
+    assert.equal(await page.locator('[data-a="cas-open"]').count(), 6);
+    await click("cas-open", '[data-id="chalumeau-secheresse"]');
+    await click("cas-next");
+    for (const id of ["q1", "q2", "q3", "q4"]) await page.locator(`[data-q="${id}"]`).click();
+    await click("cas-next");
+    await page.locator("#hyp").fill("Sécheresse au quotidien sans signe d’alerte");
+    await click("cas-next");
+    await page.getByRole("button", { name: /Proposer un hydratant non hormonal/ }).click();
+    await click("cas-next");
+    assert(await page.getByRole("heading", { name: "Bonne décision" }).isVisible());
+    assert.match(await page.getByRole("article").filter({ hasText: "Replens Hydratation vaginale" }).innerText(), /tous les trois jours/);
+    await click("cas-apprendre");
+    await page.getByRole("heading", { name: "Conseils à la ménopause" }).waitFor();
+    await click("tab", '[data-t="cas"]');
+    await click("cas-close");
+    await page.locator("#cas-cours").selectOption("petit");
+    assert.equal(await page.locator('[data-a="cas-open"]').count(), 30);
+    assert.deepEqual(errors, []);
+    console.log("Viewport iPhone, flèches, défilement tactile, abandon et nouvelle copie vérifiés.");
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

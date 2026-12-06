@@ -20,7 +20,7 @@ const boot = () => {
     addEventListener: (event, fn) => { handlers[event] = fn; }
   };
   const ctx = {
-    window: { addEventListener() {} }, location,
+    window: { addEventListener() {}, scrollTo() {} }, location,
     document: { getElementById: id => id === "app" ? app : null },
     Date: class extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } },
     localStorage: { getItem: id => storage.get(id), setItem: (id, value) => storage.set(id, value) },

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Officina</title>
 <meta name="theme-color" content="#F3F5F4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,8 +41,15 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
-#app { height: 100%; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; background: var(--paper); }
-main { flex: 1; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 16px; -webkit-overflow-scrolling: touch; }
+#app { min-height: 100%; max-width: 560px; margin: 0 auto; background: var(--paper); }
+main {
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    calc(84px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.2; }
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
 h2 { font-size: 19px; font-weight: 600; }
@@ -59,7 +66,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .grow { flex: 1; min-width: 0; }
 
 /* Barre d'onglets */
-nav.tabs { display: flex; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 4px 8px; }
+nav.tabs {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  max-width: 560px;
+  margin-inline: auto;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px max(4px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+    max(4px, env(safe-area-inset-left));
+}
 nav.tabs button { flex: 1; min-width: 0; background: none; border: 0; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; letter-spacing: -0.01em; color: var(--ink-3); border-radius: 10px; min-height: 48px; }
 nav.tabs button svg { width: 22px; height: 22px; }
 nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
@@ -68,6 +86,9 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .card.tap { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; }
 .card.tap:active { background: var(--accent-soft); }
+.card.tap > svg, .back > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.card.tap > svg { color: var(--ink-2); }
+.rflx.home-reflex h1 { font-size: 19px; }
 .hero { background: var(--accent); color: #fff; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 16px; }
 .hero h2 { color: #fff; }
 .hero p { color: #D5EEE7; font-size: 14px; }
@@ -216,7 +237,7 @@ td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-alig
 .elim { background: var(--g-ci-bg); color: var(--g-ci); border-radius: 12px; padding: 12px 14px; }
 .methode { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 @media (max-width: 360px) { dl.pts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .gas { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 380px) { nav.tabs { padding-left: 0; padding-right: 0; } nav.tabs button { font-size: 9.5px; letter-spacing: -0.03em; } nav.tabs button svg { width: 20px; height: 20px; } }
+@media (max-width: 380px) { nav.tabs button { font-size: 9.5px; letter-spacing: -0.03em; } nav.tabs button svg { width: 20px; height: 20px; } }
 
 /* Les blocs d'un écran ne doivent jamais se tasser : sur iPhone, le contenu débordait de sa carte. */
 main > * { flex-shrink: 0; }
@@ -370,6 +391,14 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .epreuve-ligne button:disabled { opacity: .6; }
 .copie-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
 #epreuve-temps { font-variant-numeric: tabular-nums; }
+
+.epreuve-annulation { border-color: var(--g-ci); }
+.epreuve-abandon { color: var(--g-ci); text-align: left; }
+
+.produit-conseil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+.produit-conseil > img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
+.produit-conseil > div:only-child { grid-column: 1 / -1; }
+.produit-conseil h3 { font-size: 15px; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -7075,6 +7104,389 @@ CARDS.push(
     points: [["Entretien", "Faire reformuler le plan et vérifier comment la patiente s’organise si ses horaires de repas changent."]], sources: ["supportMuco26", "rcpKalydecoEd"] }
 );
 
+/* Cours PH5 : parcours d’apprentissage, cas de comptoir, et produits vérifiés. */
+Object.assign(SRC, {
+  chalumeau26: { label: "S. Delemasure-Chalumeau · Conseils pharmaceutiques sur la ménopause · PH5, 25/11 et 02/12/2026", url: "" },
+  ameliMeno: { label: "Assurance Maladie · Traitements et conseils à la ménopause", url: "https://www.ameli.fr/assure/sante/themes/menopause/traitement" },
+  ameliSaignement: { label: "Assurance Maladie · Saignements gynécologiques anormaux", url: "https://www.ameli.fr/assure/sante/themes/saignements-gynecologiques-anormaux/saignements-entre-les-regles-ou-regles-tres-abondantes-longues-le-bilan" },
+  ameliCystiteOff: { label: "Assurance Maladie · Cystite à l’officine", url: "https://www.ameli.fr/assure/sante/themes/cystite/cystite-pharmacie-depistage-antibiotique" },
+  ameliCystiteUrg: { label: "Assurance Maladie · Cystite, signes d’alerte", url: "https://www.ameli.fr/assure/sante/themes/cystite/que-faire-cystite" },
+  ameliOeilRouge: { label: "Assurance Maladie · Œil rouge", url: "https://www.ameli.fr/assure/sante/themes/oeil-rouge/que-faire-quand-consulter" },
+  ameliTns: { label: "Assurance Maladie · Substituts nicotiniques", url: "https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/prise-charge-substituts-nicotiniques" },
+  ameliEntorse: { label: "Assurance Maladie · Entorse et évaluation", url: "https://www.ameli.fr/assure/sante/themes/entorse-cheville/consultation-traitement" },
+  ameliFatigue: { label: "Assurance Maladie · Fatigue, quand consulter", url: "https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/consultation-medicale-traitement" },
+  ameliMycose: { label: "Assurance Maladie · Mycose cutanée", url: "https://www.ameli.fr/assure/sante/themes/mycose-cutanee-peau/bons-reflexes-que-faire" },
+  ameliThorax: { label: "Assurance Maladie · Douleur thoracique et urgence", url: "https://www.ameli.fr/assure/sante/themes/douleur-thoracique/reconnaitre-agit-urgence" },
+  pasteurVoyage: { label: "Institut Pasteur · Conseils aux voyageurs", url: "https://www.pasteur.fr/fr/votre-sante/un-centre-medical-votre-service/conseils-sante-aux-voyageurs-avant-pendant-et-apres-le-sejour" },
+  ameliSono: { label: "Assurance Maladie · Somnolence dans la journée", url: "https://www.ameli.fr/assure/sante/themes/somnolence-diurne/que-faire-quand-consulter" },
+  hasDt2Off: { label: "HAS · Stratégie thérapeutique du diabète de type 2", url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/strategie_therapeutique_du_patient_vivant_avec_un_diabete_de_type_2_-_fiche_de_synthese.pdf" },
+  fabricantReplens: { label: "Replens · Mode d’emploi et photo de la boîte", url: "https://www.replens.eu/fr/replens-lhydratant-vaginal-longue-duree/" },
+  fabricantMucogyne: { label: "Saforelle · Mucogyne, notice et présentation", url: "https://fr.saforelle.com/products/mucogyne-gel-hydratant-intime-dm" },
+  fabricantSaforelle: { label: "Saforelle · Mode d’emploi du lubrifiant", url: "https://fr.saforelle.com/products/lubrifiant-intime-confort-plaisir" },
+  noticeVeozaFr: { label: "RCP européen · Veoza 45 mg", url: "https://ec.europa.eu/health/documents/community-register/2026/20260212168626/anx_168626_fr.pdf" },
+  fagnoniAsthme26: { label: "P. Fagnoni · Asthme, bases pharmaco-thérapeutiques, traitement et suivi · 2025–2026", url: "" },
+  fagnoniHTA26: { label: "P. Fagnoni · Hypertension artérielle · 2025–2026", url: "" },
+  fagnoniDiabete26: { label: "P. Fagnoni · Diabète de type 1 et 2 · 2025–2026", url: "" },
+  fagnoniOnco26: { label: "P. Fagnoni · Toxicités des traitements anticancéreux · 2025–2026", url: "" },
+  fagnoniRespi26: { label: "P. Fagnoni · Bronchite et pneumonie, BPCO dans le ronéo · 2025–2026", url: "" },
+  fagnoniOsteite26: { label: "P. Fagnoni · Infections ostéo-articulaires · 2025–2026", url: "" },
+  fagnoniED26: { label: "P. Fagnoni · ED Dispensation 2 et ronéos fusionnés · 2026", url: "" }
+});
+
+DATA.PRODUITS_COMPTOIR = {
+  replens: {
+    nom: "Replens Hydratation vaginale", type: "Hydratant vaginal non hormonal · application régulière",
+    usage: "Pour une sécheresse qui gêne aussi au quotidien.",
+    posologie: "Une application intravaginale tous les trois jours. Suivre la technique de la notice du conditionnement choisi.",
+    source: "fabricantReplens",
+    image: "https://www.replens.eu/fr/wp-content/themes/wp-adveris/images/packshot.png"
+  },
+  mucogyne: {
+    nom: "Saforelle Mucogyne Gel Intime", type: "Gel hydratant non hormonal · acide hyaluronique",
+    usage: "Autre option pour une sécheresse vulvo-vaginale persistante sans signe d’alerte.",
+    posologie: "Par voie vaginale, une application 2 à 3 fois par semaine. Maximum cinq semaines pour le tube, quatre semaines pour les unidoses. Si renouvellement selon la notice, respecter au moins une semaine d’intervalle.",
+    source: "fabricantMucogyne"
+  },
+  saforelle: {
+    nom: "Saforelle Lubrifiant Intime Confort & Plaisir", type: "Lubrifiant · gêne pendant les rapports",
+    usage: "Pour limiter le frottement au moment du rapport.",
+    posologie: "Appliquer la quantité nécessaire à l’entrée du vagin et sur la muqueuse externe, avant ou pendant le rapport.",
+    source: "fabricantSaforelle"
+  },
+  veoza: {
+    nom: "Veoza 45 mg · fézolinétant", type: "Médicament sur ordonnance · repère de dispensation",
+    usage: "Indiqué dans les symptômes vasomoteurs modérés à sévères associés à la ménopause. Le suivi hépatique relève du prescripteur.",
+    posologie: "Selon le RCP, 45 mg une fois par jour. Vérifier le bilan hépatique avant traitement et le suivi mensuel pendant les trois premiers mois. Vérifier les inhibiteurs modérés ou puissants du CYP1A2 et orienter sans délai si des symptômes évocateurs d’une atteinte hépatique apparaissent.",
+    source: "noticeVeozaFr"
+  }
+};
+
+DATA.COURS_COMPTOIR = {
+  menopause: {
+    title: "Conseils à la ménopause", source: SRC.chalumeau26.label,
+    sections: [
+      { title: "Repérer la périménopause et la ménopause · diapos 4–13", items: [
+        "Reconstituer la chronologie des règles, les symptômes et le retentissement. Après douze mois d’aménorrhée sans autre cause, l’apparition d’un saignement appelle une évaluation médicale.",
+        "Conseils transversaux : activité physique, sommeil régulier, arrêt du tabac et alimentation équilibrée. En consultation, faire le point sur les risques osseux et cardiovasculaires selon les antécédents."
+      ] },
+      { title: "Bouffées de chaleur · diapos 14–40", items: [
+        "Demander fréquence, durée, sueurs nocturnes, qualité du sommeil, déclencheurs et traitements. Essayer de rafraîchir la chambre, de superposer des couches faciles à enlever et de réduire les déclencheurs repérés.",
+        "En cas de symptômes gênants ou atypiques, orienter pour évaluation et choix du traitement. Le THM se discute avec le prescripteur en fonction du bénéfice, du risque et des antécédents. Les compléments et phytoestrogènes du cours exigent une vérification des interactions, du terrain et du niveau de preuve."
+      ], produits: ["veoza"] },
+      { title: "Sécheresse vulvo-vaginale · diapos 41–49", items: [
+        "Demander si la gêne est présente au quotidien ou seulement lors des rapports. Rechercher pertes inhabituelles, saignement, douleur pelvienne, signes urinaires et antécédents.",
+        "Sécheresse régulière : proposer un hydratant vaginal sans hormone. Gêne ponctuelle lors des rapports : proposer un lubrifiant. Des symptômes persistants, un saignement ou une douleur inexpliquée justifient un avis médical. Le traitement œstrogénique local se discute avec le prescripteur."
+      ], produits: ["replens", "mucogyne", "saforelle"] },
+      { title: "Cystite, fuites et périnée · diapos 50–65", items: [
+        "Devant des brûlures urinaires, demander fièvre, douleur lombaire, grossesse possible, durée et récidives. En France, chez une femme de 16 à 65 ans et selon les autres critères d’éligibilité, l’officine peut proposer le parcours de dépistage. Fièvre, frissons ou douleur du flanc imposent une orientation rapide.",
+        "Différencier fuite à la toux ou à l’effort, urgence mictionnelle et forme mixte. Expliquer le rôle de l’évaluation et de la rééducation périnéale. Une protection peut dépanner pendant le bilan."
+      ] },
+      { title: "Humeur et sommeil · diapos 66–87", items: [
+        "Identifier l’ancienneté, le retentissement, le lien avec les sueurs nocturnes, les autres causes possibles et les traitements déjà utilisés. Rechercher les interactions avant de conseiller un produit du sommeil ou de l’humeur, en particulier le millepertuis.",
+        "Tenir des horaires réguliers et agir sur les facteurs déclenchants. Des symptômes persistants, des pauses respiratoires nocturnes ou une somnolence diurne importante méritent une évaluation."
+      ] }
+    ],
+    references: ["chalumeau26", "ameliMeno", "ameliSaignement", "ameliCystiteOff"]
+  },
+  "asthme-fagnoni": {
+    title: "Asthme · traitement et suivi", source: SRC.fagnoniAsthme26.label,
+    sections: [
+      { title: "Évaluer le contrôle", items: ["Demander gêne diurne et nocturne, limitation de l’activité, fréquence du traitement de secours et exacerbations. Vérifier observance et technique avant de conclure à l’inefficacité.", "Faire expliquer le plan d’action. Une gêne respiratoire importante ou un secours inefficace exige une évaluation urgente."] },
+      { title: "Distinguer fond, secours et dispositif", items: ["Identifier la présence d’un corticoïde inhalé et le rôle de chaque inhalateur selon le plan prescrit. L’association utilisée en traitement de fond et de secours dépend du produit et de la prescription.", "Demander une démonstration ; adapter les gestes au dispositif. Après le corticoïde inhalé, expliquer le rinçage de la bouche."] }
+    ], references: ["fagnoniAsthme26", "fagnoniED26"]
+  },
+  "hta-fagnoni": {
+    title: "Hypertension · automesure et dispensation", source: SRC.fagnoniHTA26.label,
+    sections: [
+      { title: "Mesurer correctement", items: ["Vérifier la validation de l’appareil, la taille du brassard, la position assise, le repos et le bras soutenu. Le carnet d’automesures sert au suivi avec le prescripteur."] },
+      { title: "Distinguer manque de contrôle et mauvaise tolérance", items: ["Reconstituer les prises réelles, les oublis, les vertiges et les changements récents. Vérifier notamment AINS et médicaments susceptibles de modifier la pression artérielle. Ne pas modifier le traitement sur une valeur isolée.", "Reconnaître les enjeux de surveillance selon la classe : fonction rénale et kaliémie, hypotension orthostatique ou œdèmes."] }
+    ], references: ["fagnoniHTA26", "fagnoniED26"]
+  },
+  "diabete-fagnoni": {
+    title: "Diabète de type 1 et 2 · prise en charge", source: SRC.fagnoniDiabete26.label,
+    sections: [
+      { title: "Identifier le traitement réel", items: ["Distinguer insuline basale, prandiale ou mélange ; vérifier la concentration, le dispositif et les unités. En type 2, identifier le rôle de chaque classe, la fonction rénale, le risque d’hypoglycémie et les comorbidités.", "Lors d’un renouvellement, comparer ligne par ligne les médicaments poursuivis, arrêtés ou remplacés. Vérifier le matériel et le plan de surveillance."] },
+      { title: "Préparer les situations à risque", items: ["Faire reformuler la conduite prévue en cas d’hypoglycémie et vérifier qu’elle est connue de l’entourage si pertinent. Adapter avec l’équipe le plan de prise lors d’une maladie intercurrente.", "Inspecter régulièrement les pieds et faire évaluer rapidement toute plaie. Revoir les mesures hygiéno-diététiques et le suivi avec l’équipe."] }
+    ], references: ["fagnoniDiabete26", "hasDt2Off", "fagnoniED26"]
+  },
+  "bpco-fagnoni": {
+    title: "BPCO, bronchite et pneumonie", source: SRC.fagnoniRespi26.label,
+    sections: [
+      { title: "Interroger la dyspnée et la toux", items: ["Comparer à l’état habituel. Rechercher fièvre, fréquence, modification des expectorations et retentissement respiratoire. Une bronchite aiguë simple et une aggravation de BPCO ne relèvent pas de la même décision.", "Une dyspnée qui s’aggrave, une altération de l’état général ou une pneumonie suspectée nécessitent une évaluation médicale."] },
+      { title: "Sécuriser le traitement inhalé", items: ["Identifier fond et secours, vérifier le geste et la capacité à utiliser le dispositif. Réaborder le tabac, l’activité adaptée et le suivi. En cas d’aggravation, utiliser le plan prescrit et demander un avis."] }
+    ], references: ["fagnoniRespi26", "fagnoniED26"]
+  },
+  "iatrogenie-onco": {
+    title: "Traitements anticancéreux · effets indésirables", source: SRC.fagnoniOnco26.label,
+    sections: [
+      { title: "Questionner en fonction du cycle", items: ["Identifier le traitement, la dernière prise ou cure, le protocole et les consignes de l’équipe. Demander température, saignement, alimentation, hydratation et fréquence des symptômes."] },
+      { title: "Prévenir et orienter", items: ["Distinguer nausées précoces et retardées, mucite, diarrhée et constipation. Vérifier l’antiémétique prescrit et sa compatibilité avec les autres traitements.", "Une fièvre sous chimiothérapie ou des troubles digestifs avec impossibilité de boire doivent être signalés rapidement selon les consignes de l’oncologie."] }
+    ], references: ["fagnoniOnco26", "fagnoniED26"]
+  },
+  "osteite-fagnoni": {
+    title: "Infections ostéo-articulaires", source: SRC.fagnoniOsteite26.label,
+    sections: [
+      { title: "Reconnaître le contexte", items: ["Différencier atteinte de l’os, de l’articulation et du matériel. Rechercher chirurgie récente, prothèse, pied diabétique, fièvre, évolution locale et diminution de la fonction.", "Un tableau évocateur sur prothèse ou avec une plaie du pied diabétique appelle un avis médical. Pour un traitement déjà prescrit, vérifier la formulation, la durée et les consignes de suivi spécialisées."] }
+    ], references: ["fagnoniOsteite26", "fagnoniED26"]
+  }
+};
+
+function casCours(id, chapitre, domaines, titre, demande, patient, entretien, decision, distracteurs, sources, produits = []) {
+  const cours = DATA.COURS_COMPTOIR[chapitre];
+  const notion = "cours-" + chapitre;
+  NOTIONS[notion] ??= cours?.title || {
+    dermato: "Dermatologie au comptoir", ophtalmo: "Ophtalmologie et otologie", anxiete: "Anxiété, insomnie et fatigue",
+    urgence: "Premiers soins et urgences", sevrage: "Sevrage tabagique", voyage: "Conseil aux voyageurs",
+    sport: "Conseil au sportif", attelles: "Attelles et orthèses", commentaire: "Commentaire d’ordonnance"
+  }[chapitre];
+  const options = distracteurs.map(([texte, pourquoi]) => ({ texte, pourquoi, correct: false }));
+  const position = [...id].reduce((total, lettre) => total + lettre.charCodeAt(0), 0) % (options.length + 1);
+  options.splice(position, 0, { texte: decision[1], pourquoi: decision[2], correct: true });
+  CAS.push({
+    id, chapitre, titre, domaines, niveau: 2, type: "Comptoir", resume: "Cas d’entraînement · " + NOTIONS[notion],
+    demande, patient,
+    questions: entretien.map(([q, r, pourquoi], i) => Q("q" + (i + 1), q, r, true, pourquoi)),
+    hypothese: { attendu: decision[0], mecanisme: [decision[2]] },
+    options: options.map(({ texte, correct, pourquoi }, i) => O(String.fromCharCode(97 + i), texte, correct, pourquoi)),
+    statut: "partiel", note: "Cas pédagogique construit à partir du cours. Les présentations et modes d’emploi sont précisés par produit.",
+    synthese: [decision[2]], sources, produits, drugs: [], notion
+  });
+}
+
+casCours("chalumeau-secheresse", "menopause", ["gyn"], "Une gêne intime qui dure",
+  "Depuis quelques semaines je suis sèche et gênée, même en dehors des rapports. Qu’est-ce que je peux utiliser ?",
+  "Femme de 55 ans, ménopausée, à recevoir dans un espace confidentiel.",
+  [["Depuis quand, et uniquement au moment des rapports ?", "Depuis deux mois, aussi la journée.", "Distinguer hydratant régulier et lubrifiant ponctuel."],
+   ["Avez-vous des saignements ou une douleur pelvienne ?", "Non.", "Rechercher un motif d’orientation."],
+   ["Avez-vous des pertes inhabituelles, des brûlures urinaires ou de la fièvre ?", "Non.", "Vérifier si d’autres symptômes demandent un bilan."],
+   ["Quel soin utilisez-vous et quel est votre suivi actuel ?", "Un savon parfumé, aucun soin vaginal ni traitement en cours.", "Repérer les irritants et proposer un produit adapté."]],
+  ["Sécheresse vulvo-vaginale sans signe d’alerte dans ce cas", "Proposer un hydratant non hormonal, expliquer son application et convenir d’une réévaluation.",
+   "Pour une gêne présente au quotidien, proposer par exemple Replens tous les trois jours ou suivre le schéma de Mucogyne. Simplifier la toilette intime et demander un avis si la gêne persiste."],
+  [["Donner seulement un gel à utiliser avant les rapports.", "Le symptôme survient aussi en dehors des rapports."],
+   ["Proposer d’emblée un antifongique.", "Aucun élément de l’entretien ne justifie ce choix."]],
+  ["chalumeau26", "ameliMeno", "fabricantReplens", "fabricantMucogyne"], ["replens", "mucogyne"]);
+
+casCours("chalumeau-rapports", "menopause", ["gyn"], "Une gêne uniquement lors des rapports",
+  "Est-ce qu’il existe quelque chose à mettre au moment du rapport ?", "Femme de 52 ans, demande de conseil confidentiel.",
+  [["À quel moment la gêne apparaît-elle ?", "Au début des rapports seulement, avec une sensation de frottement.", "Identifier un besoin ponctuel."],
+   ["Y a-t-il saignement ou douleur profonde ?", "Non.", "Écarter les signes qui changeraient l’orientation."],
+   ["Gêne, démangeaisons ou pertes en dehors des rapports ?", "Non.", "Préciser le profil de la gêne."],
+   ["Utilisez-vous un préservatif ou un produit local ?", "Nous utilisons parfois un préservatif ; aucun gel actuellement.", "Vérifier la compatibilité dans la notice."]],
+  ["Gêne liée au frottement pendant les rapports", "Proposer un lubrifiant compatible avec la situation et expliquer à quel moment l’utiliser.",
+   "Le lubrifiant Saforelle s’applique en quantité nécessaire à l’entrée du vagin ou sur la muqueuse externe avant ou pendant le rapport. Vérifier la compatibilité sur l’emballage et orienter si les symptômes persistent."],
+  [["Conseiller un antiseptique en toilette interne.", "Ce geste ne traite pas la sécheresse et peut accentuer l’irritation."],
+   ["Conseiller de prendre un antifongique par voie orale.", "La situation ne correspond pas à un tableau infectieux."]],
+  ["chalumeau26", "ameliMeno", "fabricantSaforelle"], ["saforelle"]);
+
+casCours("chalumeau-saignement", "menopause", ["gyn"], "Je voudrais une crème pour une irritation",
+  "Je pense que c’est seulement de la sécheresse, vous n’auriez pas un gel ?", "Femme de 61 ans.",
+  [["Depuis combien de temps les règles se sont-elles arrêtées ?", "Depuis environ neuf ans.", "Un saignement nouveau après la ménopause doit être exploré."],
+   ["Avez-vous remarqué du sang ?", "Deux traces rosées cette semaine.", "Même un saignement peu abondant modifie la conduite."],
+   ["Avez-vous une douleur importante, un malaise ou un saignement abondant ?", "Non.", "Déterminer le degré d’urgence."],
+   ["Prenez-vous un traitement hormonal ou anticoagulant ?", "Aucun.", "Transmettre le contexte lors de l’orientation."]],
+  ["Saignement après la ménopause à faire évaluer", "Conseiller de prendre rapidement un rendez-vous médical pour explorer le saignement.",
+   "Ne pas attribuer automatiquement le saignement à la sécheresse. En cas de saignement abondant ou de malaise, faire demander une aide médicale urgente."],
+  [["Conseiller un hydratant seul et attendre un mois.", "Le saignement demande un bilan."],
+   ["Rassurer parce que les traces sont légères.", "La faible quantité ne dispense pas de consulter."]],
+  ["chalumeau26", "ameliSaignement"]);
+
+casCours("chalumeau-cystite", "menopause", ["gyn", "uro"], "Des brûlures urinaires depuis hier",
+  "On peut faire un test ici ? J’ai des brûlures quand j’urine.", "Femme de 57 ans.",
+  [["Y a-t-il une fièvre, des frissons ou une douleur dans le dos ?", "38,5 °C avec des frissons et une douleur du côté droit.", "Rechercher une atteinte qui dépasse la cystite simple."],
+   ["Depuis quand et comment les symptômes ont-ils évolué ?", "Brûlures depuis hier. La fièvre est apparue ce matin.", "Décrire l’évolution lors de l’orientation."],
+   ["Avez-vous eu des cystites, un traitement récent ou une maladie rénale ?", "Pas d’épisode récent ni d’antibiotique.", "Préciser les facteurs liés au terrain."],
+   ["Pouvez-vous boire normalement et vous sentez-vous mal ?", "Je peux boire, mais je suis très fatiguée.", "Vérifier l’état général."]],
+  ["Suspicion d’infection urinaire haute", "Orienter pour un avis médical rapide le jour même.",
+   "L’âge peut être compatible avec le parcours officinal de cystite simple, mais les signes généraux et la douleur du flanc en excluent cette situation."],
+  [["Faire le test de cystite simple et attendre son résultat avant d’orienter.", "Le tableau comporte des signes d’alerte."],
+   ["Conseiller seulement de la canneberge.", "Le complément ne remplace pas l’évaluation de cet épisode."]],
+  ["chalumeau26", "ameliCystiteOff", "ameliCystiteUrg"]);
+
+casCours("chalumeau-fuites", "menopause", ["gyn", "uro"], "Des fuites pendant mon cours de sport",
+  "Je perds quelques gouttes quand je saute ou si je tousse.", "Femme de 58 ans, symptômes depuis plusieurs mois.",
+  [["Quand la fuite survient-elle ?", "Quand je saute, tousse ou éternue.", "Repérer les circonstances déclenchantes."],
+   ["Avez-vous une urgence irrépressible avant la fuite ?", "Non.", "Différencier fuite d’effort et urgenturie."],
+   ["Y a-t-il du sang, une douleur ou une brûlure urinaire ?", "Non.", "Rechercher d’autres causes nécessitant un avis."],
+   ["Quel est le retentissement sur vos activités ?", "J’ai arrêté le sport pour éviter les accidents.", "Proposer une réponse adaptée et un bilan."]],
+  ["Fuites compatibles avec une incontinence d’effort", "Orienter vers un bilan et aborder la rééducation périnéale ; proposer une protection adaptée si besoin.",
+   "Une protection peut aider en attendant. Expliquer que l’incontinence d’effort se distingue de l’urgenturie et que la rééducation mérite d’être discutée."],
+  [["Conseiller un traitement de l’hyperactivité vésicale en autonomie.", "Le tableau évoque des fuites à l’effort et nécessite une évaluation."],
+   ["Conseiller de boire le moins possible pour éviter les fuites.", "La restriction excessive est inadaptée."]],
+  ["chalumeau26", "ameliMeno"]);
+
+casCours("chalumeau-chaleur", "menopause", ["gyn"], "Je me réveille trempée la nuit",
+  "Les bouffées me réveillent presque chaque nuit. Je voudrais quelque chose d’efficace.", "Femme de 54 ans, treize mois sans règles.",
+  [["Combien d’épisodes et quel retentissement ?", "Plusieurs nuits par semaine ; je suis épuisée au travail.", "Évaluer la gêne qui motive une discussion médicale."],
+   ["Y a-t-il des symptômes inhabituels ou des saignements ?", "Non.", "Chercher des signes qui changent l’orientation."],
+   ["Qu’avez-vous déjà essayé et quels déclencheurs avez-vous repérés ?", "L’alcool le soir et une chambre chaude aggravent les épisodes.", "Proposer des mesures concrètes."],
+   ["Quels sont vos antécédents et traitements en cours ?", "Antécédent personnel de thrombose, pas de traitement de la ménopause.", "Le terrain compte dans le choix d’un traitement."]],
+  ["Bouffées de chaleur avec retentissement important", "Donner des conseils de refroidissement et orienter pour une discussion thérapeutique individualisée.",
+   "La fréquence et les troubles du sommeil justifient un avis. Signaler l’antécédent de thrombose. Le fézolinétant est un exemple de traitement prescrit demandant un contrôle des interactions et un suivi hépatique."],
+  [["Conseiller un œstrogène systémique en autonomie.", "Le choix relève d’une consultation tenant compte du terrain."],
+   ["Recommander un mélange de compléments sans interroger le terrain.", "Les interactions, les antécédents et la qualité des preuves comptent."]],
+  ["chalumeau26", "ameliMeno", "noticeVeozaFr"], ["veoza"]);
+
+Object.assign(DOMAINES, { gyn: { label: "Gynécologie", icone: "cas" } });
+Object.assign(SRC, { petitComptoir: { label: "Thomas Petit · cours de conseil à l’officine, fiches de cours Officina", url: "" } });
+
+const petitCas = [
+  ["petit-ongle", "dermato", ["dermato"], "Un vernis pour mon ongle",
+    "Mon ongle a changé de couleur. Est-ce que je peux mettre un vernis antifongique ?", "Homme de 62 ans.",
+    [["Combien d’ongles sont atteints et jusqu’où ?", "Deux. L’un est atteint jusqu’à sa base.", "Vérifier l’étendue et l’atteinte proximale."],
+     ["Avez-vous du diabète ou un problème de circulation ?", "Diabète avec diminution de la sensibilité des pieds.", "Le terrain modifie le seuil d’orientation."],
+     ["Y a-t-il douleur, plaie ou rougeur à proximité ?", "Pas de plaie visible ni fièvre.", "Chercher des signes de complication."],
+     ["Depuis quand et le diagnostic a-t-il été confirmé ?", "Depuis plusieurs mois, sans avis.", "Un ongle altéré n’est pas toujours mycosique."]],
+    ["Atteinte de l’ongle à faire évaluer sur pied à risque", "Orienter pour confirmer le diagnostic et éviter les gestes traumatisants.",
+     "Identifier la localisation, la base de l’ongle et le terrain. Éviter de conclure à une mycose sur le seul aspect."],
+    [["Donner un vernis comme unique prise en charge.", "L’extension et le terrain nécessitent un avis."],
+     ["Faire limer profondément la zone atteinte.", "Les gestes traumatisants sont à éviter sur un pied à risque."]], ["ameliMycose"]],
+  ["petit-lentilles", "ophtalmo", ["ophtalmo"], "Un œil douloureux avec mes lentilles",
+    "Mon œil est rouge depuis ce matin. Donnez-moi un collyre.", "Étudiante de 23 ans.",
+    [["Portez-vous des lentilles et les avez-vous retirées ?", "Oui, lentilles souples encore en place.", "Le port de lentilles augmente l’importance d’un examen si la gêne persiste."],
+     ["La vision a-t-elle changé ?", "Je vois plus flou du côté rouge.", "La baisse d’acuité est un signe d’alerte."],
+     ["Avez-vous mal ou êtes-vous gênée par la lumière ?", "Mal et la lumière me gêne.", "Distinguer irritation bénigne et situation urgente."],
+     ["Y a-t-il eu un choc ou un produit dans l’œil ?", "Non.", "Écarter un mécanisme imposant des gestes immédiats spécifiques."]],
+    ["Œil rouge douloureux avec baisse d’acuité chez une porteuse de lentilles", "Retirer les lentilles et orienter vers un avis ophtalmologique urgent.",
+     "Une baisse d’acuité avec douleur ou photophobie nécessite une évaluation urgente. Aucun collyre de conseil ne suffit dans ce tableau."],
+    [["Conseiller un collyre antiallergique et attendre.", "L’alerte visuelle et la douleur modifient la conduite."],
+     ["Réutiliser un collyre corticoïde restant à domicile.", "Un tel traitement ne se reprend pas sans évaluation."]], ["ameliOeilRouge"]],
+  ["petit-sommeil", "anxiete", ["psy"], "De quoi dormir sans être assommé ?",
+    "Je dors huit heures mais je suis épuisé. Vous avez un somnifère léger ?", "Homme de 49 ans.",
+    [["Que se passe-t-il la nuit ?", "Je ronfle et on me dit que je m’arrête parfois de respirer.", "Repérer des signes d’apnées."],
+     ["Êtes-vous somnolent pendant la journée ?", "Oui, y compris au volant.", "Évaluer le danger immédiat."],
+     ["Depuis quand et à quelle fréquence ?", "Quasiment chaque jour depuis plusieurs mois.", "La persistance motive un avis."],
+     ["Prenez-vous alcool ou produits sédatifs ?", "Deux verres le soir et parfois un produit de sommeil.", "Les prises orientent le conseil."]],
+    ["Somnolence diurne avec symptômes compatibles avec un trouble respiratoire du sommeil", "Orienter vers un médecin et conseiller d’éviter la conduite en cas de somnolence.",
+     "Rechercher la cause d’un sommeil non réparateur. Éviter le conseil d’un sédatif qui pourrait aggraver la somnolence."],
+    [["Donner de la doxylamine et réévaluer dans trois semaines.", "Le risque au volant et les pauses respiratoires priment."],
+     ["Conseiller un stimulant pour continuer à conduire.", "Cela ne rend pas la conduite sûre."]], ["ameliFatigue"]],
+  ["petit-thorax", "urgence", ["cardio"], "Une brûlure derrière la poitrine",
+    "J’ai sûrement mal digéré. Je voudrais un antiacide.", "Homme de 59 ans, visiblement pâle.",
+    [["Depuis quand, et comment décrivez-vous la douleur ?", "Depuis vingt minutes, comme un poids.", "Caractériser la douleur et sa durée."],
+     ["La douleur se propage-t-elle ?", "J’ai mal jusque dans la mâchoire.", "Rechercher une irradiation."],
+     ["Avez-vous sueurs, essoufflement ou malaise ?", "Je transpire et je me sens faible.", "Les signes associés renforcent l’urgence."],
+     ["Quels antécédents ou traitements faut-il transmettre ?", "Diabète traité et hypertension.", "Préparer les informations pour le SAMU."]],
+    ["Douleur thoracique avec signes d’alerte", "Appeler le 15 ou le 112 immédiatement et suivre les consignes du régulateur.",
+     "Garder la personne au repos et ne pas la laisser repartir seule. Une demande d’antiacide peut masquer une urgence cardiovasculaire."],
+    [["Donner un antiacide puis attendre à domicile.", "L’irradiation et le malaise demandent une réponse urgente."],
+     ["Faire repartir le patient en voiture.", "Le patient doit être pris en charge selon la régulation des secours."]], ["ameliThorax"]],
+  ["petit-tabac-envies", "sevrage", ["tabac"], "Ça va jusqu’à la pause de 16 heures",
+    "Je ne fume presque plus, mais à la pause j’ai une envie très forte.", "Femme de 40 ans, première semaine d’arrêt.",
+    [["Quel substitut utilisez-vous et comment ?", "Un patch chaque matin, correctement appliqué.", "Évaluer le traitement de fond."],
+     ["Les envies durent-elles toute la journée ?", "Non, elles surviennent à la pause et après le café.", "Identifier les pics de manque."],
+     ["Avez-vous nausées, palpitations ou maux de tête ?", "Non.", "Chercher mauvaise tolérance et signes de surdosage."],
+     ["Quel soutien vous aide actuellement ?", "Je marche avec une collègue, mais je n’ai pas de suivi.", "Prévoir une aide et une réévaluation."]],
+    ["Envies ponctuelles sous substitution de fond", "Revoir le dosage et la technique ; discuter d’une forme orale rapide en complément du patch.",
+     "La forme rapide peut couvrir les pics d’envie. Choisir la présentation et expliquer sa technique après avoir réévalué la dépendance."],
+    [["Arrêter le patch sans réévaluation.", "Il peut couvrir le manque de fond."],
+     ["Ajouter plusieurs patchs au hasard.", "L’ajustement doit s’appuyer sur les symptômes et les doses déjà reçues."]], ["ameliTns"]],
+  ["petit-diarrhee-voyage", "voyage", ["voyage"], "Une trousse pour un trek",
+    "Je pars en trek. Si j’ai la diarrhée sur place, qu’est-ce que j’emporte ?", "Adulte en bonne santé, secteur éloigné des soins.",
+    [["Quelle destination et quel accès aux soins ?", "Plusieurs jours de randonnée loin d’un cabinet.", "Adapter la préparation au voyage."],
+     ["Avez-vous une maladie, un traitement ou un antécédent récent ?", "Non.", "Vérifier les contraintes individuelles."],
+     ["Disposez-vous d’un moyen sûr de préparer une boisson ?", "Je peux emporter de l’eau potable et traiter l’eau si besoin.", "La réhydratation nécessite une eau sûre."],
+     ["Quels symptômes vous feraient demander de l’aide ?", "Je ne sais pas distinguer une diarrhée banale d’une situation urgente.", "Expliquer les signes d’alerte."]],
+    ["Préparation avant le départ et repérage des signes d’alerte", "Prévoir de quoi se réhydrater, rappeler les mesures alimentaires et donner des critères de recours aux soins.",
+     "En voyage, prioriser la réhydratation. Fièvre, sang dans les selles, impossibilité de boire ou signes de déshydratation doivent faire demander un avis médical."],
+    [["Conseiller de prendre un antibiotique tous les jours du séjour.", "La prévention ne repose pas sur une antibiothérapie systématique."],
+     ["Dire qu’il suffit de bloquer le transit si la diarrhée est sanglante.", "Ce signe impose une évaluation."]], ["pasteurVoyage"]],
+  ["petit-sport-retour", "sport", ["douleur"], "Une course prévue après ma torsion",
+    "La cheville a tourné hier. Je peux courir dimanche si je la strappe ?", "Coureur amateur qui arrive avec une boiterie.",
+    [["Comment la cheville a-t-elle tourné ?", "En retombant d’un saut, avec une douleur immédiate.", "Préciser le mécanisme."],
+     ["Pouvez-vous faire quelques pas sans aide ?", "J’ai beaucoup de mal à poser le pied.", "Évaluer l’appui."],
+     ["Où se trouve la douleur ?", "Très localisée sur le côté osseux de la cheville.", "Rechercher une douleur osseuse."],
+     ["Comment a évolué le gonflement ?", "Il a augmenté depuis hier.", "Compléter le tri et les consignes."]],
+    ["Traumatisme avec appui difficile et douleur osseuse", "Suspendre la course et orienter pour évaluation du traumatisme.",
+     "Le strap ne permet pas de reprendre le sport avant évaluation. Expliquer le repos et les gestes d’attente adaptés."],
+    [["Strapper serré et recommander la course.", "Une contention n’écarte pas une fracture ou une lésion importante."],
+     ["Se fier uniquement à l’intensité du gonflement.", "Mécanisme, localisation et appui comptent aussi."]], ["ameliEntorse"]],
+  ["petit-orthese", "attelles", ["douleur"], "On m’a prescrit une chevillière",
+    "Je voudrais une botte comme celle de mon frère, c’est plus solide non ?", "Ordonnance de chevillière après examen médical.",
+    [["Que demande précisément la prescription ?", "Chevillière stabilisatrice.", "Identifier le dispositif prescrit."],
+     ["Pour quel côté et quelle période ?", "Cheville gauche, le médecin m’a expliqué quand la porter.", "Adapter le dispositif et rappeler le plan."],
+     ["Avez-vous déjà essayé une taille ou pris les mesures ?", "Non.", "Choisir selon le tableau fabricant et essayer."],
+     ["Existe-t-il engourdissement, changement de couleur ou douleur croissante ?", "Non.", "Expliquer les alertes sous contention."]],
+    ["Besoin de stabilisation avec un dispositif prescrit", "Choisir la chevillière prescrite et vérifier taille, confort et pose.",
+     "Faire essayer, faire reformuler l’usage, rappeler les signes de compression ou de mauvaise tolérance. Revoir la prescription avant tout changement de dispositif."],
+    [["Remplacer automatiquement par une botte d’immobilisation.", "L’immobilisation répond à une indication différente."],
+     ["Choisir la taille à vue sans essai.", "Le maintien et la sécurité dépendent de la taille et de la pose."]], ["ameliEntorse"]],
+  ["petit-commentaire", "commentaire", ["cardio", "infectio"], "Deux ordonnances et un traitement habituel",
+    "Le nouveau médecin m’a dit de commencer aujourd’hui. Vous connaissez mes médicaments habituels ?", "Patient sous simvastatine avec une nouvelle ordonnance de clarithromycine.",
+    [["Quel est le médicament nouvellement prescrit ?", "Clarithromycine.", "Identifier la nouvelle ligne."],
+     ["Quels traitements prenez-vous déjà ?", "Simvastatine tous les soirs.", "Inclure l’historique dans l’analyse."],
+     ["Avez-vous déjà commencé l’antibiotique ?", "Non.", "Déterminer les actions possibles avant délivrance."],
+     ["Le prescripteur connaissait-il le traitement habituel ?", "Je ne sais pas.", "Préparer un contact argumenté."]],
+    ["Interaction entre clarithromycine et simvastatine", "Avant délivrance, contacter le prescripteur et expliquer l’interaction.",
+     "Présenter le médicament en cause, le risque musculaire et la conduite à valider. Cet exercice reprend la méthode de commentaire d’ordonnance."],
+    [["Délivrer en espaçant les deux prises.", "Le mécanisme métabolique ne se résout pas par l’espacement."],
+     ["Mettre en cause la seule dose de la statine.", "L’association est le point à traiter."]], ["clari"]]
+];
+for (const [id, fiche, domaines, titre, demande, patient, entretien, decision, distracteurs, sources] of petitCas) {
+  casCours(id, fiche, domaines, titre, demande, patient, entretien, decision, distracteurs, ["petitComptoir", ...sources]);
+}
+
+DATA.CAS_COURS = {
+  dermato: ["c10", "c11"], ophtalmo: ["c2", "c3", "c8", "c9"], anxiete: ["c14", "c15", "c16", "c17", "c18", "c19"],
+  urgence: ["c20", "c21", "c25"], sevrage: ["c4", "c5"], voyage: ["c6", "c7"], sport: ["c12", "c13"],
+  hbp: ["c43"], bipolaire: ["c44"], anemies: ["c45"], mucoviscidose: ["c46"]
+};
+Object.assign(DATA.CAS_COURS, Object.fromEntries([...new Set(CAS.map(c => c.chapitre).filter(Boolean))]
+  .map(chapitre => [chapitre, [...(DATA.CAS_COURS[chapitre] || []), ...CAS.filter(c => c.chapitre === chapitre).map(c => c.id)]])));
+
+/* Molécules des cours et des ordonnances, repères ajoutés aux classes existantes. */
+const moleculesCours = [
+  ["salbutamol", "Salbutamol", "b2-courte", "Ventoline 100 µg/dose", "64720167", "respi", "Bronchodilatateur rapide de secours selon le plan prescrit. Rechercher un recours plus fréquent et revoir la technique d’inhalation."],
+  ["tiotropium", "Tiotropium", "lama", "Spiriva Respimat 2,5 µg/dose", "62828920", "respi", "Bronchodilatateur de fond. Montrer la technique sur le dispositif prescrit et le distinguer d’un inhalateur de secours."],
+  ["sitagliptine", "Sitagliptine", "gliptines", "Januvia", "64889982", "endocrino", "Vérifier la fonction rénale et la dose adaptée. Identifier un éventuel doublon si la sitagliptine est aussi présente dans une association."],
+  ["empagliflozine", "Empagliflozine", "gliflozines", "Jardiance 10 mg", "67947145", "endocrino", "Vérifier l’indication et la fonction rénale. Faire préciser la conduite prévue en cas de maladie aiguë, de jeûne ou d’intervention."],
+  ["ondansetron", "Ondansétron", "setrons", "Zophren 4 mg, comprimé", "60530882", "onco", "Vérifier la forme et le schéma antiémétique du protocole. Faire le point sur le risque de QT long et les traitements associés."]
+];
+for (const [id, dci, classeId, specialite, cis, domaine, conseil] of moleculesCours) {
+  const classe = FICHES.find(f => f.id === classeId);
+  const source = "rcp-cours-" + id;
+  SRC[source] = { label: "RCP · " + specialite, url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/" + cis + "/extrait" };
+  DRUGS[id] = { dci, classe: classe.nom, domaine, statut: "partiel", note: "Repère ciblé. Vérifier la posologie dans le RCP de la présentation prescrite.",
+    poso: [], alertes: [conseil], conseils: [], sources: [source] };
+  classe.drugs.push(id);
+}
+DRUGS.fezolinetant = {
+  dci: "Fézolinétant", classe: "Antagoniste des récepteurs de la neurokinine 3", domaine: "gyn",
+  statut: "partiel", note: "Repères de dispensation pour la spécialité Veoza 45 mg.",
+  poso: ["Veoza : 45 mg une fois par jour sur ordonnance."],
+  alertes: ["Vérifier les interactions avec les inhibiteurs modérés ou puissants du CYP1A2 et la surveillance du bilan hépatique."],
+  conseils: ["Une fatigue inhabituelle, des urines foncées ou un ictère demandent un avis médical sans délai."],
+  sources: ["noticeVeozaFr"]
+};
+
+Object.assign(SRC, {
+  rcpGommeNicotine: { label: "RCP · Nicorette Fruits 2 mg, gomme à mâcher", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61683322/extrait" },
+  rcpLoceryl: { label: "RCP · Loceryl 5 %, vernis", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66895425/extrait" },
+  rcpMyconail: { label: "RCP · Myconail 80 mg/g, vernis", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62628179/extrait" }
+});
+Object.assign(DATA.PRODUITS_COMPTOIR, {
+  gommeNicorette: {
+    nom: "Nicorette Fruits 2 mg sans sucre", type: "Gomme médicamenteuse de nicotine",
+    usage: "Exemple de forme rapide. Vérifier la dépendance et le dosage de nicotine déjà utilisé avant de choisir la présentation.",
+    posologie: "Une gomme lors d’une envie de fumer, dans les limites du RCP. Mâcher lentement, puis garder la gomme entre joue et gencive quand le goût apparaît ; reprendre la mastication par intermittence. Le RCP détaille aussi l’association avec Nicoretteskin.",
+    source: "rcpGommeNicotine"
+  },
+  loceryl: {
+    nom: "Loceryl 5 % · amorolfine", type: "Vernis médicamenteux pour onychomycose",
+    usage: "Repère de dispensation pour un ongle déjà évalué. Rechercher une atteinte étendue, proximale ou un terrain à risque avant conseil.",
+    posologie: "Sur l’ongle atteint, une à deux applications par semaine. Suivre la notice pour la préparation de l’ongle et le nettoyage du matériel.",
+    source: "rcpLoceryl"
+  },
+  myconail: {
+    nom: "Myconail 80 mg/g · ciclopirox", type: "Vernis médicamenteux pour onychomycose",
+    usage: "Repère pour la forme hydrosoluble. Vérifier l’étendue, le terrain et l’indication figurant dans le RCP.",
+    posologie: "Appliquer une fois par jour en couche mince sur ongle lavé et bien sec. Ne pas laver l’ongle pendant au moins six heures après l’application.",
+    source: "rcpMyconail"
+  }
+});
+const casNicorette = CAS.find(cas => cas.id === "petit-tabac-envies");
+casNicorette.produits = ["gommeNicorette"];
+casNicorette.sources.push("rcpGommeNicotine");
+
 /* Fin des fiches de classe : tables de correspondance et réflexes (à charger en dernier). */
 /* ================= Tables ================= */
 const CLASSE_DE = {};
@@ -7372,6 +7784,9 @@ const ENTRAINEMENT = (() => {
 
   /* ---------- État ---------- */
   const FICHES_COURS = [{"id":"dermato","title":"Dermatologie","source":"Thomas Petit · Dermatologie PH6 (129 diapos) et ronéos CM4–CM5","sections":[{"title":"Dermatoses virales","items":["Verrues : lésions hyperkératosiques contagieuses, guérison spontanée possible ; traiter surtout si gêne/douleur ; attention diabète, neuropathie, artériopathie, grossesse, enfant jeune.","Condylomes : infection à HPV, atteinte génitale ; avis médical, dépistage/prévention et vaccination selon contexte.","Molluscum contagiosum : papules ombiliquées, contagion par contact ; éviter grattage et partage de linge.","Herpès labial : vésicules groupées puis croûtes ; antiviraux locaux précoces selon indication ; orientation si atteinte oculaire, immunodépression, forme étendue.","Varicelle : éruption vésiculeuse en poussées ; vigilance grossesse, nouveau-né et immunodépression ; éviter AINS et aspirine en automédication.","Zona : éruption douloureuse unilatérale métamérique ; consultation rapide, urgence si territoire ophtalmique."]},{"title":"Dermatoses parasitaires","items":["Pédiculose : rechercher poux vivants et lentes ; traitement mécanique/physique selon produit, contrôle et renouvellement selon notice ; peigne fin.","Gale : prurit nocturne, sillons et localisation évocatrice ; traitement du patient et des contacts selon protocole ; décontamination du linge/environnement.","Tiques : retrait rapide au tire-tique, désinfection et surveillance ; consulter en cas d’érythème migrant ou de symptômes généraux."]},{"title":"Dermatoses fongiques","items":["Onychomycose : confirmer le diagnostic si nécessaire ; traitement local prolongé pour atteintes limitées, prise en charge médicale si atteinte étendue/matrice.","Mycoses cutanées : pied d’athlète, intertrigos, teigne, dermatophytie circinée, pityriasis versicolor ; adapter l’antifongique à la localisation et à la gravité.","Mycoses génitales : distinguer candidose et diagnostics différentiels ; rechercher facteurs favorisants et critères d’orientation."]},{"title":"Dermatoses bactériennes — à apprendre","items":["Impétigo : contagiosité et mesures d’hygiène ; mupirocine locale selon situation ; formes graves : recours à l’antibiothérapie orale.","Érysipèle = dermohypodermite bactérienne non nécrosante (DHBNN) : consultation médicale ; **amoxicilline 50 mg/kg/j en 3 prises, max. 6 g/j, pendant 7 jours chez l’adulte**.","Allergie aux pénicillines : **pristinamycine 1 g × 3/j** ou **clindamycine 1,8 g/j en 3 prises** (jusqu’à 2,4 g/j si >100 kg), pendant **7 jours**.","Porte d’entrée par morsure : retenir **amoxicilline + acide clavulanique** (sans posologie supplémentaire exigée dans le CM4).","Furoncle et panaris : distinguer forme simple et signes de complication ; ne pas presser/inciser soi-même ; orientation si signes généraux, extension ou localisation à risque."]},{"title":"Dermatoses inflammatoires et autres","items":["Acné : distinguer comédons, papules/pustules et formes sévères ; traitement adapté à la gravité, tolérance et observance.","Rosacée : érythème centrofacial, flushs et papulopustules ; éviter facteurs déclenchants et corticoïdes locaux inadaptés.","Psoriasis : plaques érythémato-squameuses ; émollients et traitements locaux adaptés ; attention aux formes étendues et atteintes articulaires.","Eczéma atopique/de contact : émollients, éviction des irritants/allergènes, dermocorticoïdes en poussée selon prescription.","Autres thèmes du diaporama : hyperhidrose, gelures/engelures, tatouage/piercing, hyperkératoses, kératose actinique, chenilles processionnaires, urticaire, alopécies, lucite estivale bénigne."]},{"title":"Protection solaire et dermocorticoïdes","items":["Photoprotection : vêtements, ombre, application/réapplication adaptée de la protection solaire, attention aux phototypes et UV.","Dermocorticoïdes : choisir puissance, galénique, localisation, durée et fréquence ; risque d’atrophie et d’effets indésirables si mésusage ; prudence visage/plis."]}],"priority":"**Reconnaître les signes d’orientation, expliquer le geste et distinguer une infection locale d’une infection grave.**","informative":"Impétigo grave : **savoir qu’une antibiothérapie orale est indiquée** ; selon l’annotation orale signalée dans le ronéo, **ne pas apprendre le nom ni la posologie de l’antibiotique oral**.","exam":"L’analyse d’ordonnance exige de vérifier indication, dose, durée, terrain, allergies et conseils ; les ED sont des entraînements prioritaires.","status":"Synthèse ciblée"},{"id":"mucoviscidose","title":"Mucoviscidose","source":"Cransac · Prérequis mucoviscidose (56 p.) + cas clinique (14 p.)","sections":[{"title":"Comprendre le terrain","items":["Maladie génétique liée à CFTR ; sécrétions visqueuses, atteintes respiratoires et digestives, infections bronchiques répétées.","Repérer génotype et éligibilité aux modulateurs CFTR ; distinguer traitement de fond et traitement d’exacerbation."]},{"title":"Traitements rencontrés dans le cas","items":["Ivacaftor (Kalydeco) : modulateur CFTR ; vérifier prises, repas et interactions.","Colistiméthate inhalé (Colobreathe) : antibiothérapie inhalée contre Pseudomonas aeruginosa ; maîtrise du dispositif.","Dornase alfa (Pulmozyme) : fluidification des sécrétions bronchiques ; technique et conservation à vérifier.","Pancréatine (Créon) : substitution enzymatique en cas d’insuffisance pancréatique ; à prendre avec repas et collations selon prescription.","Supplémentation nutritionnelle et vitaminique, bronchodilatateurs et autres traitements associés selon patient."]},{"title":"Analyse d’ordonnance et conseil","items":["Vérifier l’ordre et la technique des inhalations, les dispositifs (Turbospin, Diskus, chambre d’inhalation), la tolérance et l’observance.","Distinguer dose d’entretien et doses de secours ; vérifier antibiotiques chroniques et traitements interrompus.","Surveiller interactions, atteinte hépatique, nutrition, selles, symptômes respiratoires et exacerbations selon prescription."]}],"priority":"Le cas clinique Cransac est un ED à reprendre médicament par médicament, surtout inhalation, enzymes pancréatiques et modulateur CFTR.","informative":"","exam":"Cas fourni : ordonnance polymédicamentée, historique des dispensations et technique des dispositifs.","status":"Synthèse ciblée"},{"id":"osteoporose","title":"Ostéoporose","source":"Cransac · Prérequis ostéoporose (42 p.)","sections":[{"title":"Diagnostic et risques","items":["Fragilité osseuse, fractures de faible énergie, facteurs de risque de chute ; interpréter DMO/T-score avec le contexte clinique.","Identifier antécédents de fractures, corticothérapie, âge, fonction rénale et apports calcium/vitamine D."]},{"title":"Traitements et conseils","items":["Bisphosphonates oraux : modalités strictes de prise (à jeun, eau, position debout/assise, délai avant alimentation/autres médicaments) selon molécule.","Dénosumab : injections programmées ; **ne pas interrompre sans relais adapté** du fait du rebond du remodelage et du risque de fractures vertébrales multiples.","Calcium/vitamine D : vérifier apports et indication ; attention aux interactions d’absorption avec d’autres médicaments.","Évaluer observance, durée, prévention des chutes, santé bucco-dentaire et réévaluation du risque fracturaire."]}],"priority":"Point majeur des diapositives : phénomène de rebond à l’arrêt du dénosumab ; modalités de prise des bisphosphonates.","informative":"","exam":"Pour une ordonnance : vérifier âge, fonction rénale, contre-indications, modalités de prise et continuité du traitement.","status":"Synthèse ciblée"},{"id":"goutte","title":"Goutte","source":"Cransac · Prérequis goutte (40 p.)","sections":[{"title":"Crise aiguë","items":["Reconnaître monoarthrite aiguë douloureuse, inflammatoire ; éliminer arthrite septique en cas de doute.","Traitement précoce selon ordonnance : colchicine, AINS ou corticoïde selon terrain et contre-indications."]},{"title":"Colchicine : sécurité","items":["**Marge thérapeutique étroite** ; vérifier interactions, insuffisance rénale/hépatique et erreurs de prise.","Diarrhée, nausées/vomissements : signes de toxicité possibles ; le cours insiste sur la réduction à 0,5 mg voire l’arrêt en cas de diarrhée.","Vigilance renforcée chez le patient âgé, notamment au-delà de 75 ans."]},{"title":"Traitement de fond","items":["Allopurinol/fébuxostat : hypo-uricémiants ; adapter à la fonction rénale, titrer selon uricémie et recommandations du cours.","Prévention des crises lors de l’introduction du traitement de fond, notamment colchicine à faible dose selon prescription.","Conseils : hydratation, facteurs déclenchants, observance et suivi de l’uricémie."]}],"priority":"Colchicine : toxicité, interactions, conduite à tenir devant une diarrhée ; adaptation rénale des hypo-uricémiants.","informative":"","exam":"","status":"Synthèse ciblée"},{"id":"inf-gyn","title":"Infections gynécologiques","source":"Cransac · Prérequis infections gynécologiques (44 p.)","sections":[{"title":"Reconnaissance","items":["Distinguer infections génitales basses (vulvovaginites) et hautes (salpingite, endométrite) ; les formes hautes sont plus à risque de complications.","Différencier candidose, vaginose bactérienne, trichomonase et IST selon symptômes et contexte ; orientation en cas de doute."]},{"title":"Traitements et sécurité","items":["Antifongiques locaux ou systémiques selon infection et terrain ; conseils d’application et d’hygiène.","Herpès génital : aciclovir, valaciclovir, famciclovir selon indication ; traitement primo-infection/récurrences et prévention selon contexte.","Infections hautes : prise en charge médicale, antibiothérapie adaptée et évaluation des partenaires/IST.","Grossesse, douleur pelvienne, fièvre ou récidives : critères d’orientation prioritaires."]}],"priority":"Savoir identifier les signes d’infection haute, les diagnostics différentiels et les précautions en grossesse.","informative":"","exam":"","status":"Synthèse ciblée"},{"id":"anemies","title":"Anémies","source":"Boulin · Anémies (34 p.) + support Anémies (12 p.)","sections":[{"title":"Raisonnement biologique","items":["Une anémie est une diminution de l’hémoglobine, pas un diagnostic étiologique.","Orienter selon VGM (microcytaire/normocytaire/macrocytaire), réticulocytes, ferritine et contexte clinique.","Anémie ferriprive : classiquement microcytaire, hypochrome et arégénérative ; rechercher la cause du déficit."]},{"title":"Fer oral : conseil officinal","items":["Le cours mentionne une supplémentation en fer de **100 à 200 mg/j** selon prescription ; vérifier sel, fer élément et tolérance.","Effets fréquents : troubles digestifs et selles noires ; interactions d’absorption avec thé/café, cyclines, fluoroquinolones, bisphosphonates, lévothyroxine, sels de calcium/magnésium.","Espacer les prises concernées selon recommandations ; garder le fer hors de portée des enfants."]},{"title":"Folates et vitamine B12","items":["Rechercher causes de carence B9/B12 et médicaments antifolates (méthotrexate, cotrimoxazole, etc.).","Anémie de Biermer : cours mentionnant un entretien par **cyanocobalamine 1 000 µg/mois IM** ; vérifier indication, phase initiale et voie d’administration."]}],"priority":"Interprétation VGM/réticulocytes, fer élément, interactions d’absorption, conseils au comptoir.","informative":"","exam":"Cas Boulin : vérifier le schéma de vitamine B12 et la cohérence de l’indication.","status":"Synthèse ciblée"},{"id":"hbp","title":"Hypertrophie bénigne de la prostate","source":"Boulin · HBP (30 p.) + cas HBP du 13/11/2026","sections":[{"title":"Reconnaissance","items":["Symptômes obstructifs : dysurie, retard au démarrage, jet faible ; symptômes irritatifs : pollakiurie, urgenturie.","Rechercher complications, hématurie, rétention, infections et retentissement sur qualité de vie."]},{"title":"Traitements","items":["Surveillance si symptômes minimes sans gêne ; traitement médical si retentissement ; chirurgie si complication/échec.","Alpha-bloquants : amélioration des symptômes ; vigilance hypotension orthostatique, chutes et association antihypertenseurs.","Inhibiteurs de la 5-alpha-réductase : plutôt si prostate volumineuse (>40 g selon diapo) ; baisse du PSA d’environ 50 %, à intégrer à l’interprétation."]},{"title":"Analyse d’ordonnance","items":["Vérifier terrain cardiovasculaire, hypotension, associations et chronologie de l’effet attendu.","Conseils : symptômes d’alerte, hydratation adaptée, éviter automédication aggravant la rétention."]}],"priority":"Alpha-bloquants : hypotension orthostatique ; inhibiteurs 5-alpha-réductase : effet sur PSA.","informative":"","exam":"Cas clinique Boulin du 13 novembre : appliquer l’analyse au patient âgé polymédiqué.","status":"Synthèse ciblée"},{"id":"bipolaire","title":"Troubles bipolaires","source":"Boulin · Troubles bipolaires (33 p.) + cas du 12/11/2026","sections":[{"title":"Reconnaissance et objectifs","items":["Alternance possible d’épisodes maniaques/hypomaniaques et dépressifs ; risque suicidaire important.","Distinguer traitement d’épisode et prévention des rechutes ; évaluer observance et signes de décompensation."]},{"title":"Médicaments et surveillance","items":["Lithium : marge thérapeutique étroite, lithémie, fonction rénale, thyroïde, hydratation et interactions ; attention aux modifications de consommation de sel et de caféine.","Valproate/valpromide/divalproate : risques tératogènes majeurs et restrictions de prescription ; vérifier programme de prévention de grossesse et réglementation applicable.","Quétiapine et autres antipsychotiques : sédation, métabolisme, hypotension, effets extrapyramidaux selon molécule."]},{"title":"Conseils","items":["Ne pas interrompre brutalement ; identifier symptômes d’alerte, troubles du sommeil et signes de toxicité.","Vérifier les co-prescriptions (AINS, diurétiques, IEC/ARA2 avec lithium notamment)."]}],"priority":"Sécurité du lithium, risques des dérivés valproïques et conseils de surveillance.","informative":"","exam":"Cas du 12/11 : analyse d’un patient hospitalisé de 68 ans.","status":"Synthèse ciblée"},{"id":"ophtalmo","title":"Ophtalmologie et otologie","source":"Thomas Petit · Ophtalmologie–Otologie (94 diapos) et ronéo du 22/09/2026","sections":[{"title":"Signes d’urgence","items":["Œil rouge douloureux avec baisse visuelle, photophobie importante, traumatisme chimique, suspicion de glaucome aigu : orientation urgente.","Zona ophtalmique, baisse brutale de vision, décollement de rétine suspecté : ne pas banaliser."]},{"title":"Situations fréquentes","items":["Orgelet, chalazion, blépharite : distinguer et conseiller hygiène adaptée ; consultation si aggravation.","Sécheresse oculaire : larmes artificielles selon symptômes ; technique d’instillation et hygiène.","Otologie : distinguer otalgie, otorrhée, signes de complication et besoin d’examen médical."]},{"title":"Ordonnances","items":["Vérifier collyres, conservateurs, intervalle entre gouttes, durée d’utilisation après ouverture, lentilles et terrain.","Ne pas extrapoler une antibiothérapie pédiatrique : contrôler dose au poids, durée et formulation."]}],"priority":"**Œil rouge douloureux ou avec baisse d’acuité : urgence. Réviser le bouchon, l’otite externe, l’OMA et l’instillation.**","informative":"","exam":"Le ronéo demande de connaître les schémas de l’OMA de l’enfant et insiste sur bouchon, otite externe et OMA. Annales 2021–22 et 2022–23 : cas d’otite pédiatrique et contrôle des posologies.","status":"Synthèse ciblée"},{"id":"anxiete","title":"Anxiété, insomnie et fatigue","source":"Thomas Petit · Anxiété, insomnie et fatigue (46 diapos) et ronéo CM6 du 02/10/2026","sections":[{"title":"Interrogatoire","items":["Pour qui, depuis quand, type de plainte (endormissement, réveils, sommeil non réparateur), retentissement, médicaments et excitants.","Rechercher causes environnementales, douleur, syndrome des jambes sans repos et iatrogénie (corticoïdes, stimulants, certains antidépresseurs…)."]},{"title":"Traitements et conseil","items":["Mesures d’hygiène du sommeil en première intention selon situation ; distinguer insomnie transitoire et chronique.","Hypnotiques/BZD : risque sédation, chutes, dépendance et rebond ; prudence chez la personne âgée.","Déprescription progressive : évaluer indication, durée, risques, motivation et paliers individualisés ; ne pas imposer un protocole unique sans dossier."]}],"priority":"**Chercher la cause et mesurer le retentissement. Réviser les signes d’orientation, la doxylamine et la déprescription des hypnotiques.**","informative":"","exam":"Annales 2024–25, p. 3–4 : BZD inadaptée chez une patiente de 79 ans, paroxétine et protocole de réduction de zopiclone.","status":"Synthèse ciblée"},{"id":"urgence","title":"Premiers soins et urgences","source":"Thomas Petit · Premiers soins et urgences (132 diapos) et ronéo CM7 du 02/10/2026","sections":[{"title":"Triage officinal","items":["Évaluer gravité, conscience, respiration, saignement, signes neurologiques et nécessité d’appeler les secours.","Plaie : profondeur, contamination, localisation, risque infectieux, vaccination antitétanique ; distinguer soins simples et orientation."]},{"title":"Thèmes à connaître","items":["Brûlures, épistaxis, piqûres et morsures : premiers gestes et signes d’alerte.","Urgences, malaises, surdosage opioïdes, autotests et traçabilité : appliquer les protocoles vus au cours.","Ajustement des AVK : vérifier INR, indication, risque hémorragique et prescription ; ne pas improviser une adaptation sans protocole."]},{"title":"Trousse d’urgence officinale","items":["Le diaporama cite antihistaminiques H1, corticoïdes per os, bronchodilatateurs et dispositifs d’administration, stylos d’adrénaline adultes/enfants."]}],"priority":"**Sécuriser, vérifier conscience et respiration, puis alerter si gravité. Savoir utiliser le stylo d’adrénaline et expliquer les gestes de premiers soins.**","informative":"","exam":"Le ronéo souligne les trois réactions aux piqûres et le geste avec le stylo d’adrénaline. Pour la naloxone, retenir surtout la reconnaissance et l’alerte.","status":"Synthèse ciblée"},{"id":"sevrage","title":"Sevrage tabagique","source":"Thomas Petit · Sevrage tabagique (54 diapos) et ronéo CM1 du 18/09/2026","sections":[{"title":"Évaluation","items":["Motivation, consommation, dépendance nicotinique, tentatives antérieures, grossesse et comorbidités."]},{"title":"Prise en charge","items":["Substituts nicotiniques : formes transdermiques et orales ; adapter dose au besoin, symptômes de manque et tolérance.","Conseiller utilisation des dispositifs, stratégies contre envies impérieuses et suivi régulier.","Distinguer échec, sous-dosage et mauvaise technique ; prise en charge comportementale associée."]}],"priority":"**Évaluer la dépendance, montrer la technique des substituts, distinguer manque et surdosage, proposer un suivi.**","informative":"","exam":"Le ronéo conseille de savoir citer deux ou trois signes de manque et de surdosage, et de maîtriser la démarche complète au comptoir.","status":"Synthèse ciblée"},{"id":"voyage","title":"Le voyageur","source":"Thomas Petit · Diaporama Le voyageur (45 p.) et ronéo CM2 du 18/09/2026","sections":[{"title":"Diarrhée du voyageur","items":["Évaluer fréquence, déshydratation, fièvre, sang/glaires, terrain et durée.","**Réhydratation orale en première intention** ; conseil hygiéno-diététique et traitements symptomatiques selon contexte.","Orientation : déshydratation, altération de l’état général, vomissements incoercibles, selles sanglantes, fièvre, grossesse, jeune enfant, personne âgée, absence d’amélioration après 48 h."]},{"title":"Autres risques","items":["Vaccinations selon destination, prévention vectorielle, répulsifs et vêtements, trousse à pharmacie.","Mal des transports, chaleur et décalage horaire : adapter les conseils et prises de médicaments."]}],"priority":"**Fièvre après zone impaludée : urgence. Diarrhée : rechercher les signes de gravité et réhydrater. Hyperthermie brutale avec troubles neurologiques : appeler le 15/112.**","informative":"","exam":"","status":"Synthèse ciblée"},{"id":"sport","title":"Pathologies du sportif","source":"Thomas Petit · Pathologies du sportif (46 diapos) et ronéos CM5–CM6","sections":[{"title":"Conseil","items":["Interroger type/intensité d’activité, hydratation, alimentation, traitements et symptômes.","Hydratation avant, pendant et après l’effort ; attention chaleur, déshydratation et signes de gravité.","Repérer les douleurs ou blessures nécessitant une orientation ; éviter la banalisation de douleurs persistantes."]},{"title":"Produits et interactions","items":["Vérifier composition des compléments, risques de surdosage, dopage et interactions.","Différencier besoins nutritionnels usuels et situations particulières (effort prolongé, conditions extrêmes)."]}],"priority":"**Cheville : critères d’orientation et GREC. Lombalgie : drapeaux rouges et maintien de l’activité si douleur mécanique simple.**","informative":"","exam":"Le ronéo insiste sur l’entorse de cheville et les drapeaux rouges de lombalgie. Les orthèses détaillées du genou sont des repères de dispensation.","status":"Synthèse ciblée"},{"id":"attelles","title":"Attelles et orthèses au comptoir","source":"Petit, Pathologies du sportif (diapos 19, 28–29, 32, 34–41) et ronéos CM5–CM6","sections":[{"title":"Cheville Strapping de cheville Chevillière élastique à sangle Orthèse stabilisatrice de cheville Botte de marche courte ou longue"},{"title":"Genou · soutien et contention Genouillère thermique Genouillère élastique de contention Genouillère élastique baleinée Genouillère ligamentaire à sangles (« strapping ») Genouillère avec insert périrotulien"},{"title":"Genou · articulation et immobilisation Genouillère articulée Attelle postérieure d’extension type Zimmer Attelle articulée d’immobilisation à embrasses rigides Attelle souple de cryothérapie compressive · IGLOO®"},{"title":"Coude et lombaires Bracelet ou coudière anti-épicondylite Ceinture de soutien lombaire"}]},{"id":"commentaire","title":"Méthode du commentaire d’ordonnance","source":"Petit · CO1 (60 p.) ; ED1 ; annales 2021–25 ; Boulin, cas et courriers","sections":[{"title":"Analyse systématique","items":["1. Patient : âge, poids, grossesse, antécédents, allergies, fonction rénale/hépatique.","2. Conformité : date, identité, prescripteur, ordonnance sécurisée/bizone, durée et renouvellement.","3. Pathologies et pertinence de chaque indication.","4. Pour chaque ligne : DCI/classe, dose, fréquence, durée, voie, modalités de prise, adaptation au terrain.","5. Interactions, contre-indications, redondances, médicaments potentiellement inappropriés, effets indésirables.","6. Plan de prise, conseils au patient, surveillance biologique/clinique et observance.","7. Intervention pharmaceutique : problème prioritaire, proposition argumentée, communication au prescripteur et traçabilité SFPC."]},{"title":"Situations réellement vues aux annales","items":["**2024–25** : Parkinson, paroxétine/interactions, BZD chez la personne âgée, déprescription zopiclone, grossesse, méthylphénidate, cefpodoxime pédiatrique, courrier prescripteur.","**2021–22** : otites pédiatriques, tramadol buvable, clopidogrel–ésoméprazole, moclobémide–triptan, courrier.","**2022–23** : diabète/gliclazide/HbA1c, antalgiques pédiatriques, Parkinson/olanzapine, cefpodoxime au poids et lamotrigine–contraception."]},{"title":"ED et corrections","items":["ED1 Meloux : deux cas d’ordonnance à analyser, en conservant la distinction énoncé/correction.","ED2 Meloux : ordonnance du 23/11/2026 à préparer ; **ne pas présenter comme déjà corrigée**.","Boulin : lettres au prescripteur et cas du 5/11 et 10/11 ; identifier et hiérarchiser les interventions."]}],"priority":"Priorité très élevée : les annales testent surtout le raisonnement, les posologies au poids, les interactions et la rédaction d’une intervention argumentée.","informative":"","exam":"Sujets réellement identifiés dans les annales jointes ; leur récurrence ne garantit pas qu’ils retomberont.","status":"Synthèse ciblée"}];
+  for (const [id, fiche] of Object.entries(D.COURS_COMPTOIR)) FICHES_COURS.push({ id, ...fiche });
+  const COURS_PETIT = ["dermato", "ophtalmo", "anxiete", "urgence", "sevrage", "voyage", "sport", "attelles", "commentaire"];
+  const PRODUITS_COURS = { dermato: ["loceryl", "myconail"], sevrage: ["gommeNicorette"] };
   /* Compléments cliniques vérifiés dans les diapositives Petit (p. 3–64).
      Les orientations sont volontairement placées AVANT les traitements. */
   const PEC_DERMATO = [
@@ -9447,6 +9862,14 @@ const ENTRAINEMENT = (() => {
 
   let pecCatalog;
   function pecGroupsFor(id) {
+    const fiche = D.COURS_COMPTOIR[id];
+    if (fiche) return fiche.sections.map(section => {
+      const chapitre = section.title.split(" · ")[0], cle = id + "/" + pecKey(chapitre);
+      const cards = [pecCard(cle + "/conduite", "Que demandes-tu et que conseilles-tu ?", () => ulf(section.items))];
+      if (section.produits?.length) cards.push(pecCard(cle + "/produits", "Quels produits proposer ou expliquer, et comment ?", () => encartProduits(section.produits)));
+      return { title: chapitre, topics: [{ title: "Restituer avant de relire", cards }] };
+    });
+
     if (id === "dermato") {
       return PEC_GROUPES.map(group => ({ title: group.titre, topics: group.cles.flatMap(name => {
         const part = PEC_DERMATO.find(item => item.titre.split(" · p.")[0] === name);
@@ -9625,6 +10048,27 @@ const ENTRAINEMENT = (() => {
     if (key !== pecDisplayed && !app.querySelector("details[data-pec-card][open]")) render();
   }
 
+  function encartProduits(ids, titre = "Produits et modes d’emploi") {
+    if (!ids?.length) return "";
+    return `<section class="stack produits-conseil"><h2>${esc(titre)}</h2>
+      ${ids.map(id => {
+        const p = D.PRODUITS_COMPTOIR[id];
+        return `<article class="card produit-conseil">
+          ${p.image ? `<img src="${esc(p.image)}" width="100" height="100" loading="lazy" alt="Boîte de ${esc(p.nom)}">` : ""}
+          <div class="stack"><h3>${esc(p.nom)}</h3><p class="small">${esc(p.type)}</p>
+          <p>${esc(p.usage)}</p><p><strong>Mode d’emploi</strong> · ${esc(p.posologie)}</p>
+          <p class="small">${sources([p.source])}</p></div></article>`;
+      }).join("")}</section>`;
+  }
+
+  function entrainementsCours(fiche) {
+    const ids = D.CAS_COURS[fiche.id];
+    if (!ids?.length) return "";
+    return `<section class="card stack"><h2>Passer aux cas de comptoir</h2>
+      <p class="muted">${ids.length} cas liés à ce cours.</p>
+      <button class="btn primary block" data-a="cas-par-cours" data-id="${fiche.id}">Choisir un cas de ce cours</button></section>`;
+  }
+
   function vFichesCours() {
     if (S.pecMode === "jour") return pecRecallDaily();
     const f = S.ficheCours ? FICHES_COURS.find(x => x.id === S.ficheCours) : null;
@@ -9639,8 +10083,13 @@ const ENTRAINEMENT = (() => {
       ${f.exam ? `<section class="fc-exam"><strong>Annales / ED</strong><p>${fmt(f.exam)}</p></section>` : ""}
       ${f.id === "sport" ? `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="attelles"><span><strong>Attelles et orthèses au comptoir</strong><small>Guide illustré</small></span>${ic("chevron")}</button>` : ""}
       ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] ? encartCoursPEC(f.id) : encartDisp(f)}
-      ${f.id === "attelles" || f.id === "dermato" || f.id === "voyage" || COURS_PEC[f.id] || DISP_DETAILS[f.id] ? "" : f.sections.map((section,i) => `<details class="fc-accordion fc-family"><summary><span>${i+1}. ${esc(section.title)}</span><span class="fc-chevron">⌄</span></summary><div class="fc-detail"><ul>${section.items.map(item => `<li>${fmt(item)}</li>`).join("")}</ul></div></details>`).join("")}
+      ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
+        <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
+        : f.id === "attelles" || f.id === "dermato" || f.id === "voyage" || COURS_PEC[f.id] || DISP_DETAILS[f.id] ? "" : f.sections.map((section,i) => `<details class="fc-accordion fc-family"><summary><span>${i+1}. ${esc(section.title)}</span><span class="fc-chevron">⌄</span></summary><div class="fc-detail"><ul>${section.items.map(item => `<li>${fmt(item)}</li>`).join("")}</ul></div></details>`).join("")}
       ${f.informative ? `<section class="fc-info"><strong>À titre informatif — ne pas apprendre les détails signalés</strong><p>${fmt(f.informative)}</p></section>` : ""}
+      ${encartProduits(PRODUITS_COURS[f.id])}
+      ${entrainementsCours(f)}
+      ${f.references?.length ? `<p class="muted fc-source">${sources(f.references)}</p>` : ""}
       <p class="muted fc-source">Sources : ${esc(f.source)}.${COURS_PEC[f.id] || f.id === "voyage" || f.id === "attelles" ? "" : " Synthèse pédagogique ciblée : consulter les supports pour les détails de situations non couverts. Les ED non corrigés ne sont pas traités comme des corrigés."}</p>`;
     const q = norm(S.ficheRecherche || "");
     const liste = FICHES_COURS.filter(x => norm(x.title + " " + x.source + " " + x.sections.map(y => y.title).join(" ")).includes(q));
@@ -9652,8 +10101,8 @@ const ENTRAINEMENT = (() => {
   }
   const TABS = ["accueil", "ordonnances", "cas", "cartes", "medicaments", "fiches", "examens"];
   const TAB_LABEL = { accueil: "Accueil", ordonnances: "Ordonnances", cas: "Cas", cartes: "Cartes", medicaments: "Médicaments", fiches: "Fiches", examens: "Examens" };
-  const S = { pecMode: "cours", ficheCours: null, ficheRecherche: "", tab: "accueil", ordo: null, cas: null, cls: null, hl: null, refl: Math.floor(Math.random() * D.REFLEXES.length), rev: null, filtre: { niveau: 0 }, q: "", outil: null, ordoVue: "ordos", cr: null, dose: null,
-    epreuve: { mode: "annales", liste: false, choix: null, copie: null, nouveau: null, confirme: false },
+  const S = { pecMode: "cours", ficheCours: null, ficheRecherche: "", tab: "accueil", ordo: null, cas: null, cls: null, hl: null, refl: day() % D.REFLEXES.length, rev: null, filtre: { niveau: 0 }, q: "", outil: null, ordoVue: "ordos", cr: null, dose: null,
+    epreuve: { mode: "annales", liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null },
     cartes: { q: "", etat: "toutes", tri: "echeance", drug: null, ouvert: null, edit: null, ids: [], suppr: false } };
 
   /* ---------- Cartes : celles de l'application, ses modifications, ses propres cartes ---------- */
@@ -9730,9 +10179,8 @@ const ENTRAINEMENT = (() => {
 
   /* ---------- Accueil ---------- */
   function programme() {
-    const st = C.stats(store, DV(), day());
     const o = choisir("ordo", D.ORDOS), c = choisir("cas", D.CAS);
-    return { st, items: [
+    return { items: [
       { a: "ordo-open", id: o.id, icone: "ordonnances", titre: `Ordonnance : ${o.titre}`, sous: `Niveau ${o.niveau} · ${o.resume}`, fait: faitAujourdhui("ordo") },
       { a: "cas-open", id: c.id, icone: "cas", titre: `Cas : ${c.titre}`, sous: `Niveau ${c.niveau} · ${c.type}`, fait: faitAujourdhui("cas") }
     ] };
@@ -9788,20 +10236,22 @@ const ENTRAINEMENT = (() => {
   }
 
   function vAccueil() {
-    const { st, items } = programme();
+    const { items } = programme();
     const reprises = reprisesCiblees();
-    const count = fileSeanceDuJour().length, h = new Date().getHours();
-    const d0 = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), date = d0.charAt(0).toUpperCase() + d0.slice(1);
+    const count = fileSeanceDuJour().length;
+    const r = D.REFLEXES[S.refl], fiche = r && FI[r.fiche];
+    const reflexe = fiche ? `<article class="rflx home-reflex"><h1>Réflexe au comptoir</h1>
+      <h2 class="rtit">${esc(fiche.nom)}</h2><p>${fmt(r.t)}</p>
+      <div class="wrap"><button class="chip" data-a="cls-open" data-id="${r.fiche}">Voir la fiche</button>
+      <button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>` : "";
     const jse = joursSansExport();
     const rappelExport = jse >= 7 ? `<button class="bandeau tap" data-a="sv-exporter" style="text-align:left;width:100%">${dernierExport() ? "Dernière sauvegarde exportée il y a " + jse + " jours." : "Aucune sauvegarde exportée pour l'instant."} Touchez ici pour l'exporter dans Fichiers ou iCloud.</button>` : "";
-    return `<header class="row"><div class="grow"><p class="small">${esc(date)}</p><h1>${h >= 18 ? "Bonsoir" : "Bonjour"}</h1></div>
-      ${st.serie ? `<span class="chip">${ic("flamme").replace("<svg", '<svg width="15" height="15"')} ${st.serie} jour${st.serie > 1 ? "s" : ""}</span>` : ""}</header>
+    return `${reflexe}
     <section class="hero"><div class="grow"><h2>Séance du jour</h2>
       <p>${count ? `${count} question${count > 1 ? "s" : ""} · Tu peux t’arrêter après chaque réponse.` : "Tu as fait les questions disponibles pour cette séance."}</p>
       ${count ? '<button class="btn" data-a="seance-du-jour">Lancer la séance</button>' : ""}</div></section>
     <button class="card tap" data-a="tab" data-t="examens"><span class="tile">${ic("examens")}</span><span class="grow stack"><b>S’entraîner pour une épreuve</b><span class="small">Annales et ED du PH5 · oral de 6e année</span></span>${ic("chevron")}</button>
     <button class="card tap" data-a="tab" data-t="progres"><span class="grow stack"><b>À revoir</b><span class="small">${reprises.length ? `${reprises.length} notion${reprises.length > 1 ? "s" : ""} à retravailler` : "Tes exercices à reprendre et ta sauvegarde"}</span></span>${ic("chevron")}</button>
-    ${(() => { const r = D.REFLEXES[S.refl]; return r ? reflexeBox([r.t], `<span class="small">Change à chaque passage</span>`).replace("</div><p>", `</div><h3 class="rtit">${esc(FI[r.fiche].nom)}</h3><p>`).replace("</article>", `<div class="wrap"><button class="chip" data-a="cls-open" data-id="${r.fiche}">Fiche : ${esc(FI[r.fiche].nom)}</button><button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>`) : ""; })()}
     ${rappelExport}
     <section class="stack"><h3>Au programme</h3>
       ${items.map((x) => `<button class="card tap ${x.fait ? "done" : ""}" data-a="${x.a}" data-id="${x.id || ""}"><span class="tile">${ic(x.fait ? "check" : x.icone)}</span><span class="grow"><span class="titre" style="font-weight:600;display:block">${esc(x.titre)}</span><span class="small">${esc(x.fait ? "Fait aujourd'hui" : x.sous)}</span></span>${ic("chevron").replace("<svg", '<svg width="18" height="18" style="color:var(--ink-3)"')}</button>`).join("")}
@@ -9898,11 +10348,23 @@ const ENTRAINEMENT = (() => {
 
   /* ---------- Cas ---------- */
   function vCasListe() {
-    const th = [...new Set(D.CAS.flatMap((c) => c.domaines))], liste = D.CAS.filter((c) => !S.filtre.theme || c.domaines.includes(S.filtre.theme));
-    return `<header><h1>Cas cliniques</h1><p class="muted">Interrogez, décidez, puis lisez la correction.</p></header>
-    <div class="wrap"><button class="chip" data-a="theme" data-n="" aria-pressed="${!S.filtre.theme}">Tous les thèmes</button>${th.map((t) => `<button class="chip" data-a="theme" data-n="${t}" aria-pressed="${S.filtre.theme === t}">${esc(D.DOMAINES[t].label)}</button>`).join("")}</div>
+    const th = [...new Set(D.CAS.flatMap((c) => c.domaines))];
+    const cours = S.filtre.cours;
+    const choixCours = FICHES_COURS.filter(f => D.CAS_COURS[f.id]?.length);
+    const ids = cours === "petit" ? COURS_PETIT.flatMap(id => D.CAS_COURS[id] || []) : D.CAS_COURS[cours];
+    const liste = ids ? ids.map(id => D.CAS.find(c => c.id === id)).filter(Boolean)
+      : D.CAS.filter(c => !S.filtre.theme || c.domaines.includes(S.filtre.theme));
+    return `<header><h1>Cas de comptoir</h1><p class="muted">Lis le cours, puis mène l’entretien et choisis la conduite à tenir.</p></header>
+    <div class="stack"><label for="cas-cours">Par cours</label>
+      <select id="cas-cours" data-i="cas-cours">
+        <option value="">Tous les cours</option>
+        <option value="petit" ${cours === "petit" ? "selected" : ""}>Tous les cours de M. Petit</option>
+        ${choixCours.map(f => `<option value="${f.id}" ${cours === f.id ? "selected" : ""}>${esc(f.title)}</option>`).join("")}
+      </select>
+      ${cours && cours !== "petit" ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${cours}">Apprendre ce cours</button>` : ""}</div>
+    ${cours ? "" : `<div class="wrap"><button class="chip" data-a="theme" data-n="" aria-pressed="${!S.filtre.theme}">Tous les thèmes</button>${th.map((t) => `<button class="chip" data-a="theme" data-n="${t}" aria-pressed="${S.filtre.theme === t}">${esc(D.DOMAINES[t].label)}</button>`).join("")}</div>`}
     <section class="stack">${liste.map((c) => { const a = dernier("cas", c.id); return `<button class="card tap" data-a="cas-open" data-id="${c.id}"><span class="tile">${ic("cas")}</span><span class="grow stack" style="gap:4px"><span style="font-weight:600">${esc(c.titre)}</span><span class="small">${esc(c.resume)}</span><span class="wrap"><span class="chip">${esc(c.type)}</span>${niv(c.niveau)}${doms(c.domaines)}${a ? `<span class="chip">Dernier essai ${Math.round(a.score / a.max * 100)} %</span>` : ""}</span></span></button>`; }).join("")}</section>
-    <p class="small">${D.CAS.length} cas pour l'instant. La banque s'agrandit par lots relus.</p>`;
+    <p class="small">${liste.length} cas disponibles.</p>`;
   }
   const casCourant = () => D.CAS.find((c) => c.id === S.cas.id);
   function vCas() {
@@ -9920,7 +10382,7 @@ const ENTRAINEMENT = (() => {
     return `${tete}
     ${sc.elimine ? `<p class="elim" role="status"><strong>Cas non validé.</strong> La décision est éliminatoire : une mauvaise prise en charge ou une orientation manquée annule le reste, même si tout le reste est juste.</p>` : ""}
     <article class="corr" style="border-radius:14px;border-left:5px solid ${sc.decisionOk ? "var(--ok)" : "var(--g-ci)"}"><div class="zone stack" style="gap:6px"><h3>1 · Votre décision</h3><h2>${sc.decisionOk ? "Bonne décision" : "Décision éliminatoire"}</h2><p class="note-moi">${esc(choix.texte)}</p></div>
-      <div class="zone stack" style="gap:8px"><h3>Les quatre options</h3>${c.options.map((o) => `<p><strong>${o.correct ? "Oui" : "Non"} · ${esc(o.texte)}.</strong> ${esc(o.pourquoi)}</p>`).join("")}</div></article>
+      <div class="zone stack" style="gap:8px"><h3>Les options proposées</h3>${c.options.map((o) => `<p><strong>${o.correct ? "Oui" : "Non"} · ${esc(o.texte)}.</strong> ${esc(o.pourquoi)}</p>`).join("")}</div></article>
     <article class="corr" style="border-radius:14px"><div class="zone stack" style="gap:6px"><h3>2 · Raisonnement</h3><h2>${esc(c.hypothese.attendu)}</h2>${chaine(c.hypothese.mecanisme)}</div>
       <div class="zone stack" style="gap:6px"><h3>Votre hypothèse</h3><p class="note-moi">${esc(k.hyp)}</p>${k.saved ? "" : `<div class="auto">${[["juste", "Juste"], ["incomplet", "Incomplète"], ["absent", "Fausse"]].map(([v, t]) => `<button data-a="cas-auto" data-v="${v}" aria-pressed="${k.hypAuto === v}">${t}</button>`).join("")}</div>`}</div></article>
     <article class="corr" style="border-radius:14px"><div class="zone stack" style="gap:8px"><h3>3 · Vos questions</h3><h2>${sc.questionsOk} question${sc.questionsOk > 1 ? "s" : ""} utile${sc.questionsOk > 1 ? "s" : ""} sur ${sc.questionsAttendues}</h2>
@@ -9928,6 +10390,8 @@ const ENTRAINEMENT = (() => {
       ${inut.length ? `<div class="stack" style="gap:6px"><span class="small">Posées sans utilité ici</span>${inut.map((q) => `<p>${esc(q.q)}</p>`).join("")}</div>` : ""}</div></article>
     <p class="small">${statut(c.statut)} ${esc(c.note)}<br>${sources(c.sources)}</p>
     <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><ul style="margin:0;padding-left:18px" class="stack">${c.synthese.map((s) => `<li>${fmt(s)}</li>`).join("")}</ul></section>
+    ${encartProduits(c.produits)}
+    ${c.chapitre ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${c.chapitre}">Relire le cours</button>` : ""}
     ${rappels(c.drugs)}
     <section class="stack">${err}${k.saved ? `<p class="bandeau">Résultat enregistré : ${Math.round(sc.score / sc.max * 100)} %.</p><button class="btn block" data-a="cas-close">Retour aux cas</button>` : `<button class="btn primary block" data-a="cas-save">Enregistrer mon résultat</button>`}</section>`;
   }
@@ -10245,6 +10709,7 @@ const ENTRAINEMENT = (() => {
     historique.active = null;
     S.epreuve.copie = cle;
     S.epreuve.confirme = false;
+    S.epreuve.annulation = null;
     marquerJour();
     save();
   }
@@ -10256,7 +10721,10 @@ const ENTRAINEMENT = (() => {
     if (restant <= 0) {
       soumettreEpreuve();
       if (visible) render(true);
-      else S.epreuve.copie = null;
+      else {
+        S.epreuve.copie = null;
+        if (S.tab === "examens" && !S.epreuve.choix && !S.epreuve.nouveau) render();
+      }
     } else if (visible) {
       const chrono = document.getElementById("epreuve-temps");
       if (chrono) chrono.textContent = dureeEpreuve(restant);
@@ -10276,7 +10744,10 @@ const ENTRAINEMENT = (() => {
         ${copies[cle] ? `<button class="chip" data-a="epreuve-copie" data-id="${cle}" aria-label="Relire la dernière copie · ${esc(libelle)}">Dernière copie</button>` : ""}</div>`;
     };
     return `<header><h1>Examens</h1><p class="muted">PH5 · premier semestre et préparation à l’oral de 6e année</p></header>
-      ${active ? `<button class="btn primary block" data-a="epreuve-reprendre">Reprendre ma simulation</button>` : ""}
+      ${active ? `<section class="card stack"><h2>Simulation en cours</h2>
+        <p class="muted">Reprends ta copie ou annule la simulation pour choisir un autre sujet.</p>
+        <button class="btn primary block" data-a="epreuve-reprendre">Reprendre ma simulation</button>
+        ${boutonAnnulation(active)}</section>` : ""}
       <div class="wrap" role="group" aria-label="Type d’entraînement">${Object.entries(modesEpreuve).map(([id, libelle]) =>
         `<button class="chip" data-a="epreuve-mode" data-mode="${id}" aria-pressed="${mode === id}">${libelle}</button>`).join("")}</div>
       ${perso ? `<p class="muted">Colle l’énoncé et les consignes d’un sujet complet. Tu peux aussi ajouter le corrigé, qui s’affichera après la remise.</p>
@@ -10318,7 +10789,18 @@ const ENTRAINEMENT = (() => {
       : `<span class="small">${esc(nom)} · fiche à compléter</span>`).join("");
     return `<section class="card stack"><h2>Ta copie</h2><p class="small">Temps utilisé · ${dureeEpreuve(copie.fin - copie.debut)}</p><p class="copie-texte">${esc(copie.texte) || "Aucune réponse rédigée."}</p></section>
       <h2>Correction et relecture</h2>${sujet.enonce ? "" : '<p class="muted">Compare ta réponse aux points attendus. Les points à retravailler alimentent la liste « À revoir ».</p>'}${correction}
+      ${encartProduits(sujet.produits)}
       ${meds.length ? `<section class="card stack"><h2>Médicaments à réviser</h2><div class="wrap">${listeMeds}</div></section>` : ""}`;
+  }
+
+  function boutonAnnulation(active) {
+    if (S.epreuve.annulation !== active.debut) {
+      return '<button class="btn ghost epreuve-abandon" data-a="epreuve-annuler">Annuler la simulation</button>';
+    }
+    return `<section class="card stack epreuve-annulation" role="group" aria-label="Confirmer l’annulation">
+      <p>Le brouillon de ce sujet sera effacé. Tes copies déjà remises restent disponibles.</p>
+      <div class="wrap"><button class="btn ghost" data-a="epreuve-garder">Garder le brouillon</button>
+      <button class="btn primary" data-a="epreuve-annuler-ok">Confirmer l’annulation</button></div></section>`;
   }
 
   function vExamens() {
@@ -10356,7 +10838,7 @@ const ENTRAINEMENT = (() => {
     const consigne = !sujet.lignes ? "Rédige les questions utiles, tes hypothèses, ta décision et les conseils à donner."
       : mode === "oral" ? "Prépare ta présentation, puis explique à voix haute chaque ligne, la cohérence du traitement, les points de vigilance, tes interventions et tes conseils. Tu peux conserver tes notes ci-dessous."
       : "Analyse l’ordonnance. Justifie les problèmes repérés et leur priorité, explique ce que tu ferais et formule tes conseils au patient.";
-    return `${tete}${active.limite !== null ? `<p class="bandeau">Temps restant · <strong id="epreuve-temps" role="timer">${dureeEpreuve(active.limite - Date.now())}</strong></p>` : ""}
+    return `${tete}${boutonAnnulation(active)}${active.limite !== null ? `<p class="bandeau">Temps restant · <strong id="epreuve-temps" role="timer">${dureeEpreuve(active.limite - Date.now())}</strong></p>` : ""}
       ${enonce}<section class="card stack">${sujet.enonce ? "" : `<h2>Consigne d’entraînement</h2><p>${consigne}</p>`}
       <label for="epreuve-texte">${mode === "oral" ? "Tes notes d’oral" : "Ta réponse"}</label>
       <textarea id="epreuve-texte" data-i="epreuve-texte" rows="8" maxlength="16000">${esc(active.texte)}</textarea>
@@ -10379,9 +10861,8 @@ const ENTRAINEMENT = (() => {
     return vAccueil();
   }
   function render(haut) {
-    const m = app.querySelector("main"), y = m ? m.scrollTop : 0;
     app.innerHTML = `<main id="contenu" tabindex="-1">${vue()}</main><nav class="tabs" aria-label="Sections">${TABS.map((t) => `<button data-a="tab" data-t="${t}" ${S.tab === t && !S.rev ? 'aria-current="page"' : ""}>${ic(t)}${TAB_LABEL[t]}</button>`).join("")}</nav>`;
-    app.querySelector("main").scrollTop = haut ? 0 : y;
+    if (haut) window.scrollTo(0, 0);
   }
   const autreReflexe = () => { if (D.REFLEXES.length > 1) { let i; do { i = Math.floor(Math.random() * D.REFLEXES.length); } while (i === S.refl); S.refl = i; } };
   const aller = (tab) => { S.tab = tab; S.rev = null; try { if (location.hash !== "#" + tab) location.hash = tab; } catch (e) { /* cadre sans accès à l'adresse */ } };
@@ -10399,11 +10880,27 @@ const ENTRAINEMENT = (() => {
     "epreuve-mode": (d) => {
       Object.assign(S.epreuve, { mode: d.mode, liste: true, choix: null, copie: null, nouveau: null }); render(true);
     },
+    "epreuve-annuler": () => {
+      const active = simulations().active;
+      if (!active) return;
+      S.epreuve.annulation = active.debut;
+      render();
+    },
+    "epreuve-garder": () => { S.epreuve.annulation = null; render(); },
+    "epreuve-annuler-ok": () => {
+      const active = simulations().active;
+      if (!active || S.epreuve.annulation !== active.debut) return;
+      simulations().active = null;
+      S.epreuve.mode = active.mode;
+      S.epreuve.annulation = null;
+      save();
+      A["epreuve-liste"]();
+    },
     "epreuve-liste": () => {
-      Object.assign(S.epreuve, { liste: true, choix: null, copie: null, nouveau: null, confirme: false }); render(true);
+      Object.assign(S.epreuve, { liste: true, choix: null, copie: null, nouveau: null, confirme: false, annulation: null }); render(true);
     },
     "epreuve-reprendre": () => {
-      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false }); actualiserChrono(); render(true);
+      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null }); actualiserChrono(); render(true);
     },
     "epreuve-nouveau": () => { S.epreuve.nouveau = { titre: "", enonce: "", corrige: "" }; render(true); },
     "epreuve-ajouter": () => {
@@ -10437,7 +10934,7 @@ const ENTRAINEMENT = (() => {
       }
       const debut = Date.now();
       simulations().active = { mode: choix.mode, sujet: choix.sujet, debut, limite: ENTRAINEMENT.limite(debut, minutes), texte: "", relecture: {} };
-      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false }); save(); render(true);
+      Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null }); save(); render(true);
     },
     "epreuve-confirmer": () => { S.epreuve.confirme = true; render(); },
     "epreuve-annuler-remise": () => { S.epreuve.confirme = false; render(); },
@@ -10481,8 +10978,22 @@ const ENTRAINEMENT = (() => {
       if (d.t !== "fiches") S.ficheCours = null;
       if (d.t === "ordonnances") { S.cr = null; S.dose = null; }
       if (d.t !== "medicaments") { S.cls = null; S.hl = null; S.complement = null; }
-      if (d.t === "accueil") autreReflexe();
-      if (d.t === "examens") Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false });
+      if (d.t === "examens") Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null });
+      render(true);
+    },
+    "cas-par-cours": (d) => {
+      aller("cas");
+      S.cas = null;
+      S.filtre.theme = null;
+      S.filtre.cours = d.id;
+      render(true);
+    },
+    "cas-apprendre": (d) => {
+      S.rev = null;
+      S.tab = "fiches";
+      S.ficheCours = d.id;
+      S.pecMode = "cours";
+      history.pushState({ officinaFiche: d.id }, "", "#fiches/" + encodeURIComponent(d.id));
       render(true);
     },
     filtre: (d) => { S.filtre.niveau = +d.n; render(); },
@@ -10637,6 +11148,12 @@ const ENTRAINEMENT = (() => {
     else if (k === "cr-txt") S.cr.txt = v;
     else if (k === "dose-val") S.dose.val = v;
     else if (k === "sv-in") S.outil.txt = v;
+    else if (k === "cas-cours") {
+      S.filtre.theme = null;
+      S.filtre.cours = v;
+      render();
+      document.getElementById("cas-cours")?.focus({ preventScroll: true });
+    }
     else if (k?.startsWith("sujet-") && S.epreuve.nouveau) S.epreuve.nouveau[k.slice(6)] = v;
     else if (k === "epreuve-duree" && S.epreuve.choix) S.epreuve.choix.minutes = v;
     else if (k === "epreuve-texte" && simulations().active) {
@@ -10660,7 +11177,7 @@ const ENTRAINEMENT = (() => {
   window.addEventListener("hashchange", depuisHash);
   window.addEventListener("popstate", depuisHash);
   let ficheTouch = null;
-  app.addEventListener("touchstart", e => { if (S.tab !== "fiches" || !S.ficheCours || e.touches.length !== 1) { ficheTouch=null; return; } const t=e.touches[0]; ficheTouch={x:t.clientX,y:t.clientY}; }, {passive:true});
+  app.addEventListener("touchstart", e => { if (S.tab !== "fiches" || !S.ficheCours || e.touches.length !== 1) { ficheTouch=null; return; } const t=e.touches[0]; ficheTouch=t.clientX < 28 ? {x:t.clientX,y:t.clientY} : null; }, {passive:true});
   app.addEventListener("touchend", e => { if (!ficheTouch || !S.ficheCours || !e.changedTouches.length) return; const t=e.changedTouches[0], dx=t.clientX-ficheTouch.x,dy=t.clientY-ficheTouch.y; ficheTouch=null; if(dx>85 && Math.abs(dy)<Math.abs(dx)*0.65) { S.ficheCours=null; history.replaceState({officinaFiche:null},"","#fiches"); render(true); } }, {passive:true});
   const h0 = decodeURIComponent((location.hash || "").slice(1)); if (h0 === "progres" || TABS.includes(h0)) S.tab = h0; else if (h0.startsWith("fiches/") && FICHES_COURS.some(f=>f.id===h0.slice(7))) { S.tab="fiches"; S.ficheCours=h0.slice(7); }
   app.addEventListener("toggle", (e) => {
