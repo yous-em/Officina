@@ -57,7 +57,7 @@ DATA.PRODUITS_COMPTOIR = {
 
 DATA.COURS_COMPTOIR = {
   menopause: {
-    title: "Conseils à la ménopause", source: SRC.chalumeau26.label,
+    title: "Conseils pharmaceutiques sur la ménopause", source: SRC.chalumeau26.label,
     sections: [
       { title: "Repérer la périménopause et la ménopause · diapos 4–13", items: [
         "Reconstituer la chronologie des règles, les symptômes et le retentissement. Après douze mois d’aménorrhée sans autre cause, l’apparition d’un saignement appelle une évaluation médicale.",
@@ -83,35 +83,35 @@ DATA.COURS_COMPTOIR = {
     references: ["chalumeau26", "ameliMeno", "ameliSaignement", "ameliCystiteOff"]
   },
   "asthme-fagnoni": {
-    title: "Asthme · traitement et suivi", source: SRC.fagnoniAsthme26.label,
+    title: "Asthme — Bases pharmaco-thérapeutiques, traitement & suivi", source: SRC.fagnoniAsthme26.label,
     sections: [
       { title: "Évaluer le contrôle", items: ["Demander gêne diurne et nocturne, limitation de l’activité, fréquence du traitement de secours et exacerbations. Vérifier observance et technique avant de conclure à l’inefficacité.", "Faire expliquer le plan d’action. Une gêne respiratoire importante ou un secours inefficace exige une évaluation urgente."] },
       { title: "Distinguer fond, secours et dispositif", items: ["Identifier la présence d’un corticoïde inhalé et le rôle de chaque inhalateur selon le plan prescrit. L’association utilisée en traitement de fond et de secours dépend du produit et de la prescription.", "Demander une démonstration ; adapter les gestes au dispositif. Après le corticoïde inhalé, expliquer le rinçage de la bouche."] }
     ], references: ["fagnoniAsthme26", "fagnoniED26"]
   },
   "hta-fagnoni": {
-    title: "Hypertension · automesure et dispensation", source: SRC.fagnoniHTA26.label,
+    title: "Hypertension artérielle", source: SRC.fagnoniHTA26.label,
     sections: [
       { title: "Mesurer correctement", items: ["Vérifier la validation de l’appareil, la taille du brassard, la position assise, le repos et le bras soutenu. Le carnet d’automesures sert au suivi avec le prescripteur."] },
       { title: "Distinguer manque de contrôle et mauvaise tolérance", items: ["Reconstituer les prises réelles, les oublis, les vertiges et les changements récents. Vérifier notamment AINS et médicaments susceptibles de modifier la pression artérielle. Ne pas modifier le traitement sur une valeur isolée.", "Reconnaître les enjeux de surveillance selon la classe : fonction rénale et kaliémie, hypotension orthostatique ou œdèmes."] }
     ], references: ["fagnoniHTA26", "fagnoniED26"]
   },
   "diabete-fagnoni": {
-    title: "Diabète de type 1 et 2 · prise en charge", source: SRC.fagnoniDiabete26.label,
+    title: "Diabète sucré de type 1 & 2 — Sémio-pathologie, traitements, stratégies de prise en charge", source: SRC.fagnoniDiabete26.label,
     sections: [
       { title: "Identifier le traitement réel", items: ["Distinguer insuline basale, prandiale ou mélange ; vérifier la concentration, le dispositif et les unités. En type 2, identifier le rôle de chaque classe, la fonction rénale, le risque d’hypoglycémie et les comorbidités.", "Lors d’un renouvellement, comparer ligne par ligne les médicaments poursuivis, arrêtés ou remplacés. Vérifier le matériel et le plan de surveillance."] },
       { title: "Préparer les situations à risque", items: ["Faire reformuler la conduite prévue en cas d’hypoglycémie et vérifier qu’elle est connue de l’entourage si pertinent. Adapter avec l’équipe le plan de prise lors d’une maladie intercurrente.", "Inspecter régulièrement les pieds et faire évaluer rapidement toute plaie. Revoir les mesures hygiéno-diététiques et le suivi avec l’équipe."] }
     ], references: ["fagnoniDiabete26", "hasDt2Off", "fagnoniED26"]
   },
   "bpco-fagnoni": {
-    title: "BPCO, bronchite et pneumonie", source: SRC.fagnoniRespi26.label,
+    title: "Bronchite / Pneumonie", source: SRC.fagnoniRespi26.label,
     sections: [
       { title: "Interroger la dyspnée et la toux", items: ["Comparer à l’état habituel. Rechercher fièvre, fréquence, modification des expectorations et retentissement respiratoire. Une bronchite aiguë simple et une aggravation de BPCO ne relèvent pas de la même décision.", "Une dyspnée qui s’aggrave, une altération de l’état général ou une pneumonie suspectée nécessitent une évaluation médicale."] },
       { title: "Sécuriser le traitement inhalé", items: ["Identifier fond et secours, vérifier le geste et la capacité à utiliser le dispositif. Réaborder le tabac, l’activité adaptée et le suivi. En cas d’aggravation, utiliser le plan prescrit et demander un avis."] }
     ], references: ["fagnoniRespi26", "fagnoniED26"]
   },
   "iatrogenie-onco": {
-    title: "Traitements anticancéreux · effets indésirables", source: SRC.fagnoniOnco26.label,
+    title: "Prise en charge de l’iatropathologie des traitements anti-cancéreux", source: SRC.fagnoniOnco26.label,
     sections: [
       { title: "Questionner en fonction du cycle", items: ["Identifier le traitement, la dernière prise ou cure, le protocole et les consignes de l’équipe. Demander température, saignement, alimentation, hydratation et fréquence des symptômes."] },
       { title: "Prévenir et orienter", items: ["Distinguer nausées précoces et retardées, mucite, diarrhée et constipation. Vérifier l’antiémétique prescrit et sa compatibilité avec les autres traitements.", "Une fièvre sous chimiothérapie ou des troubles digestifs avec impossibilité de boire doivent être signalés rapidement selon les consignes de l’oncologie."] }
