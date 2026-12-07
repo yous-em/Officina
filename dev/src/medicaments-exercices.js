@@ -1,5 +1,5 @@
 /* Index pédagogique des médicaments cités dans les exercices publiés. */
-function indexMedicamentsExercices(data) {
+function indexMedicamentsExercices(data, supports = {}, specialites = {}) {
   const clean = value => String(value || "").normalize("NFD").replace(/\p{M}/gu, "")
     .toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim();
   const catalog = new Map(), aliases = new Map(), bySubject = new Map();
@@ -105,7 +105,20 @@ function indexMedicamentsExercices(data) {
     const body = clean(JSON.stringify([subject.demande, subject.patient, subject.questions, subject.hypothese, subject.synthese, subject.options]));
     for (const [pattern, entry] of matches) if (pattern.test(body)) add(entry, subject);
   }
-  const entries = [...catalog.values()].filter(entry => entry.uses.size)
+  for (const [support, mentions] of Object.entries(supports)) {
+    for (const [name, brands] of mentions) {
+      const entry = aliases.get(clean(name)) || register(name);
+      entry.classe ||= classes.get(entry.key);
+      entry.supports ||= new Set();
+      entry.supports.add(support);
+      for (const brand of (brands || "").split(",").map(label => label.trim()).filter(Boolean)) entry.names.add(brand);
+      if (specialites[name]) {
+        entry.specialites ||= new Map();
+        for (const row of specialites[name]) entry.specialites.set(row[0], row);
+      }
+    }
+  }
+  const entries = [...catalog.values()].filter(entry => entry.uses.size || entry.supports?.size)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   return { entries, bySubject, catalog };
 }

@@ -2826,7 +2826,7 @@
     ${(f.rappels || []).map(rappelCours).join("")}
     <p class="small">${statut(f.statut)} ${esc(f.note)}<br>${sources(f.sources)}</p>`;
   }
-  const medsExercices = indexMedicamentsExercices(D);
+  const medsExercices = indexMedicamentsExercices(D, MEDICAMENTS_COURS, SPECIALITES_COURS);
   const noticesExercices = {
     "pancreatine": {
       brand: "Créon 25 000 U", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61529057/extrait",
@@ -2862,6 +2862,38 @@
         ["Posologie", "Le RCP recommande généralement 50 mg par voie orale environ 30 min avant le coucher. La dose peut être de 25 mg selon le terrain ou les associations. Réévaluer dans les trois mois."],
         ["Conseils", "Ne pas reprendre une dose oubliée au milieu de la nuit. Éviter l’alcool. Vérifier le niveau d’éveil avant de conduire."],
         ["Vigilance", "Contre-indiqué en cas de narcolepsie ou avec un inhibiteur puissant du CYP3A4. Prudence avec les autres dépresseurs du système nerveux central et chez les personnes âgées."],
+      ],
+    },
+    "fidaxomicine": {
+      brand: "Dificlir 200 mg", url: "https://www.ema.europa.eu/fr/documents/product-information/dificlir-epar-product-information_fr.pdf",
+      points: [
+        ["Indication", "Traitement d’une infection à Clostridioides difficile. Le comprimé est également indiqué en pédiatrie à partir de 12,5 kg."],
+        ["Posologie", "Schéma adulte standard : 200 mg par voie orale toutes les 12 heures pendant 10 jours. Le RCP décrit aussi un schéma prolongé-pulsé."],
+        ["Au comptoir", "Vérifier la durée et le schéma de l’ordonnance. Une suspension buvable existe pour les patients qui ont du mal à avaler le comprimé."],
+      ],
+    },
+    "naloxegol": {
+      brand: "Moventig", url: "https://www.ema.europa.eu/fr/documents/product-information/moventig-epar-product-information_fr.pdf",
+      points: [
+        ["Indication", "Constipation induite par les opioïdes chez l’adulte insuffisamment soulagé par un laxatif."],
+        ["Posologie", "La dose recommandée est de 25 mg une fois par jour. Vérifier la fonction rénale et les interactions avant de valider la dose."],
+        ["Vigilance", "Rechercher une obstruction digestive et vérifier les médicaments associés qui modifient l’activité du CYP3A4. Le traitement s’arrête avec l’opioïde."],
+      ],
+    },
+    "medrogestone": {
+      brand: "Colprone 5 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69346531/extrait",
+      points: [
+        ["Indication", "Progestatif utilisé dans certaines affections gynécologiques. Le schéma dépend de l’indication. Colprone ne constitue pas une contraception fiable."],
+        ["Vigilance", "Le méningiome actuel ou passé est une contre-indication. Le risque augmente notamment avec la durée d’exposition."],
+        ["Délivrance", "Vérifier la mention requise sur l’ordonnance ou, au-delà d’un an de traitement, l’attestation annuelle d’information cosignée. Le RCP précise le suivi par IRM."],
+      ],
+    },
+    "tixocortol": {
+      brand: "Pivalone 1 %", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65832411/extrait",
+      points: [
+        ["Indication", "Corticoïde local nasal pour certaines rhinites, dont la rhinite allergique."],
+        ["Administration", "Uniquement par voie nasale. La notice montre comment préparer la pompe et utiliser l’embout."],
+        ["Au comptoir", "Identifier le produit et sa voie. Relire le RCP pour la fréquence et les précautions de cette présentation avant d’expliquer son usage."],
       ],
     },
   };
@@ -2911,31 +2943,39 @@
   }
   function listeMedsExercices(q) {
     const found = medsExercices.entries.filter(item =>
+      (!S.medSupport || item.supports?.has(S.medSupport)) &&
       [item.name, ...item.names].some(name => norm(name).includes(q)));
     if (!found.length) return "";
-    return `<section class="stack"><h2>Dans les ordonnances et cas (${found.length})</h2>
+    return `<section class="stack"><h2>Médicaments des ED, CM et exercices (${found.length})</h2>
       ${found.map(item => `<button class="card tap" data-a="med-exercice" data-id="${esc(item.key)}">
-        <span class="grow"><b>${esc(item.name)}</b><span class="small" style="display:block">${item.uses.size} exercice${item.uses.size > 1 ? "s" : ""} · ${item.drug || noticesExercices[item.key] ? "Fiche médicament" : item.product ? "Produit de conseil" : item.classe ? "Fiche de classe" : specialitesExercices[item.key] ? "RCP disponible" : "Fiche à compléter"}</span></span>${ic("chevron")}
+        <span class="grow"><b>${esc(item.name)}</b><span class="small" style="display:block">${[item.uses.size && `${item.uses.size} exercice${item.uses.size > 1 ? "s" : ""}`,
+          item.supports?.size && `${item.supports.size} support${item.supports.size > 1 ? "s" : ""}`,
+          item.drug || noticesExercices[item.key] ? "Fiche médicament" : item.product ? "Produit de conseil" : item.classe ? "Fiche de classe" : specialitesExercices[item.key] || item.specialites?.size ? "RCP disponible" : "Fiche à compléter"].filter(Boolean).join(" · ")}</span></span>${ic("chevron")}
       </button>`).join("")}</section>`;
   }
   function vMedExercice(item) {
     const med = D.DRUGS[item.drug], notice = noticesExercices[item.key];
-    const specialites = specialitesExercices[item.key] || [];
+    const specialites = new Map((specialitesExercices[item.key] || []).map(row => [row[0], row]));
+    for (const [cis, [id, name, route]] of item.specialites || []) {
+      if (!specialites.has(cis)) specialites.set(cis, [id, name, "", route]);
+    }
     return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(item.name)}</h1>${med ? `<p class="muted">${esc(med.classe)}</p>` : ""}</header>
       ${med?.complet ? ficheComplete(item.drug) : med ? fiche(item.drug) : ""}
       ${item.product ? encartProduits([item.product]) : ""}
       ${item.classe ? `<button class="btn ghost block" data-a="cls-open" data-id="${esc(item.classe)}">Consulter la classe · ${esc(FI[item.classe].nom)}</button>` : ""}
       ${notice ? `<section class="card stack"><h2>${esc(notice.brand)}</h2>${dlf(notice.points)}
         <p><a href="${esc(notice.url)}" target="_blank" rel="noopener">RCP et notice</a></p></section>` : ""}
-      ${specialites.length ? `<section class="card stack"><h2>Spécialités et RCP</h2>
-        ${specialites.map(([cis, name, form, route]) => `<div><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/${cis}/extrait" target="_blank" rel="noopener">${esc(name)}</a>
+      ${specialites.size ? `<section class="card stack"><h2>Spécialités et RCP</h2>
+        ${[...specialites.values()].map(([cis, name, form, route]) => `<div><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/${cis}/extrait" target="_blank" rel="noopener">${esc(name)}</a>
             <p class="small">${[form, route].filter(Boolean).map(esc).join(" · ")}</p></div>`).join("")}
         <p class="small">Source · Base de données publique des médicaments, 30 novembre 2026.</p></section>` : ""}
       ${!med && !item.product && !notice ? `<p class="muted">${item.classe ? "La fiche de classe donne les repères communs. Fiche individuelle à compléter." : "Fiche à compléter avec les indications, la posologie usuelle, les interactions et les précautions."} <a href="https://base-donnees-publique.medicaments.gouv.fr/" target="_blank" rel="noopener">Base publique des médicaments</a></p>` : ""}
-      <section class="stack"><h2>Dans les exercices</h2>${[...item.uses.values()].map(({ subject, lines }) => `<article class="card stack">
+      ${item.supports?.size ? `<section class="card stack"><h2>Dans tes supports</h2>
+        ${ulf([...item.supports])}</section>` : ""}
+      ${item.uses.size ? `<section class="stack"><h2>Dans les exercices</h2>${[...item.uses.values()].map(({ subject, lines }) => `<article class="card stack">
         <strong>${esc(subject.titre)}</strong>
         ${lines.length ? `<p class="small">Prescription donnée dans cet énoncé</p>${ulf(lines.map(line => [line.libelle, line.poso, line.duree].filter(Boolean).join(" · "))) }` : ""}
-        <button class="btn ghost" data-a="${lines.length ? "ordo-open" : "cas-open"}" data-id="${esc(subject.id)}">Ouvrir ${lines.length ? "l’ordonnance" : "le cas"}</button></article>`).join("")}</section>`;
+        <button class="btn ghost" data-a="${lines.length ? "ordo-open" : "cas-open"}" data-id="${esc(subject.id)}">Ouvrir ${lines.length ? "l’ordonnance" : "le cas"}</button></article>`).join("")}</section>` : ""}`;
   }
   const medsFiltres = () => {
     const q = norm(S.q.trim());
@@ -2949,7 +2989,7 @@
   const medsListe = () => {
     const l = medsFiltres(), q = norm(S.q.trim());
     const exercices = S.medsVue === "exercices" || q ? listeMedsExercices(q) : "";
-    if (S.medsVue === "exercices") return exercices || '<p class="muted">Aucun médicament ou produit correspondant dans les exercices.</p>';
+    if (S.medsVue === "exercices") return exercices || '<p class="muted">Aucun médicament ou produit correspondant.</p>';
     const complements = Object.entries(D.DRUGS).filter(([id, m]) => !D.CLASSE_DE[id] && norm(m.dci + " " + m.classe).includes(q));
     if (!exercices && !l.length && !complements.length) return `<p class="muted">Aucune classe ni molécule ne correspond.</p>`;
     return exercices + D.SPE.map(([s, nom]) => { const r = l.filter((x) => x.f.spe === s); return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : ""; }).join("")
@@ -2977,8 +3017,13 @@
     return `<header><h1>Médicaments</h1><p class="muted">Par spécialité, puis par classe pharmacologique.</p></header>
     <div class="wrap" role="group" aria-label="Liste des médicaments">
       <button class="chip" data-a="med-vue" data-v="classes" aria-pressed="${S.medsVue !== "exercices"}">Par classe</button>
-      <button class="chip" data-a="med-vue" data-v="exercices" aria-pressed="${S.medsVue === "exercices"}">Dans les ordonnances et cas</button>
+      <button class="chip" data-a="med-vue" data-v="exercices" aria-pressed="${S.medsVue === "exercices"}">ED, CM et exercices</button>
     </div>
+    ${S.medsVue === "exercices" ? `<label class="stack" for="med-support">Filtrer par support
+      <select id="med-support" data-i="med-support"><option value="">Tous les supports et exercices</option>
+      ${Object.keys(MEDICAMENTS_COURS).sort((a, b) => a.localeCompare(b, "fr")).map(name =>
+        `<option value="${esc(name)}" ${S.medSupport === name ? "selected" : ""}>${esc(name)}</option>`).join("")}
+      </select></label>` : ""}
     <input type="search" id="recherche" data-i="med-q" placeholder="Classe, molécule ou nom commercial (Prolia, Triatec…)" value="${esc(S.q)}" aria-label="Rechercher une classe, une molécule ou un nom commercial">
     <div class="stack" id="liste-meds">${medsListe()}</div>`;
   }
@@ -3657,7 +3702,7 @@
       store.attempts.push({ kind: "cas", id: k.id, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); k.saved = true; k.err = ""; render();
     },
-    "med-vue": (d) => { S.medsVue = d.v; render(true); },
+    "med-vue": (d) => { S.medsVue = d.v; S.medSupport = ""; render(true); },
     "med-exercice": (d) => {
       if (!medsExercices.catalog.has(d.id)) return;
       aller("medicaments"); S.medExercice = d.id; S.cls = null; S.complement = null; render(true);
@@ -3787,6 +3832,7 @@
     }
     else if (k === "rev-reponse" && S.rev) S.rev.reponse = v;
     else if (k === "fiche-q") { S.ficheRecherche = v; const q = norm(v); document.getElementById("fc-liste").innerHTML = FICHES_COURS.filter(x => norm(x.title + " " + x.source + " " + x.sections.map(y => y.title).join(" ")).includes(q)).map(x => `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="${x.id}"><span><strong>${esc(x.title)}</strong><small>${esc(x.source)}</small></span>${ic("chevron")}</button>`).join("") || '<p class="muted">Aucune fiche trouvée.</p>'; }
+    else if (k === "med-support") { S.medSupport = v; document.getElementById("liste-meds").innerHTML = medsListe(); }
     else if (k === "med-q") { S.q = v; document.getElementById("liste-meds").innerHTML = medsListe(); }
     else if (k === "carte-q") { S.cartes.q = v; document.getElementById("liste-cartes").innerHTML = listeCartes(); }
     else if (k === "carte-tri") { S.cartes.tri = v; document.getElementById("liste-cartes").innerHTML = listeCartes(); }

@@ -86,6 +86,15 @@ const path = require("node:path");
 
     await click("tab", '[data-t="medicaments"]');
     await click("med-vue", '[data-v="exercices"]');
+    await page.locator("#med-support").selectOption("Greffe hépatique — CM Boulin");
+    assert.equal(await page.locator('#liste-meds [data-a="med-exercice"]').count(), 5);
+    await page.locator("#recherche").fill("Cellcept");
+    await click("med-exercice", '[data-id="mycophenolate mofetil"]');
+    assert(await page.getByRole("heading", { name: "Dans tes supports" }).isVisible());
+    assert.match(await page.locator("main").textContent(), /Greffe hépatique/);
+    await click("cls-close");
+    await page.locator("#med-support").selectOption("");
+
     await page.locator("#recherche").fill("Créon");
     await click("med-exercice", '[data-id="pancreatine"]');
     assert(await page.getByRole("heading", { name: "Pancréatine", exact: true }).isVisible());

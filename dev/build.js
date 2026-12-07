@@ -41,6 +41,7 @@ ${strip(r("data22.js"))}
 ${strip(r("data17.js"))}
 ${strip(r("core.js"))}
 ${strip(r("entrainement.js"))}
+${r("medicaments-cours.js")}
 ${strip(r("medicaments-exercices.js"))}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>
