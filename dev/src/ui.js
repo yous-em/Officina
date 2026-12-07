@@ -2865,6 +2865,45 @@
       ],
     },
   };
+  // BDPM, fichier des spécialités publié le 30 novembre 2026.
+  const specialitesExercices = {
+    "acetylsalicylate de lysine equivalent aspirine + metoclopramide": [["61751232", "MIGPRIV, poudre pour solution buvable en sachet", "poudre pour solution buvable", "orale"]],
+    "acide folique": [["64732689", "SPECIAFOLDINE 0,4 mg, comprimé", "comprimé", "orale"]],
+    "allium cepa": [["60881995", "ALLIUM CEPA BOIRON, degré de dilution compris entre 2CH et 30CH ou entre 4DH et 60DH", "comprimé et solution(s) et granules et poudre et pommade", "cutanée;orale;sublinguale"]],
+    "amantadine": [["67703803", "MANTADIX 100 mg, capsule", "capsule", "orale"]],
+    "baclofene": [["60304050", "LIORESAL 10 mg, comprimé sécable", "comprimé sécable", "orale"]],
+    "calcifediol": [["68280975", "DEDROGYL 15 mg/100 ml, solution buvable en gouttes", "solution buvable en gouttes", "orale"]],
+    "calcium": [["68756577", "CALCIDOSE 500, poudre pour suspension buvable en sachet", "poudre pour suspension buvable", "orale"]],
+    "calcium + cholecalciferol": [["61817860", "CALCIDOSE VITAMINE D3 500 mg/400 UI, poudre pour solution buvable en sachet", "poudre pour solution buvable", "orale"]],
+    "chlorhexidine": [["67960413", "ELUDRILPERIO 0,20 %, solution pour bain de bouche", "solution pour bain de bouche", "voie buccale autre"]],
+    "chondroitine": [["67545424", "CHONDROSULF 400 mg, gélule", "gélule", "orale"]],
+    "ezetimibe + atorvastatine": [["69289176", "LIPTRUZET 10 mg/20 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "fidaxomicine": [["61973350", "DIFICLIR 200 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "filgrastim": [["69908842", "NIVESTIM 48 MU/0,5 ml, solution injectable/pour perfusion", "solution injectable ou pour perfusion", "intraveineuse;sous-cutanée"]],
+    "fludrocortisone": [["64199305", "FLUCORTAC 50 microgrammes, comprimé sécable", "comprimé sécable", "orale"]],
+    "fluticasone + salmeterol": [["60569419", "SERETIDE DISKUS 500 microgrammes/50 microgrammes/dose, poudre pour inhalation en récipient unidose", "poudre pour inhalation", "inhalée"], ["61073237", "SERETIDE 250 microgrammes/25 microgrammes/dose, suspension pour inhalation en flacon pressurisé avec valve doseuse", "suspension pour inhalation", "inhalée"]],
+    "helicidine": [["61404858", "HELICIDINE 10 POUR CENT SANS SUCRE, sirop édulcoré à la saccharine sodique et au maltitol liquide", "sirop", "orale"]],
+    "imiquimod": [["66916232", "ALDARA 5 %, crème", "crème", "cutanée"]],
+    "lidocaine prilocaine": [["63396602", "EMLA 5 POUR CENT, crème", "crème", "cutanée"]],
+    "macrogol": [["69298346", "FORLAX 10 g, poudre pour solution buvable en sachet", "poudre pour solution buvable", "orale"]],
+    "magnesium": [["68633852", "MAG 2 100 mg, comprimé", "comprimé", "orale"], ["64801797", "MAG 2 SANS SUCRE 122 mg, solution buvable en ampoule édulcoré à la saccharine sodique", "solution buvable", "orale"], ["64799780", "MAG 2, poudre pour solution buvable en sachet", "poudre pour solution buvable", "orale"]],
+    "medrogestone": [["69346531", "COLPRONE 5 mg, comprimé", "comprimé", "orale"]],
+    "melatonine": [["64061763", "SLENYTO 1 mg, comprimé à libération prolongée", "comprimé à libération prolongée", "orale"]],
+    "metformine + sitagliptine": [["66010671", "JANUMET 50 mg/1000 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "moclobemide": [["62439997", "MOCLAMINE 150 mg, comprimé pelliculé sécable", "comprimé pelliculé sécable", "orale"]],
+    "naloxegol": [["62964361", "MOVENTIG 25 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "nefopam": [["62580656", "ACUPAN 20 mg/2 mL, solution injectable", "solution injectable", "intramusculaire;intraveineuse"]],
+    "nicotine": [["62155071", "NICOPATCHLIB 21 mg/24 heures, dispositif transdermique", "dispositif", "transdermique"]],
+    "oxomemazine": [["62982231", "TOPLEXIL 0,33 mg/ml, sirop", "sirop", "orale"]],
+    "paracetamol + codeine": [["66003374", "DAFALGAN CODEINE, comprimé pelliculé", "comprimé pelliculé", "orale"], ["61109911", "DAFALGAN CODEINE, comprimé effervescent sécable", "comprimé effervescent(e) sécable", "orale"]],
+    "sacubitril + valsartan": [["61816438", "ENTRESTO 49 mg/51 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "tixocortol": [["65832411", "PIVALONE 1 POUR CENT, suspension nasale", "suspension", "nasale"]],
+    "tolcapone": [["67077388", "TASMAR 100 mg, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+    "vitamine a": [["62869109", "A 313 50 000 U.I., capsule molle", "capsule molle", "orale"]],
+    "vitamine b12 gerda": [["61247741", "VITAMINE B12 GERDA 250 microgrammes, comprimé sécable", "comprimé sécable", "orale"], ["65647512", "VITAMINE B12 GERDA 1000 µg/4 ml, solution injectable (IM) et buvable", "solution injectable et buvable", "intramusculaire;orale"]],
+    "vitamine e": [["67657448", "TOCO 500 mg, capsule molle", "capsule molle", "orale"]],
+    "vitamines b1 b6": [["67202735", "VITAMINE B1 B6 BAYER, comprimé pelliculé", "comprimé pelliculé", "orale"]],
+  };
   function liensMedsSujet(id) {
     const items = medsExercices.bySubject.get(id);
     return items?.size ? `<section class="card stack"><h2>Médicaments à réviser</h2>
@@ -2876,17 +2915,22 @@
     if (!found.length) return "";
     return `<section class="stack"><h2>Dans les ordonnances et cas (${found.length})</h2>
       ${found.map(item => `<button class="card tap" data-a="med-exercice" data-id="${esc(item.key)}">
-        <span class="grow"><b>${esc(item.name)}</b><span class="small" style="display:block">${item.uses.size} exercice${item.uses.size > 1 ? "s" : ""} · ${item.drug || noticesExercices[item.key] ? "Fiche médicament" : item.product ? "Produit de conseil" : item.classe ? "Fiche de classe" : "Fiche à compléter"}</span></span>${ic("chevron")}
+        <span class="grow"><b>${esc(item.name)}</b><span class="small" style="display:block">${item.uses.size} exercice${item.uses.size > 1 ? "s" : ""} · ${item.drug || noticesExercices[item.key] ? "Fiche médicament" : item.product ? "Produit de conseil" : item.classe ? "Fiche de classe" : specialitesExercices[item.key] ? "RCP disponible" : "Fiche à compléter"}</span></span>${ic("chevron")}
       </button>`).join("")}</section>`;
   }
   function vMedExercice(item) {
     const med = D.DRUGS[item.drug], notice = noticesExercices[item.key];
+    const specialites = specialitesExercices[item.key] || [];
     return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(item.name)}</h1>${med ? `<p class="muted">${esc(med.classe)}</p>` : ""}</header>
       ${med?.complet ? ficheComplete(item.drug) : med ? fiche(item.drug) : ""}
       ${item.product ? encartProduits([item.product]) : ""}
       ${item.classe ? `<button class="btn ghost block" data-a="cls-open" data-id="${esc(item.classe)}">Consulter la classe · ${esc(FI[item.classe].nom)}</button>` : ""}
       ${notice ? `<section class="card stack"><h2>${esc(notice.brand)}</h2>${dlf(notice.points)}
         <p><a href="${esc(notice.url)}" target="_blank" rel="noopener">RCP et notice</a></p></section>` : ""}
+      ${specialites.length ? `<section class="card stack"><h2>Spécialités et RCP</h2>
+        ${specialites.map(([cis, name, form, route]) => `<div><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/${cis}/extrait" target="_blank" rel="noopener">${esc(name)}</a>
+            <p class="small">${[form, route].filter(Boolean).map(esc).join(" · ")}</p></div>`).join("")}
+        <p class="small">Source · Base de données publique des médicaments, 30 novembre 2026.</p></section>` : ""}
       ${!med && !item.product && !notice ? `<p class="muted">${item.classe ? "La fiche de classe donne les repères communs. Fiche individuelle à compléter." : "Fiche à compléter avec les indications, la posologie usuelle, les interactions et les précautions."} <a href="https://base-donnees-publique.medicaments.gouv.fr/" target="_blank" rel="noopener">Base publique des médicaments</a></p>` : ""}
       <section class="stack"><h2>Dans les exercices</h2>${[...item.uses.values()].map(({ subject, lines }) => `<article class="card stack">
         <strong>${esc(subject.titre)}</strong>
