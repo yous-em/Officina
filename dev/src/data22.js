@@ -57,7 +57,7 @@ DATA.PRODUITS_COMPTOIR = {
 
 DATA.COURS_COMPTOIR = {
   menopause: {
-    title: "Conseils pharmaceutiques sur la ménopause", source: SRC.chalumeau26.label,
+    title: "Ménopause", source: SRC.chalumeau26.label,
     sections: [
       { title: "Repérer la périménopause et la ménopause · diapos 4–13", items: [
         "Reconstituer la chronologie des règles, les symptômes et le retentissement. Après douze mois d’aménorrhée sans autre cause, l’apparition d’un saignement appelle une évaluation médicale.",

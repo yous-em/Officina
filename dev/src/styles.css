@@ -387,3 +387,25 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .produit-conseil > img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
 .produit-conseil > div:only-child { grid-column: 1 / -1; }
 .produit-conseil h3 { font-size: 15px; color: var(--ink); }
+
+.notes-essais {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 5px;
+  min-width: 62px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.note-essai { display: grid; line-height: 1.15; font-size: .85rem; }
+.note-essai small { font-size: .65rem; color: var(--ink-2); white-space: nowrap; }
+.note-precedente { color: var(--ink-2); }
+.epreuve-actions { gap: 4px; }
+.epreuve-actions > .chip { align-self: flex-start; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

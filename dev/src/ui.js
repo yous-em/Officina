@@ -2233,7 +2233,15 @@
       })) }));
     }
     const groups = id === "voyage" ? VOYAGE_DETAIL : COURS_PEC[id];
-    if (!groups) return [];
+    if (!groups) {
+      const course = FICHES_COURS.find(item => item.id === id);
+      return (course?.sections || []).map((section, index) => ({
+        title: section.title, topics: [{
+          title: section.title,
+          cards: [pecCard(id + "/chapitre/" + index, "Quels points dois-tu savoir expliquer ?", () => ulf(section.items))],
+        }],
+      }));
+    }
     return groups.map(([title, items]) => ({ title, topics: items.map(([topic, main, detail, source]) => {
       const notes = id === "voyage" ? [main, detail] : main;
       const panels = PEC_MEDICATION_PANELS[topic];
@@ -2384,12 +2392,22 @@
       }).join("")}</section>`;
   }
 
+  function examensDuCours(id) {
+    const ordos = {
+      anemies: ["o13"],
+      bipolaire: ["o34"],
+      commentaire: ["o13", "o14", "o19", "o51", "o52", "o53", "o54", "o55"],
+    };
+    const linked = new Set([...(D.CAS_COURS[id] || []), ...(ordos[id] || [])]);
+    return ENTRAINEMENT.groupes.ed.flatMap(([, ids]) => ids.filter(subjectId => linked.has(subjectId)));
+  }
+
   function entrainementsCours(fiche) {
     const ids = D.CAS_COURS[fiche.id];
-    if (!ids?.length) return "";
-    return `<section class="card stack"><h2>Passer aux cas de comptoir</h2>
-      <p class="muted">${ids.length} cas liés à ce cours.</p>
-      <button class="btn primary block" data-a="cas-par-cours" data-id="${fiche.id}">Choisir un cas de ce cours</button></section>`;
+    const exams = examensDuCours(fiche.id);
+    return `<section class="card stack" id="f-exercices"><h2>S’entraîner après le cours</h2>
+      <button class="btn primary block" data-a="cours-examens" data-id="${fiche.id}">${exams.length ? "Simuler un sujet de ce cours" : "Ouvrir Examens"}</button>
+      ${ids?.length ? `<button class="btn ghost block" data-a="cas-par-cours" data-id="${fiche.id}">Choisir un cas de ce cours</button>` : ""}</section>`;
   }
 
   function vFichesCours() {
@@ -2402,13 +2420,18 @@
       ${pecToolbar()}${pecRecallTree(f)}`;
     if (f) return `<div class="fc-sticky"><button class="back" data-a="fiche-retour">${ic("retour")} Toutes les fiches</button><p class="fc-eyebrow">FICHE DE RÉVISION · PH5</p><h1>${esc(f.title)}</h1><p class="muted">${esc(f.source)}</p></div>
       ${canRecall ? pecToolbar() : ""}
+      <div class="wrap"><button class="chip" data-a="saut" data-s="chapitres">Chapitres</button>
+        <button class="chip" data-a="saut" data-s="exercices">Exercices</button></div>
       ${f.priority ? `<section class="fc-focus${COURS_PEC[f.id] ? " fc-focus-pec" : ""}"><strong>À retenir en priorité</strong><p>${fmt(f.priority)}</p></section>` : ""}
       ${f.exam ? `<section class="fc-exam"><strong>Annales / ED</strong><p>${fmt(f.exam)}</p></section>` : ""}
       ${f.id === "sport" ? `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="attelles"><span><strong>Attelles et orthèses au comptoir</strong><small>Guide illustré</small></span>${ic("chevron")}</button>` : ""}
-      ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] ? encartCoursPEC(f.id) : encartDisp(f)}
-      ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
-        <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
-        : f.id === "attelles" || f.id === "dermato" || f.id === "voyage" || COURS_PEC[f.id] || DISP_DETAILS[f.id] ? "" : f.sections.map((section,i) => `<details class="fc-accordion fc-family"><summary><span>${i+1}. ${esc(section.title)}</span><span class="fc-chevron">⌄</span></summary><div class="fc-detail"><ul>${section.items.map(item => `<li>${fmt(item)}</li>`).join("")}</ul></div></details>`).join("")}
+      <div id="f-chapitres" class="stack">
+        ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
+          <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
+          : `${f.sections.length ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
+            <div class="fc-detail stack">${f.sections.map(section => `<section><h3>${esc(section.title)}</h3>${ulf(section.items)}</section>`).join("")}</div></details>` : ""}
+            ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] ? encartCoursPEC(f.id) : encartDisp(f)}`}
+      </div>
       ${f.informative ? `<section class="fc-info"><strong>À titre informatif — ne pas apprendre les détails signalés</strong><p>${fmt(f.informative)}</p></section>` : ""}
       ${encartProduits(PRODUITS_COURS[f.id])}
       ${entrainementsCours(f)}
@@ -2669,8 +2692,20 @@
     ${o.patientDire ? `<section class="card stack"><h2>À dire au patient</h2><p>${esc(o.patientDire)}</p></section>` : ""}
     <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><p>${esc(o.retenir)}</p></section>
     ${rappels(medIds)}
+    ${liensMedsSujet(o.id)}
     <section class="stack">${S.ordo.err ? `<p class="erreur" role="alert">${esc(S.ordo.err)}</p>` : ""}
       ${S.ordo.saved ? `<p class="bandeau">Résultat enregistré : ${Math.round(sc.score / sc.max * 100)} %.</p><button class="btn block" data-a="ordo-close">Retour aux ordonnances</button>` : `<button class="btn primary block" data-a="ordo-save">Enregistrer mon résultat</button>`}</section>`;
+  }
+
+  const noteLocale = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+  const dateEssai = new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeZone: "UTC" });
+  function resultatsRecents(attempts) {
+    return `<span class="notes-essais">${[0, 1].map(index => {
+      const attempt = attempts[index];
+      const date = Number.isFinite(attempt?.jour) ? dateEssai.format(attempt.jour * 86400000) : "";
+      const note = Number.isFinite(attempt?.note) ? noteLocale.format(attempt.note) + "/20" : attempt ? "À noter" : "—";
+      return `<span class="note-essai${index ? " note-precedente" : ""}"><span class="sr-only">${index ? "Essai précédent" : "Dernier essai"} </span><b>${note}</b>${date ? `<small>${date}</small>` : ""}</span>`;
+    }).join("")}</span>`;
   }
 
   /* ---------- Cas ---------- */
@@ -2685,11 +2720,12 @@
       return query.split(/\s+/).every(terme => index.includes(terme));
     }) : liste;
     const cartes = resultats.map(cas => {
-      const essai = dernier("cas", cas.id);
+      const essais = store.attempts.filter(x => x.kind === "cas" && x.id === cas.id && x.max > 0).slice(-2).reverse()
+        .map(x => ({ jour: x.day, note: 20 * x.score / x.max }));
       return `<button class="card tap" data-a="cas-open" data-id="${cas.id}"><span class="tile">${ic("cas")}</span>
         <span class="grow stack"><b>${esc(cas.titre)}</b><span class="small">${esc(cas.resume)}</span>
         <span class="wrap"><span class="chip">${esc(cas.type)}</span>${niv(cas.niveau)}${doms(cas.domaines)}
-        ${essai ? `<span class="chip">Dernier essai ${Math.round(essai.score / essai.max * 100)} %</span>` : ""}</span></span></button>`;
+        </span></span>${resultatsRecents(essais)}</button>`;
     }).join("");
     return `<p class="small" role="status">${resultats.length ? resultats.length + " cas disponibles." : "Aucun cas ne correspond."}</p>${cartes}`;
   }
@@ -2697,7 +2733,7 @@
     const th = [...new Set(D.CAS.flatMap(cas => cas.domaines))];
     const cours = S.filtre.cours;
     const choixCours = FICHES_COURS.filter(f => D.CAS_COURS[f.id]?.length);
-    return `<header><h1>Cas de comptoir</h1><p class="muted">Lis le cours, puis mène l’entretien et choisis la conduite à tenir.</p></header>
+    return `<header><h1>Cas de comptoir</h1><p class="muted">Les deux derniers résultats sur 20 s’affichent à droite, du plus récent au plus ancien.</p></header>
     <div class="stack"><label for="cas-cours">Par cours</label>
       <select id="cas-cours" data-i="cas-cours">
         <option value="">Tous les cours</option>
@@ -2736,6 +2772,7 @@
     ${encartProduits(c.produits)}
     ${c.chapitre ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${c.chapitre}">Relire le cours</button>` : ""}
     ${rappels(c.drugs)}
+    ${liensMedsSujet(c.id)}
     <section class="stack">${err}${k.saved ? `<p class="bandeau">Résultat enregistré : ${Math.round(sc.score / sc.max * 100)} %.</p><button class="btn block" data-a="cas-close">Retour aux cas</button>` : `<button class="btn primary block" data-a="cas-save">Enregistrer mon résultat</button>`}</section>`;
   }
 
@@ -2789,6 +2826,73 @@
     ${(f.rappels || []).map(rappelCours).join("")}
     <p class="small">${statut(f.statut)} ${esc(f.note)}<br>${sources(f.sources)}</p>`;
   }
+  const medsExercices = indexMedicamentsExercices(D);
+  const noticesExercices = {
+    "pancreatine": {
+      brand: "Créon 25 000 U", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61529057/extrait",
+      points: [
+        ["Indication", "Substitution enzymatique en cas d’insuffisance pancréatique exocrine, notamment dans la mucoviscidose."],
+        ["Posologie", "Dans la mucoviscidose, le RCP indique une dose initiale de 500 unités de lipase/kg/repas chez l’adulte. La dose est ajustée au patient et à ses repas. Voir le RCP pour les plafonds et la pédiatrie."],
+        ["Conseils", "Prendre pendant ou juste après le repas. Avaler les granules sans les mâcher ni les écraser."],
+        ["Vigilance", "Hypersensibilité à la pancréatine ou aux excipients. Des troubles digestifs sont possibles. Le produit est d’origine porcine."],
+      ],
+    },
+    "colistimethate": {
+      brand: "Colobreathe", url: "https://www.ema.europa.eu/en/medicines/human/EPAR/colobreathe",
+      points: [
+        ["Indication", "Infection pulmonaire chronique à Pseudomonas aeruginosa dans la mucoviscidose à partir de 6 ans."],
+        ["Posologie", "Une gélule à inhaler deux fois par jour à environ 12 h d’intervalle. La première dose se prend sous surveillance médicale."],
+        ["Conseils", "Inhaler la poudre avec le Turbospin. Ne pas avaler la gélule. Si d’autres traitements respiratoires sont prescrits, Colobreathe est administré après le bronchodilatateur, la kinésithérapie respiratoire et les autres traitements inhalés."],
+        ["Vigilance", "Toux, mauvais goût, irritation ou bronchospasme. Contre-indiqué en cas d’hypersensibilité au colistiméthate sodique, au sulfate de colistine ou à la polymyxine B."],
+      ],
+    },
+    "cotrimoxazole": {
+      brand: "Bactrim Forte", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64121235/extrait",
+      points: [
+        ["Indication", "Sulfaméthoxazole 800 mg et triméthoprime 160 mg. Traitement de certaines infections à germes sensibles et prophylaxie selon le terrain."],
+        ["Posologie", "Schéma habituel adulte avec fonction rénale normale selon le RCP : un comprimé toutes les 12 h. Vérifier l’indication et la clairance, qui peuvent modifier ce schéma."],
+        ["Conseils", "Prendre de préférence pendant un repas. Signaler une éruption ou une atteinte des muqueuses."],
+        ["Vigilance", "Association avec le méthotrexate contre-indiquée. Repérer le risque d’hyperkaliémie et revoir les médicaments associés qui l’augmentent."],
+      ],
+    },
+    "daridorexant": {
+      brand: "Quviviq", url: "https://www.ema.europa.eu/fr/documents/product-information/quviviq-epar-product-information_fr.pdf",
+      points: [
+        ["Indication", "Insomnie de l’adulte présente depuis au moins trois mois, avec retentissement marqué en journée."],
+        ["Posologie", "Le RCP recommande généralement 50 mg par voie orale environ 30 min avant le coucher. La dose peut être de 25 mg selon le terrain ou les associations. Réévaluer dans les trois mois."],
+        ["Conseils", "Ne pas reprendre une dose oubliée au milieu de la nuit. Éviter l’alcool. Vérifier le niveau d’éveil avant de conduire."],
+        ["Vigilance", "Contre-indiqué en cas de narcolepsie ou avec un inhibiteur puissant du CYP3A4. Prudence avec les autres dépresseurs du système nerveux central et chez les personnes âgées."],
+      ],
+    },
+  };
+  function liensMedsSujet(id) {
+    const items = medsExercices.bySubject.get(id);
+    return items?.size ? `<section class="card stack"><h2>Médicaments à réviser</h2>
+      <div class="wrap">${[...items].sort((a, b) => a.name.localeCompare(b.name, "fr")).map(item => `<button class="chip" data-a="med-exercice" data-id="${esc(item.key)}">${esc(item.name)}</button>`).join("")}</div></section>` : "";
+  }
+  function listeMedsExercices(q) {
+    const found = medsExercices.entries.filter(item =>
+      [item.name, ...item.names].some(name => norm(name).includes(q)));
+    if (!found.length) return "";
+    return `<section class="stack"><h2>Dans les ordonnances et cas (${found.length})</h2>
+      ${found.map(item => `<button class="card tap" data-a="med-exercice" data-id="${esc(item.key)}">
+        <span class="grow"><b>${esc(item.name)}</b><span class="small" style="display:block">${item.uses.size} exercice${item.uses.size > 1 ? "s" : ""} · ${item.drug || noticesExercices[item.key] ? "Fiche médicament" : item.product ? "Produit de conseil" : item.classe ? "Fiche de classe" : "Fiche à compléter"}</span></span>${ic("chevron")}
+      </button>`).join("")}</section>`;
+  }
+  function vMedExercice(item) {
+    const med = D.DRUGS[item.drug], notice = noticesExercices[item.key];
+    return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(item.name)}</h1>${med ? `<p class="muted">${esc(med.classe)}</p>` : ""}</header>
+      ${med?.complet ? ficheComplete(item.drug) : med ? fiche(item.drug) : ""}
+      ${item.product ? encartProduits([item.product]) : ""}
+      ${item.classe ? `<button class="btn ghost block" data-a="cls-open" data-id="${esc(item.classe)}">Consulter la classe · ${esc(FI[item.classe].nom)}</button>` : ""}
+      ${notice ? `<section class="card stack"><h2>${esc(notice.brand)}</h2>${dlf(notice.points)}
+        <p><a href="${esc(notice.url)}" target="_blank" rel="noopener">RCP et notice</a></p></section>` : ""}
+      ${!med && !item.product && !notice ? `<p class="muted">${item.classe ? "La fiche de classe donne les repères communs. Fiche individuelle à compléter." : "Fiche à compléter avec les indications, la posologie usuelle, les interactions et les précautions."} <a href="https://base-donnees-publique.medicaments.gouv.fr/" target="_blank" rel="noopener">Base publique des médicaments</a></p>` : ""}
+      <section class="stack"><h2>Dans les exercices</h2>${[...item.uses.values()].map(({ subject, lines }) => `<article class="card stack">
+        <strong>${esc(subject.titre)}</strong>
+        ${lines.length ? `<p class="small">Prescription donnée dans cet énoncé</p>${ulf(lines.map(line => [line.libelle, line.poso, line.duree].filter(Boolean).join(" · "))) }` : ""}
+        <button class="btn ghost" data-a="${lines.length ? "ordo-open" : "cas-open"}" data-id="${esc(subject.id)}">Ouvrir ${lines.length ? "l’ordonnance" : "le cas"}</button></article>`).join("")}</section>`;
+  }
   const medsFiltres = () => {
     const q = norm(S.q.trim());
     return D.FICHES.map((f) => {
@@ -2800,15 +2904,18 @@
   const carteFiche = ({ f, hits }) => { const ms = molsDe(f); return `<button class="card tap" data-a="cls-open" data-id="${f.id}"><span class="grow"><span style="font-weight:600;display:block">${esc(f.nom)}</span><span class="small">${esc(hits.length ? hits.slice(0, 3).join(" · ") : ms.slice(0, 4).map((x) => x[0]).join(", ") + (ms.length > 4 ? "…" : ""))}</span></span><span class="nmol">${ms.length}</span></button>`; };
   const medsListe = () => {
     const l = medsFiltres(), q = norm(S.q.trim());
+    const exercices = S.medsVue === "exercices" || q ? listeMedsExercices(q) : "";
+    if (S.medsVue === "exercices") return exercices || '<p class="muted">Aucun médicament ou produit correspondant dans les exercices.</p>';
     const complements = Object.entries(D.DRUGS).filter(([id, m]) => !D.CLASSE_DE[id] && norm(m.dci + " " + m.classe).includes(q));
-    if (!l.length && !complements.length) return `<p class="muted">Aucune classe ni molécule ne correspond.</p>`;
-    return D.SPE.map(([s, nom]) => { const r = l.filter((x) => x.f.spe === s); return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : ""; }).join("")
+    if (!exercices && !l.length && !complements.length) return `<p class="muted">Aucune classe ni molécule ne correspond.</p>`;
+    return exercices + D.SPE.map(([s, nom]) => { const r = l.filter((x) => x.f.spe === s); return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : ""; }).join("")
       + (complements.length ? `<section class="stack"><h2>Compléments de cours</h2>${complements.map(([id, m]) =>
         `<button class="card tap" data-a="med-open" data-id="${id}"><span class="grow stack"><b>${esc(m.dci)}</b><span class="small">${esc(m.classe)}</span></span>${statut(m.statut)}</button>`).join("")}</section>` : "");
   };
   const retour = (a, t) => `<button class="back" data-a="${a}">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${esc(t)}</button>`;
   const entrainement = (ids) => D.ORDOS.filter((o) => o.lignes.some((l) => ids.includes(l.drug))).map((o) => `<button class="chip" data-a="ordo-open" data-id="${o.id}">Ordonnance : ${esc(o.titre)}</button>`).concat(D.CAS.filter((c) => c.drugs.some((d) => ids.includes(d))).map((c) => `<button class="chip" data-a="cas-open" data-id="${c.id}">Cas : ${esc(c.titre)}</button>`));
   function vMeds() {
+    if (S.medExercice) return vMedExercice(medsExercices.catalog.get(S.medExercice));
     if (S.complement) {
       const m = D.DRUGS[S.complement];
       return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(m.dci)}</h1><p class="muted">${esc(m.classe)}</p></header>
@@ -2824,6 +2931,10 @@
       ${ficheClasse(f)}${ou.length ? `<section class="stack"><h3>Pour s'entraîner</h3><div class="wrap">${ou.join("")}</div></section>` : ""}`;
     }
     return `<header><h1>Médicaments</h1><p class="muted">Par spécialité, puis par classe pharmacologique.</p></header>
+    <div class="wrap" role="group" aria-label="Liste des médicaments">
+      <button class="chip" data-a="med-vue" data-v="classes" aria-pressed="${S.medsVue !== "exercices"}">Par classe</button>
+      <button class="chip" data-a="med-vue" data-v="exercices" aria-pressed="${S.medsVue === "exercices"}">Dans les ordonnances et cas</button>
+    </div>
     <input type="search" id="recherche" data-i="med-q" placeholder="Classe, molécule ou nom commercial (Prolia, Triatec…)" value="${esc(S.q)}" aria-label="Rechercher une classe, une molécule ou un nom commercial">
     <div class="stack" id="liste-meds">${medsListe()}</div>`;
   }
@@ -3049,6 +3160,8 @@
     copie.fin = ENTRAINEMENT.ecoule(copie, maintenant);
     copie.jour = day();
     const cle = cleCopie(copie.mode, copie.sujet);
+    const previous = historique.copies[cle];
+    if (previous) copie.precedente = { jour: previous.jour ?? Math.floor(previous.fin / 86400000), note: previous.note };
     historique.copies[cle] = copie;
     historique.active = null;
     S.epreuve.copie = cle;
@@ -3133,8 +3246,11 @@
       const libelle = perso ? sujet.titre : mode === "oral" ? "Ordonnance " + (index + 1) : libelleSujet(sujet, index);
       const contenu = perso ? "Sujet personnel" : sujet.lignes ? sujet.lignes.length + " lignes d’ordonnance" : "Cas de prise en charge";
       const cle = cleCopie(mode, id);
-      return `<div class="row epreuve-ligne"><button class="btn ghost grow epreuve-sujet" data-a="epreuve-choix" data-id="${id}" ${active ? "disabled" : ""}>${esc(libelle)}<span class="small">${contenu}</span></button>
-        ${copies[cle] ? `<button class="chip" data-a="epreuve-copie" data-id="${cle}" aria-label="Relire la dernière copie · ${esc(libelle)}">Dernière copie</button>` : ""}</div>`;
+      const copy = copies[cle];
+      const last = copy && { jour: copy.jour ?? Math.floor(copy.fin / 86400000), note: copy.note };
+      return `<div class="row epreuve-ligne"><div class="grow stack epreuve-actions"><button class="btn ghost epreuve-sujet" data-a="epreuve-choix" data-id="${id}" ${active ? "disabled" : ""}>${esc(libelle)}<span class="small">${contenu}</span></button>
+        ${copy ? `<button class="chip" data-a="epreuve-copie" data-id="${cle}" aria-label="Relire la dernière copie · ${esc(libelle)}">Dernière copie</button>` : ""}</div>
+        ${resultatsRecents([last, copy?.precedente])}</div>`;
     };
     return `<header><h1>Examens</h1><p class="muted">PH5 · premier semestre et préparation à l’oral de 6e année</p></header>
       ${active ? `<section class="card stack"><h2>Simulation en cours</h2>
@@ -3143,6 +3259,8 @@
         ${boutonAnnulation(active)}</section>` : ""}
       <div class="wrap" role="group" aria-label="Type d’entraînement">${Object.entries(modesEpreuve).map(([id, libelle]) =>
         `<button class="chip" data-a="epreuve-mode" data-mode="${id}" aria-pressed="${mode === id}">${libelle}</button>`).join("")}</div>
+      ${mode !== "calendrier" ? '<p class="small">Les deux derniers essais s’affichent à droite. Tu peux saisir ta note sur 20 dans chaque copie.</p>' : ""}
+      ${mode === "ed" && S.epreuve.fiche ? `<div class="row"><strong class="grow">${esc(FICHES_COURS.find(f => f.id === S.epreuve.fiche)?.title)}</strong><button class="chip" data-a="epreuve-mode" data-mode="ed">Tous les ED et cas</button></div>` : ""}
       ${mode === "calendrier" ? vCalendrierExamens() : perso ? `<p class="muted">Colle l’énoncé et les consignes d’un sujet complet. Tu peux aussi ajouter le corrigé, qui s’affichera après la remise.</p>
         <button class="btn primary block" data-a="epreuve-nouveau">Ajouter un sujet</button>
         ${Object.keys(sujets).map(entree).join("")}`
@@ -3151,7 +3269,10 @@
         <button class="btn primary block" data-a="epreuve-tirage" ${active ? "disabled" : ""}>Tirer une ordonnance</button>
         <details class="card"><summary>Choisir une ordonnance</summary><div class="stack">${corpusOral().map((sujet, index) => entree(sujet.id, index)).join("")}</div></details>`
         : `<p class="muted">${mode === "annales" ? "Exercices tirés d’anciennes annales de commentaire d’ordonnance, proposés sujet par sujet." : "Ordonnances d’ED et cas des supports transmis, utilisables comme sujets d’examen potentiels."}</p>
-          ${ENTRAINEMENT.groupes[mode].map(([groupe, ids]) => `<section class="card stack"><h2>${esc(groupe)}</h2>${ids.map(entree).join("")}</section>`).join("")}`}
+          ${ENTRAINEMENT.groupes[mode].map(([groupe, ids]) => {
+            const visibles = mode === "ed" && S.epreuve.fiche ? ids.filter(id => examensDuCours(S.epreuve.fiche).includes(id)) : ids;
+            return visibles.length ? `<section class="card stack"><h2>${esc(groupe)}</h2>${visibles.map(entree).join("")}</section>` : "";
+          }).join("")}`}
       <p class="small">Le chronomètre est réglable. Les consignes générales servent à l’entraînement. Les barèmes et durées officiels dépendent de l’épreuve.</p>`;
   }
 
@@ -3163,9 +3284,6 @@
       return `<div class="auto" role="group" aria-label="Évaluer ce point">${[["oui", "Présent dans ma réponse"], ["non", "À retravailler"]].map(([valeur, texte]) =>
         `<button data-a="epreuve-relire" data-id="${id}" data-v="${valeur}" aria-pressed="${status === (valeur === "non")}">${texte}</button>`).join("")}</div>`;
     };
-    const meds = sujet.lignes
-      ? sujet.lignes.map(ligne => [ligne.drug, ligne.libelle])
-      : (sujet.drugs || []).map(id => [id, D.DRUGS[id].dci]);
     const correction = sujet.enonce
       ? `<section class="card stack"><p class="copie-texte">${esc(sujet.corrige) || "Aucun corrigé ajouté à ce sujet."}</p></section>`
       : sujet.lignes ? problemes.map(p =>
@@ -3177,13 +3295,15 @@
         <h3>Raisonnement et décision</h3><p>${fmt(sujet.hypothese.attendu)}</p>${ulf(sujet.hypothese.mecanisme || [])}
         ${sujet.options.filter(o => o.correct).map(o => `<p>${fmt(o.texte)} ${fmt(o.pourquoi)}</p>`).join("")}${ulf(sujet.synthese)}
         <p class="small">${statut(sujet.statut)} ${esc(sujet.note)} ${sources(sujet.sources)}</p>${critere("cas", sujet.notion)}</section>`;
-    const listeMeds = meds.map(([id, nom]) => D.DRUGS[id]
-      ? `<button class="chip" data-a="med-open" data-id="${id}">${esc(nom)}</button>`
-      : `<span class="small">${esc(nom)} · fiche à compléter</span>`).join("");
     return `<section class="card stack"><h2>Ta copie</h2><p class="small">Temps utilisé · ${dureeEpreuve(copie.fin - copie.debut)}</p><p class="copie-texte">${esc(copie.texte) || "Aucune réponse rédigée."}</p></section>
+      <section class="card stack"><h2>Ma note sur 20</h2>
+      <p class="small">Après la relecture, saisis ta propre note ou celle que tu as reçue.</p>
+      <form class="row" data-form="epreuve-note"><input class="grow" name="note" type="number" min="0" max="20" step="0.1" inputmode="decimal" aria-label="Ma note sur 20" value="${esc(copie.note ?? "")}" required>
+      <button type="submit" class="btn ghost">Enregistrer la note</button></form>
+      ${Number.isFinite(copie.note) ? `<p class="small" role="status">Note enregistrée · ${noteLocale.format(copie.note)}/20</p>` : ""}</section>
       <h2>Correction et relecture</h2>${sujet.enonce ? "" : '<p class="muted">Compare ta réponse aux points attendus. Les points à retravailler alimentent la liste « À revoir ».</p>'}${correction}
       ${encartProduits(sujet.produits)}
-      ${meds.length ? `<section class="card stack"><h2>Médicaments à réviser</h2><div class="wrap">${listeMeds}</div></section>` : ""}`;
+      ${liensMedsSujet(sujet.id)}`;
   }
 
   function boutonAnnulation(active) {
@@ -3294,8 +3414,13 @@
       }
       render(true);
     },
+    "cours-examens": (d) => {
+      aller("examens");
+      const linked = examensDuCours(d.id).length > 0;
+      A["epreuve-mode"]({ mode: linked ? "ed" : "annales", fiche: linked ? d.id : null });
+    },
     "epreuve-mode": (d) => {
-      Object.assign(S.epreuve, { mode: d.mode, liste: true, choix: null, copie: null, nouveau: null }); render(true);
+      Object.assign(S.epreuve, { mode: d.mode, fiche: d.fiche || null, liste: true, choix: null, copie: null, nouveau: null }); render(true);
     },
     "epreuve-annuler": () => {
       const active = simulations().active;
@@ -3394,7 +3519,7 @@
       aller(d.t);
       if (d.t !== "fiches") S.ficheCours = null;
       if (d.t === "ordonnances") { S.cr = null; S.dose = null; }
-      if (d.t !== "medicaments") { S.cls = null; S.hl = null; S.complement = null; }
+      if (d.t !== "medicaments") { S.medExercice = null; S.cls = null; S.hl = null; S.complement = null; }
       if (d.t === "examens") Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null });
       render(true);
     },
@@ -3488,13 +3613,18 @@
       store.attempts.push({ kind: "cas", id: k.id, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); k.saved = true; k.err = ""; render();
     },
+    "med-vue": (d) => { S.medsVue = d.v; render(true); },
+    "med-exercice": (d) => {
+      if (!medsExercices.catalog.has(d.id)) return;
+      aller("medicaments"); S.medExercice = d.id; S.cls = null; S.complement = null; render(true);
+    },
     "med-open": (d) => {
       const m = D.DRUGS[d.id];
       if (!m) return;
-      aller("medicaments"); S.cls = D.CLASSE_DE[d.id]; S.complement = S.cls ? null : d.id; S.hl = m.dci; render(true);
+      aller("medicaments"); S.medExercice = null; S.cls = D.CLASSE_DE[d.id]; S.complement = S.cls ? null : d.id; S.hl = m.dci; render(true);
     },
-    "cls-open": (d) => { aller("medicaments"); S.cls = d.id; S.hl = null; S.complement = null; render(true); },
-    "cls-close": () => { S.cls = null; S.hl = null; S.complement = null; render(true); },
+    "cls-open": (d) => { aller("medicaments"); S.medExercice = null; S.cls = d.id; S.hl = null; S.complement = null; render(true); },
+    "cls-close": () => { S.medExercice = null; S.cls = null; S.hl = null; S.complement = null; render(true); },
     "cartes-cls": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: "cls:" + d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },
     "refl-autre": () => { autreReflexe(); render(); },
     "seance-du-jour": () => { S.rev = { file: fileSeanceDuJour(), daily: true, montre: false, fait: 0 }; render(true); },
@@ -3617,6 +3747,15 @@
     else if (k === "carte-q") { S.cartes.q = v; document.getElementById("liste-cartes").innerHTML = listeCartes(); }
     else if (k === "carte-tri") { S.cartes.tri = v; document.getElementById("liste-cartes").innerHTML = listeCartes(); }
     else if (k && k.indexOf("ce-") === 0 && S.cartes.edit) S.cartes.edit[k.slice(3)] = v;
+  });
+  app.addEventListener("submit", event => {
+    if (event.target.dataset.form !== "epreuve-note") return;
+    event.preventDefault();
+    const copie = simulations().copies[S.epreuve.copie];
+    const note = event.target.elements.note.valueAsNumber;
+    if (!copie || !Number.isFinite(note) || note < 0 || note > 20) return;
+    copie.note = note;
+    save(); render();
   });
   const depuisHash = () => {
     const h = decodeURIComponent((location.hash || "").slice(1));
