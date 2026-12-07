@@ -9,7 +9,7 @@
 
   /* ---------- Sauvegarde locale ---------- */
   const KEY = "officina.v1";
-  const vide = () => ({ v: 1, cards: {}, reviews: [], attempts: [], days: {}, pecRecall: {}, simulations: { active: null, copies: {}, sujets: {} }, custom: [], edits: {}, susp: {}, maj: 0 });
+  const vide = () => ({ v: 1, cards: {}, reviews: [], attempts: [], days: {}, pecRecall: {}, simulations: { active: null, copies: {}, sujets: {} }, custom: [], edits: {}, susp: {}, exams: [], maj: 0 });
   let store = vide(), stockageOk = true;
   try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(vide(), JSON.parse(raw)); } catch (e) { stockageOk = false; }
   const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { stockageOk = false; } };
@@ -21,7 +21,7 @@
     nuage.set(JSON.parse(JSON.stringify(store))).then(() => { etatNuage = "ok"; }, () => { etatNuage = "erreur"; }).then(() => { ecrit = false; if (sale) pousser(); });
   };
   const save = () => { store.maj = Date.now(); saveLocal(); pousser(); };
-  const aDuContenu = (o) => !!(o && ((o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || Object.keys(o.pecRecall || {}).length || o.simulations?.active || Object.keys(o.simulations?.copies || {}).length || Object.keys(o.simulations?.sujets || {}).length || Object.keys(o.edits || {}).length));
+  const aDuContenu = (o) => !!(o && ((o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || (o.exams || []).length || Object.keys(o.pecRecall || {}).length || o.simulations?.active || Object.keys(o.simulations?.copies || {}).length || Object.keys(o.simulations?.sujets || {}).length || Object.keys(o.edits || {}).length));
   const brancherNuage = async () => {
     try {
       const cl = window.claude; if (!cl || !cl.use) { etatNuage = "absent"; return; }
@@ -2567,6 +2567,8 @@
       <h2 class="rtit">${esc(fiche.nom)}</h2><p>${fmt(r.t)}</p>
       <div class="wrap"><button class="chip" data-a="cls-open" data-id="${r.fiche}">Voir la fiche</button>
       <button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>` : "";
+    const jour = day();
+    const prochaine = examensTries().find(e => Math.floor(Date.parse(e.date) / 86400000) >= jour);
     const jse = joursSansExport();
     const rappelExport = jse >= 7 ? `<button class="bandeau tap" data-a="sv-exporter" style="text-align:left;width:100%">${dernierExport() ? "Dernière sauvegarde exportée il y a " + jse + " jours." : "Aucune sauvegarde exportée pour l'instant."} Touchez ici pour l'exporter dans Fichiers ou iCloud.</button>` : "";
     return `<section class="hero"><div class="grow"><h2>Séance du jour</h2>
@@ -2574,6 +2576,8 @@
       ${count ? '<button class="btn" data-a="seance-du-jour">Lancer la séance</button>' : ""}</div></section>
     ${reflexe}
     <button class="card tap" data-a="tab" data-t="examens"><span class="tile">${ic("examens")}</span><span class="grow stack"><b>S’entraîner pour une épreuve</b><span class="small">Annales et ED du PH5 · oral de 6e année</span></span>${ic("chevron")}</button>
+    ${prochaine ? `<button class="card tap" data-a="exam-calendrier">
+      <span class="grow stack"><b>${esc(prochaine.title)}</b><span class="small">${dateExamen(prochaine)}</span></span>${ic("chevron")}</button>` : ""}
     <button class="card tap" data-a="tab" data-t="progres"><span class="grow stack"><b>À revoir</b><span class="small">${reprises.length ? `${reprises.length} notion${reprises.length > 1 ? "s" : ""} à retravailler` : "Tes exercices à reprendre et ta sauvegarde"}</span></span>${ic("chevron")}</button>
     ${rappelExport}
     <section class="stack"><h3>Au programme</h3>
@@ -2670,13 +2674,29 @@
   }
 
   /* ---------- Cas ---------- */
-  function vCasListe() {
-    const th = [...new Set(D.CAS.flatMap((c) => c.domaines))];
+  function listeCasFiltres() {
     const cours = S.filtre.cours;
-    const choixCours = FICHES_COURS.filter(f => D.CAS_COURS[f.id]?.length);
     const ids = cours === "petit" ? COURS_PETIT.flatMap(id => D.CAS_COURS[id] || []) : D.CAS_COURS[cours];
     const liste = ids ? ids.map(id => D.CAS.find(c => c.id === id)).filter(Boolean)
       : D.CAS.filter(c => !S.filtre.theme || c.domaines.includes(S.filtre.theme));
+    const query = norm((S.filtre.rechercheCas || "").trim());
+    const resultats = query ? liste.filter(cas => {
+      const index = norm([cas.titre, cas.resume, cas.demande, ...cas.domaines.map(id => D.DOMAINES[id].label)].join(" "));
+      return query.split(/\s+/).every(terme => index.includes(terme));
+    }) : liste;
+    const cartes = resultats.map(cas => {
+      const essai = dernier("cas", cas.id);
+      return `<button class="card tap" data-a="cas-open" data-id="${cas.id}"><span class="tile">${ic("cas")}</span>
+        <span class="grow stack"><b>${esc(cas.titre)}</b><span class="small">${esc(cas.resume)}</span>
+        <span class="wrap"><span class="chip">${esc(cas.type)}</span>${niv(cas.niveau)}${doms(cas.domaines)}
+        ${essai ? `<span class="chip">Dernier essai ${Math.round(essai.score / essai.max * 100)} %</span>` : ""}</span></span></button>`;
+    }).join("");
+    return `<p class="small" role="status">${resultats.length ? resultats.length + " cas disponibles." : "Aucun cas ne correspond."}</p>${cartes}`;
+  }
+  function vCasListe() {
+    const th = [...new Set(D.CAS.flatMap(cas => cas.domaines))];
+    const cours = S.filtre.cours;
+    const choixCours = FICHES_COURS.filter(f => D.CAS_COURS[f.id]?.length);
     return `<header><h1>Cas de comptoir</h1><p class="muted">Lis le cours, puis mène l’entretien et choisis la conduite à tenir.</p></header>
     <div class="stack"><label for="cas-cours">Par cours</label>
       <select id="cas-cours" data-i="cas-cours">
@@ -2686,8 +2706,8 @@
       </select>
       ${cours && cours !== "petit" ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${cours}">Apprendre ce cours</button>` : ""}</div>
     ${cours ? "" : `<div class="wrap"><button class="chip" data-a="theme" data-n="" aria-pressed="${!S.filtre.theme}">Tous les thèmes</button>${th.map((t) => `<button class="chip" data-a="theme" data-n="${t}" aria-pressed="${S.filtre.theme === t}">${esc(D.DOMAINES[t].label)}</button>`).join("")}</div>`}
-    <section class="stack">${liste.map((c) => { const a = dernier("cas", c.id); return `<button class="card tap" data-a="cas-open" data-id="${c.id}"><span class="tile">${ic("cas")}</span><span class="grow stack" style="gap:4px"><span style="font-weight:600">${esc(c.titre)}</span><span class="small">${esc(c.resume)}</span><span class="wrap"><span class="chip">${esc(c.type)}</span>${niv(c.niveau)}${doms(c.domaines)}${a ? `<span class="chip">Dernier essai ${Math.round(a.score / a.max * 100)} %</span>` : ""}</span></span></button>`; }).join("")}</section>
-    <p class="small">${liste.length} cas disponibles.</p>`;
+    <label class="stack" for="cas-recherche">Rechercher un cas<input id="cas-recherche" type="search" data-i="cas-recherche" value="${esc(S.filtre.rechercheCas || "")}" placeholder="Ex. tabac, cas n°37, œil rouge"></label>
+    <section class="stack" id="cas-resultats">${listeCasFiltres()}</section>`;
   }
   const casCourant = () => D.CAS.find((c) => c.id === S.cas.id);
   function vCas() {
@@ -2992,7 +3012,7 @@
   }
 
   /* ---------- Annales, ED et oral ---------- */
-  const modesEpreuve = { annales: "Annales", ed: "ED et cas de cours", oral: "Oral de 6e année", perso: "Mes sujets" };
+  const modesEpreuve = { calendrier: "Mes examens", annales: "Annales", ed: "ED et cas de cours", oral: "Oral de 6e année", perso: "Mes sujets" };
   const corpusOral = () => D.ORDOS.filter(o => o.lignes.length >= 4);
   const simulations = () => {
     store.simulations ??= { active: null, copies: {}, sujets: {} };
@@ -3047,12 +3067,61 @@
       if (visible) render(true);
       else {
         S.epreuve.copie = null;
-        if (S.tab === "examens" && !S.epreuve.choix && !S.epreuve.nouveau) render();
+        if (S.tab === "examens" && !S.epreuve.choix && !S.epreuve.nouveau && editingExam === null) render();
       }
     } else if (visible) {
       const chrono = document.getElementById("epreuve-temps");
       if (chrono) chrono.textContent = dureeEpreuve(restant);
     }
+  }
+
+  const EXAM_FORMATS = new Map([
+    ["", "Format à confirmer"], ["annales", "Annale"], ["ed", "ED ou sujet de cours"], ["oral", "Oral de dispensation"], ["ordos", "Analyse d’ordonnance"], ["cas", "Cas de comptoir"],
+    ["qroc", "Questions courtes (QROC)"], ["courriers", "Courrier au prescripteur"],
+    ["doses", "Calcul de dose"], ["autre", "Autre ou plusieurs formats"]
+  ]);
+  const exams = () => Array.isArray(store.exams)
+    ? store.exams.filter(e => e && typeof e.id === "string" && typeof e.title === "string" && typeof e.date === "string")
+    : [];
+  const examensTries = () => exams().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  const formatDateExamen = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
+  function dateExamen(e) {
+    const date = Date.parse(e.date);
+    if (!Number.isFinite(date)) return "Date à confirmer";
+    const reste = Math.floor(date / 86400000) - day();
+    const delai = reste > 0 ? ` · J−${reste}` : reste === 0 ? " · Aujourd’hui" : "";
+    return formatDateExamen.format(date) + delai;
+  }
+  let editingExam = null;
+
+  function vCalendrierExamens() {
+    const listed = examensTries();
+    const current = listed.find(e => e.id === editingExam);
+    const form = editingExam !== null ? `<form id="exam-form" class="stack">
+      <label>Matière ou épreuve<input name="title" type="text" required maxlength="100" value="${esc(current?.title)}"></label>
+      <label>Date (si connue)<input name="date" type="date" value="${esc(current?.date)}"></label>
+      <div class="stack"><label for="exam-format">Format</label><select id="exam-format" name="format">${[...EXAM_FORMATS].map(([key, label]) => `<option value="${key}" ${key === (current?.format || "") ? "selected" : ""}>${label}</option>`).join("")}</select></div>
+      <div class="stack"><label for="exam-fiche">Fiche à réviser</label><select id="exam-fiche" name="fiche"><option value="">Choisir plus tard</option>${FICHES_COURS.map(f => `<option value="${f.id}" ${f.id === current?.fiche ? "selected" : ""}>${esc(f.title)}</option>`).join("")}</select></div>
+      <label>Chapitres prioritaires et consignes<textarea name="notes" rows="3" maxlength="500">${esc(current?.notes)}</textarea></label>
+      <div class="wrap"><button class="btn primary" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-a="exam-fermer">Annuler</button></div>
+      ${current ? `<details><summary>Retirer cette épreuve</summary><button type="button" class="btn ghost" data-a="exam-retirer">Confirmer le retrait</button></details>` : ""}
+    </form>` : "";
+    return `<section class="card stack exam-plan" aria-labelledby="exam-titre">
+      <div class="row"><h2 class="grow" id="exam-titre">Mes examens</h2>
+      ${editingExam === null ? '<button class="btn ghost" data-a="exam-ouvrir">Ajouter une épreuve</button>' : ""}</div>
+      ${form || (!listed.length ? '<p class="muted">Ajoute tes épreuves et les chapitres à travailler. Tu peux renseigner la date et le format plus tard.</p>' : "")}
+      ${listed.map(e => {
+        const practice = EXAM_FORMATS.has(e.format) && e.format && e.format !== "autre";
+        const fiche = FICHES_COURS.find(f => f.id === e.fiche);
+        return `<article class="card stack">
+          <strong>${esc(e.title)}</strong><p class="muted">${dateExamen(e)} · ${EXAM_FORMATS.get(e.format) || "Format à confirmer"}</p>
+          ${e.notes ? `<p class="exam-notes">${esc(e.notes)}</p>` : ""}
+          <div class="wrap">${fiche ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${fiche.id}">Réviser la fiche</button>` : ""}
+          ${practice ? `<button class="btn" data-a="exam-pratiquer" data-v="${e.format}">S’entraîner</button>` : ""}
+          <button class="btn ghost" data-a="exam-ouvrir" data-id="${esc(e.id)}">Modifier</button></div>
+        </article>`;
+      }).join("")}
+    </section>`;
   }
 
   function listeEpreuves() {
@@ -3074,7 +3143,7 @@
         ${boutonAnnulation(active)}</section>` : ""}
       <div class="wrap" role="group" aria-label="Type d’entraînement">${Object.entries(modesEpreuve).map(([id, libelle]) =>
         `<button class="chip" data-a="epreuve-mode" data-mode="${id}" aria-pressed="${mode === id}">${libelle}</button>`).join("")}</div>
-      ${perso ? `<p class="muted">Colle l’énoncé et les consignes d’un sujet complet. Tu peux aussi ajouter le corrigé, qui s’affichera après la remise.</p>
+      ${mode === "calendrier" ? vCalendrierExamens() : perso ? `<p class="muted">Colle l’énoncé et les consignes d’un sujet complet. Tu peux aussi ajouter le corrigé, qui s’affichera après la remise.</p>
         <button class="btn primary block" data-a="epreuve-nouveau">Ajouter un sujet</button>
         ${Object.keys(sujets).map(entree).join("")}`
         : mode === "oral" ? `<p class="muted">Prépare puis présente une ordonnance complète à voix haute. Toutes les lignes de l’ordonnance sont affichées, puis la correction donne accès aux fiches de médicaments disponibles.</p>
@@ -3201,6 +3270,30 @@
 
   /* ---------- Actions ---------- */
   const A = {
+    "exam-calendrier": () => { aller("examens"); A["epreuve-mode"]({ mode: "calendrier" }); },
+    "exam-ouvrir": (d) => { editingExam = d.id || ""; render(); app.querySelector("#exam-form [name=title]")?.focus(); },
+    "exam-fermer": () => { editingExam = null; render(); app.querySelector("[data-a=exam-ouvrir]")?.focus(); },
+    "exam-retirer": () => {
+      store.exams = exams().filter(e => e.id !== editingExam);
+      save();
+      A["exam-fermer"]();
+    },
+    "exam-pratiquer": (d) => {
+      if (!EXAM_FORMATS.has(d.v) || !d.v || d.v === "autre") return;
+      if (["oral", "annales", "ed"].includes(d.v)) {
+        A["epreuve-mode"]({ mode: d.v });
+        app.querySelector(`[data-a="epreuve-mode"][data-mode="${d.v}"]`)?.focus();
+        return;
+      }
+      if (d.v === "cas") {
+        S.cas = null;
+        aller("cas");
+      } else {
+        S.ordo = null; S.cr = null; S.dose = null; S.ordoVue = d.v;
+        aller("ordonnances");
+      }
+      render(true);
+    },
     "epreuve-mode": (d) => {
       Object.assign(S.epreuve, { mode: d.mode, liste: true, choix: null, copie: null, nouveau: null }); render(true);
     },
@@ -3310,6 +3403,7 @@
       S.cas = null;
       S.filtre.theme = null;
       S.filtre.cours = d.id;
+      S.filtre.rechercheCas = "";
       render(true);
     },
     "cas-apprendre": (d) => {
@@ -3457,21 +3551,52 @@
     },
     "sv-exporter": () => { exporter(); },
     "sv-reset": () => { S.outil = { mode: "reset" }; render(); },
-    "sv-reset-ok": () => { store = vide(); save(); S.outil = { msg: "Progression effacée." }; render(); },
+    "sv-reset-ok": () => { store = { ...vide(), exams: exams() }; save(); S.outil = { msg: "Progression effacée." }; render(); },
     "sv-annuler": () => { S.outil = null; render(); }
   };
   app.addEventListener("click", (e) => { const el = e.target.closest("[data-a]"); if (el && A[el.dataset.a]) A[el.dataset.a](el.dataset, el); });
+  app.addEventListener("submit", (event) => {
+    if (event.target.id !== "exam-form") return;
+    event.preventDefault();
+    const fields = new FormData(event.target);
+    const title = fields.get("title").trim();
+    if (!title) {
+      const input = event.target.elements.title;
+      input.setCustomValidity("Indique le nom de l’épreuve.");
+      input.reportValidity();
+      return;
+    }
+    const all = exams();
+    const index = all.findIndex(e => e.id === editingExam);
+    const entry = {
+      id: index < 0 ? Date.now().toString(36) + Math.random().toString(36).slice(2) : all[index].id,
+      title, date: fields.get("date"), format: fields.get("format"), fiche: fields.get("fiche"), notes: fields.get("notes").trim()
+    };
+    if (index < 0) all.push(entry);
+    else all[index] = entry;
+    store.exams = all;
+    save();
+    A["exam-fermer"]();
+  });
   app.addEventListener("change", (e) => {
     if (e.target.id !== "sv-fichier" || !e.target.files || !e.target.files[0]) return;
     e.target.files[0].text().then((t) => { try { restaurerTexte(t); S.outil = { msg: "Progression restaurée depuis le fichier." }; } catch (er) { S.outil = { err: "", msg: "Ce fichier n'est pas une sauvegarde Officina valide." }; } render(); });
   });
   app.addEventListener("input", (e) => {
+    if (e.target.closest?.("#exam-form")) {
+      if (e.target.name === "title") e.target.setCustomValidity("");
+      return;
+    }
     const k = e.target.dataset.i, v = e.target.value;
     if (k === "draft-note") S.ordo.draft.note = v;
     else if (k === "cas-hyp") S.cas.hyp = v;
     else if (k === "cr-txt") S.cr.txt = v;
     else if (k === "dose-val") S.dose.val = v;
     else if (k === "sv-in") S.outil.txt = v;
+    else if (k === "cas-recherche") {
+      S.filtre.rechercheCas = v;
+      document.getElementById("cas-resultats").innerHTML = listeCasFiltres();
+    }
     else if (k === "cas-cours") {
       S.filtre.theme = null;
       S.filtre.cours = v;

@@ -82,6 +82,11 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
 
 .btn { background: var(--surface); border: 1px solid var(--ink-3); border-radius: 11px; padding: 10px 16px; font-weight: 600; font-size: 15px; min-height: 44px; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.exam-plan label { display: grid; gap: 4px; }
+.exam-plan input[type="date"], .exam-plan select { width: 100%; min-width: 0; min-height: 44px; font: inherit; color: var(--ink); border: 1px solid var(--ink-3); border-radius: 10px; padding: 9px 11px; background: var(--surface); }
+.exam-plan textarea { resize: vertical; }
+.exam-plan article { overflow-wrap: anywhere; }
+.exam-notes { white-space: pre-wrap; }
 .btn.block { width: 100%; }
 .btn.ghost { border-color: var(--line); font-weight: 500; }
 .back { background: none; border: 0; padding: 6px 8px 6px 0; color: var(--ink-2); font-size: 14px; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; }
