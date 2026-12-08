@@ -85,21 +85,25 @@ const path = require("node:path");
     assert.equal(await notes.locator('.note-essai small').count(), 2);
 
     await click("tab", '[data-t="medicaments"]');
-    await click("med-vue", '[data-v="exercices"]');
-    await page.locator("#med-support").selectOption("Greffe hépatique — CM Boulin");
-    assert.equal(await page.locator('#liste-meds [data-a="med-exercice"]').count(), 5);
+    assert.equal(await page.locator("#med-support").count(), 0);
     await page.locator("#recherche").fill("Cellcept");
     await click("med-exercice", '[data-id="mycophenolate mofetil"]');
-    assert(await page.getByRole("heading", { name: "Dans tes supports" }).isVisible());
-    assert.match(await page.locator("main").textContent(), /Greffe hépatique/);
+    assert(await page.getByRole("heading", { name: "À retenir au comptoir" }).isVisible());
+    assert.match(await page.locator("main").textContent(), /Prévention du rejet/);
+    assert(await page.getByRole("link", { name: "Source officielle" }).isVisible());
+    assert.equal(await page.getByRole("heading", { name: "Dans tes supports" }).count(), 0);
     await click("cls-close");
-    await page.locator("#med-support").selectOption("");
+
+    await page.locator("#recherche").fill("Acénocoumarol");
+    await click("med-exercice", '[data-id="acenocoumarol"]');
+    assert(await page.getByText(/Repères de classe/).first().isVisible());
+    await click("cls-close");
 
     await page.locator("#recherche").fill("Créon");
     await click("med-exercice", '[data-id="pancreatine"]');
     assert(await page.getByRole("heading", { name: "Pancréatine", exact: true }).isVisible());
     assert(await page.getByRole("link", { name: "RCP et notice" }).isVisible());
-    assert(await page.getByRole("button", { name: "Ouvrir l’ordonnance" }).count());
+    assert.match(await page.locator("main").textContent(), /Substitution enzymatique/);
 
     await click("tab", '[data-t="fiches"]');
     await click("fiche-ouvrir", '[data-id="menopause"]');
