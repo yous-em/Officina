@@ -2943,46 +2943,59 @@
   }
   const medsParDrug = new Map([...medsExercices.catalog.values()].filter(item => item.drug).map(item => [item.drug, item]));
   const repertoireMedicaments = [...new Set([...medsExercices.entries, ...medsParDrug.values()])].sort((a, b) => a.name.localeCompare(b.name, "fr"));
-  function repertoireIndividuel(q) {
-    const found = repertoireMedicaments.filter(item => {
-      const terms = [item.name, ...item.names, ...(IDENTITES_MEDICAMENTS[item.key] || []).map(row => row[1])];
-      return terms.some(name => norm(name).includes(q));
-    });
-    if (!found.length) return "";
-    return `<section class="stack"><h2>Fiches individuelles (${found.length})</h2>
-      ${found.map(item => {
-        const med = D.DRUGS[item.drug];
-        const description = med?.classe || FICHES_INDIVIDUELLES[item.key]?.classe || FI[item.classe]?.nom;
-        const hasClinical = med || noticesExercices[item.key] || FICHES_INDIVIDUELLES[item.key] || item.product;
-        const status = hasClinical ? "" : item.classe ? "Repères de classe" : "Fiche clinique à compléter";
-        return `<button class="card tap" data-a="med-exercice" data-id="${esc(item.key)}">
-          <span class="grow stack"><b>${esc(item.name)}</b>${description || status ? `<span class="small">${[description, status].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</span>${ic("chevron")}
-        </button>`;
-      }).join("")}</section>`;
+  const classeParMedicament = new Map(repertoireMedicaments
+    .filter(item => item.classe && FI[item.classe]).map(item => [item.key, item.classe]));
+  for (const [id, spe, nom, , meca] of NOUVELLES_CLASSES_MEDICAMENTS) {
+    FI[id] = { id, spe, nom, meca, mols: [], drugs: [], nouvelle: true };
   }
-  function repereMedicament(item, individual) {
-    const f = FI[item.classe];
-    if (!f) return "";
-    const reference = norm(item.name);
-    const doses = f.poso.filter(([name]) => norm(name) === reference || norm(name) === reference + " lp");
-    const exact = list => (list || []).filter(([names]) => names.split(/,| et /).some(name => norm(name.trim().split(" (")[0]) === reference));
-    const repere = [
-      ["Indications propres à la molécule", specs(exact(f.indS))],
-      ["Posologies de la molécule", doses.length ? tabPoso({ poso: doses }) : ""],
-      ["Administration", specs(exact(f.admS))],
-      ["Contre-indications spécifiques", specs(exact(f.ciS))],
-      ["Interactions spécifiques", specs(exact(f.interS))],
-      ["Effets indésirables spécifiques", specs(exact(f.eiS))],
-      ["Surveillance spécifique", specs(exact(f.survS))],
-    ].filter(([, content]) => content);
-    return `${!individual ? repere.map(([title, content]) => `<section class="card stack"><h2>${title}</h2>${content}</section>`).join("") : ""}
-      <details class="card stack" ${!individual ? "open" : ""}><summary>Repères de classe · ${esc(f.nom)}</summary>
-        <div class="stack">${!individual ? [["Mécanisme", f.meca], ["Principales indications de la classe", f.ind],
-          ["Vigilance de classe", f.ci], ["Interactions de classe", f.inter.map(([, avec, conseil]) => avec + " · " + conseil)],
-          ["Effets indésirables de classe", f.ei], ["Conseils de classe", f.refl]].filter(([, points]) => points.length)
-          .map(([title, points]) => `<section><h3>${title}</h3>${ulf(points)}</section>`).join("") : ""}
-        <button class="btn ghost" data-a="cls-open" data-id="${esc(f.id)}">Voir la fiche de classe</button>
-        ${f.sources?.length ? `<p class="small">${sources(f.sources)}</p>` : ""}</div></details>`;
+  for (const [id, keys] of [...Object.entries(RATTACHEMENTS_MEDICAMENTS),
+    ...NOUVELLES_CLASSES_MEDICAMENTS.map(([id, , , keys]) => [id, keys])]) {
+    for (const key of keys) classeParMedicament.set(key, id);
+  }
+  const membresParClasse = new Map();
+  for (const item of repertoireMedicaments) {
+    const id = classeParMedicament.get(item.key);
+    if (!membresParClasse.has(id)) membresParClasse.set(id, []);
+    membresParClasse.get(id).push(item);
+  }
+  const specialitesCourtes = item => [...new Set([...(item.names || [])])]
+    .filter(name => norm(name) !== norm(item.name) && !/\d|\+|dci|generiques/i.test(name)).slice(0, 5);
+  for (const [id, membres] of membresParClasse) {
+    const f = FI[id];
+    if (!f) continue;
+    const listed = new Set(molsDe(f).map(([name]) => norm(name)));
+    const extras = membres.filter(item => !listed.has(norm(item.name)))
+      .map(item => [item.name, specialitesCourtes(item).join(", ")]);
+    FI[id] = { ...f, mols: [...f.mols, ...(extras.length && f.mols.some(row => row.length === 1) ? [["Autres molécules et associations"]] : []), ...extras],
+      drugs: [...new Set([...f.drugs, ...membres.map(item => item.drug).filter(Boolean)])] };
+  }
+  const classesRecherche = Object.values(FI).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  const corrigesParOrdonnance = new Map(ENTRAINEMENT.groupes.ed.flatMap(([label, ids]) => ids.map(id => [id, label])));
+  const correctionsParClasse = new Map();
+  for (const item of repertoireMedicaments) {
+    const id = classeParMedicament.get(item.key);
+    for (const { subject, lines } of item.uses.values()) {
+      if (!corrigesParOrdonnance.has(subject.id) || !lines.length) continue;
+      for (const p of subject.problemes || []) {
+        if (!p.conduite || !["verifie", "partiel"].includes(p.statut) || !lines.some(l => (p.cle || p.lignes).includes(l.id))) continue;
+        if (!correctionsParClasse.has(id)) correctionsParClasse.set(id, new Map());
+        correctionsParClasse.get(id).set(subject.id + ":" + p.id, { p, subject });
+      }
+    }
+  }
+  function rappelsCorrections(f) {
+    const notes = REMARQUES_CLASSES_MEDICAMENTS[f.id] || [];
+    const cas = [...(correctionsParClasse.get(f.id)?.values() || [])]
+      .sort((a, b) => (a.p.priorite || 3) - (b.p.priorite || 3) || Number(b.p.statut === "verifie") - Number(a.p.statut === "verifie"));
+    if (!notes.length && !cas.length) return "";
+    return `<section class="fsec stack"><h2>À retenir en analyse d’ordonnance</h2>
+      ${notes.map(([source, title, conseil, url]) => `<article class="card stack"><h3>${esc(title)}</h3><p>${fmt(conseil)}</p>
+        <p class="small">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(source)}</a>` : esc(source)}</p></article>`).join("")}
+      ${cas.length ? `<details class="card stack"><summary>${cas.length} remarque${cas.length === 1 ? "" : "s"} issue${cas.length === 1 ? "" : "s"} des corrections d’ED</summary>
+        ${cas.map(({p, subject}) => `<article class="stack"><h3><mark>${esc(p.titre)}</mark></h3>${p.mecanisme?.length ? ulf(p.mecanisme) : ""}
+          <p><strong>Conduite dans ce cas</strong> · ${fmt(p.conduite)}</p>
+          <p class="small">${esc(corrigesParOrdonnance.get(subject.id))} · ${statut(p.statut)} ${sources(p.sources || [])}</p></article>`).join("")}
+        </details>` : ""}</section>`;
   }
   function presentationsMedicament(item, openFirst) {
     const rows = IDENTITES_MEDICAMENTS[item.key] || [];
@@ -3004,58 +3017,81 @@
     return renderRows.length ? `<section class="stack"><h2>Exemples de présentations et sources</h2>${renderRows.join("")}
       <p class="small">Base de données publique des médicaments, édition du 30 novembre 2026.</p></section>` : "";
   }
-  function vMedExercice(item) {
-    const med = D.DRUGS[item.drug], notice = noticesExercices[item.key];
-    const ficheIndividuelle = FICHES_INDIVIDUELLES[item.key];
-    const individual = Boolean(med || notice || ficheIndividuelle || item.product);
-    return `<header>${retour("cls-close", "Médicaments")}<h1>${esc(item.name)}</h1>
-      ${med?.classe || ficheIndividuelle?.classe ? `<p class="muted">${esc(med?.classe || ficheIndividuelle.classe)}</p>` : ""}</header>
-      ${med?.complet ? ficheComplete(item.drug) : med ? fiche(item.drug) : ""}
-      ${item.product ? encartProduits([item.product]) : ""}
-      ${ficheIndividuelle ? `<section class="card stack"><h2>À retenir au comptoir</h2>
-        ${dlf(ficheIndividuelle.points)}<p><a href="${esc(ficheIndividuelle.url)}" target="_blank" rel="noopener">Source officielle</a></p></section>` : ""}
-      ${notice ? `<section class="card stack"><h2>${esc(notice.brand)}</h2>${dlf(notice.points)}
-        <p><a href="${esc(notice.url)}" target="_blank" rel="noopener">RCP et notice</a></p></section>` : ""}
-      ${!individual ? `<p class="small">${item.classe ? "Repères de classe disponibles. Le contenu propre à cette molécule reste à vérifier dans son RCP." : "Fiche clinique à compléter. Les présentations identifiées sont détaillées ci-dessous quand elles sont disponibles."}</p>` : ""}
-      ${repereMedicament(item, individual)}
-      ${presentationsMedicament(item, !individual && !item.classe)}`;
+  function ficheClasseAjoutee(f) {
+    const rubriques = [
+      ["Indications", /^indication/i],
+      ["Posologies et administration", /^posologie|^administration/i],
+      ["Contre-indications et interactions", /^contre-indication|^interaction/i],
+      ["Effets indésirables et surveillance", /^effet|^surveillance|^vigilance/i],
+      ["Conseils de délivrance", /^conseil|^au comptoir|^délivrance/i],
+    ];
+    const membres = membresParClasse.get(f.id) || [];
+    const points = membres.flatMap(item => {
+      const fiche = FICHES_INDIVIDUELLES[item.key] || noticesExercices[item.key];
+      return (fiche?.points || []).map(([label, point]) => [item.name, label, point]);
+    });
+    return `<section class="fsec mols0"><h2>Molécules de la classe</h2>${tabMols(f)}</section>
+      ${f.meca ? `<section class="fsec"><h2>Mécanisme</h2><p>${fmt(f.meca)}</p></section>` : ""}
+      ${rubriques.map(([titre, pattern]) => {
+        const lignes = points.filter(([, label]) => pattern.test(label)).map(([nom, , point]) => [nom, point]);
+        return lignes.length ? `<section class="fsec"><h2>${titre}</h2>${specs(lignes)}</section>` : "";
+      }).join("")}`;
+  }
+  function detailsMolecules(f) {
+    const membres = membresParClasse.get(f.id) || [];
+    if (!membres.length) return "";
+    return `<section class="fsec stack"><h2>Points propres aux molécules</h2>
+      ${membres.map(item => {
+        const med = D.DRUGS[item.drug], notice = noticesExercices[item.key], summary = FICHES_INDIVIDUELLES[item.key];
+        const presentations = presentationsMedicament(item, false);
+        if (!med && !notice && !summary && !item.product && !presentations) return "";
+        return `<details class="card stack" ${S.hl === item.name ? "open" : ""}><summary>${esc(item.name)}</summary>
+          <div class="stack">${med ? fiche(item.drug) : ""}
+          ${item.product ? encartProduits([item.product]) : ""}
+          ${[summary, notice].filter(Boolean).map(data => `<section class="stack">${data.brand ? `<h3>${esc(data.brand)}</h3>` : ""}
+            ${f.nouvelle ? "" : dlf(data.points)}<p><a href="${esc(data.url)}" target="_blank" rel="noopener">RCP ou notice</a></p></section>`).join("")}
+          ${presentations}</div></details>`;
+      }).join("")}</section>`;
   }
   const medsFiltres = () => {
     const q = norm(S.q.trim());
-    return D.FICHES.map((f) => {
-      if (!q) return { f, hits: [] };
-      const hits = molsDe(f).filter((x) => norm(x[0] + " " + x[1]).includes(q)).map((x) => x[0] + " (" + x[1].split(/[;,(]/)[0].trim() + ")");
-      return hits.length || norm(f.nom + " " + f.sous).includes(q) ? { f, hits } : null;
-    }).filter(Boolean);
+    return classesRecherche.flatMap(f => {
+      if (!q) return [{ f, hits: [] }];
+      const hits = new Set(molsDe(f).filter(([name, brands]) => norm(name + " " + brands).includes(q)).map(([name]) => name));
+      for (const item of membresParClasse.get(f.id) || []) {
+        const terms = [item.name, ...item.names, ...(IDENTITES_MEDICAMENTS[item.key] || []).map(row => row[1])];
+        if (terms.some(term => norm(term).includes(q))) hits.add(item.name);
+      }
+      return hits.size || norm(f.nom + " " + (f.sous || "")).includes(q) ? [{ f, hits: [...hits] }] : [];
+    });
   };
-  const carteFiche = ({ f, hits }) => { const ms = molsDe(f); return `<button class="card tap" data-a="cls-open" data-id="${f.id}"><span class="grow"><span style="font-weight:600;display:block">${esc(f.nom)}</span><span class="small">${esc(hits.length ? hits.slice(0, 3).join(" · ") : ms.slice(0, 4).map((x) => x[0]).join(", ") + (ms.length > 4 ? "…" : ""))}</span></span><span class="nmol">${ms.length}</span></button>`; };
+  const carteFiche = ({ f, hits }) => {
+    const ms = molsDe(f);
+    return `<button class="card tap" data-a="cls-open" data-id="${f.id}"${hits.length ? ` data-med="${esc(hits[0])}"` : ""}>
+      <span class="grow stack"><b>${esc(f.nom)}</b><span class="small">${esc(hits.length ? hits.slice(0, 3).join(" · ") : ms.slice(0, 4).map(x => x[0]).join(", ") + (ms.length > 4 ? "…" : ""))}</span></span>
+      <span class="nmol">${ms.length}</span></button>`;
+  };
   const medsListe = () => {
-    const q = norm(S.q.trim());
-    const fiches = S.medsVue === "classes" && !q ? "" : repertoireIndividuel(q);
-    const l = S.medsVue === "classes" || q ? medsFiltres() : [];
-    if (!fiches && !l.length) return `<p class="muted">Aucune fiche ne correspond à la recherche.</p>`;
-    return fiches + D.SPE.map(([s, nom]) => {
-      const r = l.filter((x) => x.f.spe === s);
+    const classes = medsFiltres();
+    if (!classes.length) return `<p class="muted">Aucune fiche ne correspond à la recherche.</p>`;
+    return D.SPE.map(([s, nom]) => {
+      const r = classes.filter(({f}) => f.spe === s);
       return r.length ? `<section class="stack"><h2>${esc(nom)}</h2>${r.map(carteFiche).join("")}</section>` : "";
     }).join("");
   };
   const retour = (a, t) => `<button class="back" data-a="${a}">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${esc(t)}</button>`;
   const entrainement = (ids) => D.ORDOS.filter((o) => o.lignes.some((l) => ids.includes(l.drug))).map((o) => `<button class="chip" data-a="ordo-open" data-id="${o.id}">Ordonnance : ${esc(o.titre)}</button>`).concat(D.CAS.filter((c) => c.drugs.some((d) => ids.includes(d))).map((c) => `<button class="chip" data-a="cas-open" data-id="${c.id}">Cas : ${esc(c.titre)}</button>`));
   function vMeds() {
-    if (S.medExercice) return vMedExercice(medsExercices.catalog.get(S.medExercice));
     if (S.cls) {
       const f = FI[S.cls], ou = entrainement(f.drugs), nc = toutesCartes().filter((x) => f.drugs.includes(x.drug)).length;
       const spe = (D.SPE.find((x) => x[0] === f.spe) || [0, ""])[1];
       return `<div>${retour("cls-close", "Médicaments")}<h1>${esc(f.nom)}</h1><p class="muted">${esc(spe)}${f.sous ? " · " + esc(f.sous) : ""}</p></div>
       ${nc ? `<button class="btn block" data-a="cartes-cls" data-id="${f.id}">${ic("cartes").replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} Cartes liées (${nc})</button>` : ""}
       
-      ${ficheClasse(f)}${ou.length ? `<section class="stack"><h3>Pour s'entraîner</h3><div class="wrap">${ou.join("")}</div></section>` : ""}`;
+      ${f.nouvelle ? ficheClasseAjoutee(f) : ficheClasse(f)}
+      ${rappelsCorrections(f)}${detailsMolecules(f)}${ou.length ? `<section class="stack"><h3>Pour s'entraîner</h3><div class="wrap">${ou.join("")}</div></section>` : ""}`;
     }
     return `<header><h1>Médicaments</h1></header>
-    <div class="wrap" role="group" aria-label="Liste des médicaments">
-      <button class="chip" data-a="med-vue" data-v="individuels" aria-pressed="${S.medsVue !== "classes"}">Fiches individuelles</button>
-      <button class="chip" data-a="med-vue" data-v="classes" aria-pressed="${S.medsVue === "classes"}">Par classe</button>
-    </div>
     <input type="search" id="recherche" data-i="med-q" placeholder="Classe, molécule ou nom commercial (Prolia, Triatec…)" value="${esc(S.q)}" aria-label="Rechercher une classe, une molécule ou un nom commercial">
     <div class="stack" id="liste-meds">${medsListe()}</div>`;
   }
@@ -3640,7 +3676,7 @@
       aller(d.t);
       if (d.t !== "fiches") S.ficheCours = null;
       if (d.t === "ordonnances") { S.cr = null; S.dose = null; }
-      if (d.t !== "medicaments") { S.medExercice = null; S.cls = null; S.hl = null; }
+      if (d.t !== "medicaments") { S.cls = null; S.hl = null; }
       if (d.t === "examens") Object.assign(S.epreuve, { liste: false, choix: null, copie: null, nouveau: null, confirme: false, annulation: null });
       render(true);
     },
@@ -3734,17 +3770,19 @@
       store.attempts.push({ kind: "cas", id: k.id, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); k.saved = true; k.err = ""; render();
     },
-    "med-vue": (d) => { S.medsVue = d.v; render(true); },
     "med-exercice": (d) => {
-      if (!medsExercices.catalog.has(d.id)) return;
-      aller("medicaments"); S.medExercice = d.id; S.cls = null; render(true);
+      const item = medsExercices.catalog.get(d.id);
+      if (item) A["cls-open"]({ id: classeParMedicament.get(item.key), med: item.name });
     },
     "med-open": (d) => {
       const item = medsParDrug.get(d.id);
       if (item) A["med-exercice"]({ id: item.key });
     },
-    "cls-open": (d) => { aller("medicaments"); S.medExercice = null; S.cls = d.id; S.hl = null; render(true); },
-    "cls-close": () => { S.medExercice = null; S.cls = null; S.hl = null; render(true); },
+    "cls-open": (d) => {
+      if (!FI[d.id]) return;
+      aller("medicaments"); S.cls = d.id; S.hl = d.med || null; render(true);
+    },
+    "cls-close": () => { S.cls = null; S.hl = null; render(true); },
     "cartes-cls": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: "cls:" + d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },
     "refl-autre": () => { autreReflexe(); render(); },
     "seance-du-jour": () => { S.rev = { file: fileSeanceDuJour(), daily: true, montre: false, fait: 0 }; render(true); },

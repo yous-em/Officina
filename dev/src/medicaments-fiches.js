@@ -184,6 +184,41 @@ const FICHES_INDIVIDUELLES = Object.fromEntries([
     ["Posologie", "Jambes lourdes : une gélule matin et soir chez l’adulte. Crise hémorroïdaire : 3 à 4 gélules par jour pendant sept jours, réparties avec les repas."],
     ["Contre-indications et conseils", "Hyperthyroïdie et IMAO en raison de l’heptaminol. Orienter en cas de symptômes persistants ou de saignement inexpliqué."],
   ]],
+  ["finerenone", "Antagoniste non stéroïdien du récepteur minéralocorticoïde", "https://www.ema.europa.eu/en/medicines/human/EPAR/kerendia", [
+    ["Indications", "Chez l’adulte, maladie rénale chronique avec albuminurie associée au diabète de type 2. Le RCP européen inclut aussi l’insuffisance cardiaque chronique avec **FEVG ≥ 40 %**."],
+    ["Posologie et surveillance", "Une prise par jour. La dose dépend de l’indication, du **DFG et de la kaliémie**. Vérifier ces paramètres à l’initiation et au suivi."],
+    ["Vigilance", "Rechercher une hyperkaliémie, la maladie d’Addison et les inhibiteurs puissants du CYP3A4."],
+  ]],
+  ["ivabradine", "Inhibiteur du courant If", "https://www.ema.europa.eu/en/medicines/human/EPAR/procoralan", [
+    ["Indications", "Certains angors stables et certaines insuffisances cardiaques chroniques. Vérifier le **rythme sinusal** et le seuil de fréquence propre à l’indication."],
+    ["Posologie", "Habituellement 5 mg deux fois par jour au repas à l’initiation chez l’adulte. Selon l’âge et la fréquence, le RCP prévoit d’autres schémas."],
+    ["Vigilance", "Rechercher les bradycardisants associés et les interactions CYP3A4. Réévaluer en cas de bradycardie symptomatique."],
+  ]],
+  ["alirocumab", "Anticorps anti-PCSK9", "https://www.ema.europa.eu/en/documents/product-information/praluent-epar-product-information_en.pdf", [
+    ["Indications", "Réduction du LDL dans certaines hypercholestérolémies et du risque cardiovasculaire dans l’athérosclérose établie, selon l’indication."],
+    ["Posologie", "Selon la décision médicale et le dosage choisi : 75 ou 150 mg toutes les deux semaines, ou 300 mg toutes les quatre semaines, par voie sous-cutanée."],
+    ["Délivrance", "Vérifier **dose, intervalle**, dispositif d’injection et conservation selon la notice."],
+  ]],
+  ["evolocumab", "Anticorps anti-PCSK9", "https://www.ema.europa.eu/fr/documents/product-information/repatha-epar-product-information_fr.pdf", [
+    ["Indications", "Certaines hypercholestérolémies et maladies cardiovasculaires athéroscléreuses."],
+    ["Posologie", "Dans l’hypercholestérolémie primaire, 140 mg toutes les deux semaines ou 420 mg chaque mois, en sous-cutané. Le schéma de la forme familiale homozygote est distinct."],
+    ["Délivrance", "Vérifier **indication, dispositif et intervalle** et expliquer la conservation."],
+  ]],
+  ["inclisiran", "ARN interférent réduisant la synthèse de PCSK9", "https://www.ema.europa.eu/fr/documents/product-information/leqvio-epar-product-information_fr.pdf", [
+    ["Indications", "Hypercholestérolémie primaire ou dyslipidémie mixte chez l’adulte selon le RCP. L’indication pédiatrique concerne l’hypercholestérolémie familiale hétérozygote à partir de 12 ans."],
+    ["Posologie", "**284 mg sous-cutanés**, puis deuxième dose à trois mois, puis tous les six mois. Administration par un professionnel de santé."],
+    ["Conseils", "Vérifier le calendrier et la conduite prévue par le RCP en cas de retard."],
+  ]],
+  ["acide bempedoique", "Inhibiteur de l’ATP-citrate lyase", "https://www.ema.europa.eu/en/medicines/human/EPAR/nilemdo", [
+    ["Indications", "Certaines hypercholestérolémies et dyslipidémies mixtes de l’adulte, ou réduction du risque cardiovasculaire dans les populations prévues par le RCP."],
+    ["Posologie", "Une prise orale quotidienne. Vérifier le schéma associé aux autres hypolipémiants."],
+    ["Vigilance", "Vérifier les interactions avec les statines, en particulier la simvastatine. Surveiller **hyperuricémie et goutte**."],
+  ]],
+  ["icosapent ethyl", "Dérivé purifié de l’acide eicosapentaénoïque", "https://www.ema.europa.eu/en/medicines/human/EPAR/vazkepa", [
+    ["Indications", "En complément d’une statine chez certains adultes à risque cardiovasculaire avec des triglycérides élevés."],
+    ["Posologie", "Vazkepa : deux capsules de 998 mg deux fois par jour, pendant ou après un repas."],
+    ["Vigilance", "Rechercher **risque de saignement et fibrillation atriale**. Vérifier l’allergie au soja."],
+  ]],
 ].map(([key, classe, source, points]) => [key, {
   classe,
   url: /^\d+$/.test(source) ? `https://base-donnees-publique.medicaments.gouv.fr/medicament/${source}/extrait` : source,

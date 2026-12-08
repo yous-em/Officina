@@ -44,6 +44,7 @@ ${strip(r("entrainement.js"))}
 ${r("medicaments-cours.js")}
 ${r("medicaments-identites.js")}
 ${r("medicaments-fiches.js")}
+${r("medicaments-classes.js")}
 ${strip(r("medicaments-exercices.js"))}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>

@@ -87,22 +87,32 @@ const path = require("node:path");
     await click("tab", '[data-t="medicaments"]');
     assert.equal(await page.locator("#med-support").count(), 0);
     await page.locator("#recherche").fill("Cellcept");
-    await click("med-exercice", '[data-id="mycophenolate mofetil"]');
-    assert(await page.getByRole("heading", { name: "À retenir au comptoir" }).isVisible());
+    await click("cls-open", '[data-id="antipurines"]');
+    assert(await page.getByRole("heading", { name: /Immunosuppresseurs inhibiteurs de la synthèse des purines/ }).isVisible());
     assert.match(await page.locator("main").textContent(), /Prévention du rejet/);
-    assert(await page.getByRole("link", { name: "Source officielle" }).isVisible());
-    assert.equal(await page.getByRole("heading", { name: "Dans tes supports" }).count(), 0);
     await click("cls-close");
 
     await page.locator("#recherche").fill("Acénocoumarol");
-    await click("med-exercice", '[data-id="acenocoumarol"]');
-    assert(await page.getByText(/Repères de classe/).first().isVisible());
+    await click("cls-open", '[data-id="avk"]');
+    assert(await page.getByRole("heading", { name: "Antivitamines K (AVK)" }).isVisible());
+    assert(await page.getByRole("heading", { name: "Mécanisme", exact: true }).isVisible());
+    await click("cls-close");
+
+    await page.locator("#recherche").fill("Janumet");
+    await click("cls-open", '[data-id="antidiabetiques-assoc"]');
+    assert(await page.getByRole("heading", { name: "À retenir en analyse d’ordonnance" }).isVisible());
+    assert(await page.locator("mark").filter({hasText: "100 mg/j de sitagliptine"}).isVisible());
+    await click("cls-close");
+
+    await page.locator("#recherche").fill("Leqvio");
+    await click("cls-open", '[data-id="arn-pcsk9"]');
+    assert(await page.getByRole("heading", { name: "ARN interférents ciblant PCSK9" }).isVisible());
+    assert(await page.locator("mark").filter({hasText: "284 mg sous-cutanés"}).isVisible());
     await click("cls-close");
 
     await page.locator("#recherche").fill("Créon");
-    await click("med-exercice", '[data-id="pancreatine"]');
-    assert(await page.getByRole("heading", { name: "Pancréatine", exact: true }).isVisible());
-    assert(await page.getByRole("link", { name: "RCP et notice" }).isVisible());
+    await click("cls-open", '[data-id="enzymes-pancreatiques"]');
+    assert(await page.getByRole("heading", { name: "Enzymes pancréatiques de substitution", exact: true }).isVisible());
     assert.match(await page.locator("main").textContent(), /Substitution enzymatique/);
 
     await click("tab", '[data-t="fiches"]');
