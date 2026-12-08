@@ -43,6 +43,7 @@ const NOUVELLES_CLASSES_MEDICAMENTS = [
   ["corticoides-nasaux", "respi", "Corticoïdes par voie nasale", ["tixocortol"]],
   ["decongestionnants-nasaux", "respi", "Vasoconstricteurs décongestionnants nasaux", ["oxymetazoline"]],
   ["oxygene", "respi", "Oxygène médicinal", ["oxygene medicinal", "oxygenotherapie"]],
+  ["myorelaxants-contractures", "douleur", "Myorelaxants des contractures douloureuses", ["thiocolchicoside"]],
   ["nefopam", "douleur", "Antalgiques centraux non opioïdes", ["nefopam"]],
   ["anesthesie-locale", "douleur", "Anesthésiques locaux de type amide", ["lidocaine", "lidocaine prilocaine"]],
   ["migraine-associations", "neuro", "Associations utilisées dans la crise migraineuse", ["acetylsalicylate de lysine equivalent aspirine + metoclopramide"]],

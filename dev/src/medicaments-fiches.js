@@ -219,6 +219,10 @@ const FICHES_INDIVIDUELLES = Object.fromEntries([
     ["Posologie", "Vazkepa : deux capsules de 998 mg deux fois par jour, pendant ou après un repas."],
     ["Vigilance", "Rechercher **risque de saignement et fibrillation atriale**. Vérifier l’allergie au soja."],
   ]],
+  ["thiocolchicoside", "Myorelaxant", "68086109", [
+    ["Contre-indication et projet de conception", "**Éviter toute conception pendant le traitement par voie orale ou intramusculaire.** Une contraception efficace est indispensable pendant le traitement et doit être poursuivie après la dernière dose : **1 mois chez la femme** et **3 mois chez l’homme**. En cas de projet de conception pendant ce délai, faire revoir le traitement avec le prescripteur."],
+    ["Contre-indications pendant la grossesse et l’allaitement", "**Grossesse et allaitement.** Le traitement est aussi contre-indiqué chez la femme ou l’homme en âge de procréer sans contraception efficace, ainsi qu’en cas d’hypersensibilité au produit ou à la colchicine."],
+  ]],
 ].map(([key, classe, source, points]) => [key, {
   classe,
   url: /^\d+$/.test(source) ? `https://base-donnees-publique.medicaments.gouv.fr/medicament/${source}/extrait` : source,
