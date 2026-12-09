@@ -89,7 +89,7 @@ const NOUVELLES_CLASSES_MEDICAMENTS = [
   ["topiques-condylomes", "dermato", "Traitements locaux des condylomes", ["imiquimod", "podophyllotoxine"]],
   ["minoxidil", "dermato", "Traitements topiques de l’alopécie — minoxidil", ["minoxidil"]],
   ["emollients", "dermato", "Émollients et soins de la barrière cutanée", ["cold cream"]],
-  ["antivegf", "ophtalmo", "Anti-VEGF intravitréens", ["aflibercept", "bevacizumab", "ranibizumab"]],
+  ["antivegf", "ophtalmo", "Anti-VEGF intravitréens", ["aflibercept", "ranibizumab"]],
   ["lubrifiants-oculaires", "ophtalmo", "Substituts lacrymaux", ["carmellose sodique", "hypromellose", "povidone"]],
   ["antiallergiques-oculaires", "ophtalmo", "Antiallergiques oculaires", ["acide n acetyl aspartyl glutamique", "cromoglicate de sodium", "cromabak 20 mg ml cromoglicate de sodium", "levocabastine"]],
   ["cerumenolytiques", "ophtalmo", "Céruménolytiques", ["docusate de sodium", "xylene"]],

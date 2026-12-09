@@ -1,7 +1,9 @@
 /* Index pédagogique des médicaments cités dans les exercices publiés. */
+const cleMedicament = value => String(value || "").normalize("NFD").replace(/\p{M}/gu, "")
+  .toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim();
+
 function indexMedicamentsExercices(data, supports = {}, specialites = {}) {
-  const clean = value => String(value || "").normalize("NFD").replace(/\p{M}/gu, "")
-    .toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim();
+  const clean = cleMedicament;
   const catalog = new Map(), aliases = new Map(), bySubject = new Map();
   const classes = new Map();
   const nameAliases = new Map(Object.entries({

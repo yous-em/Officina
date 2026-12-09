@@ -3004,9 +3004,9 @@
     for (const [cis, [id, name, route]] of item.specialites || []) {
       if (!other.has(cis)) other.set(cis, [id, name, "", route]);
     }
-    const renderRows = rows.map(([cis, name, form, route, substances, conditions], index) =>
+    const renderRows = rows.map(([cis, name, form, route, substances, conditions, commercialisation], index) =>
       `<details class="card stack"${openFirst && index === 0 ? " open" : ""}><summary>${esc(name)}</summary>
-        <div class="stack">${dlf([["Forme", form], ["Voie", route]].filter(([, value]) => value))}
+        <div class="stack">${dlf([["Forme", form], ["Voie", route], ["Statut de la présentation", commercialisation]].filter(([, value]) => value))}
           ${substances.length ? `<div><h3>Composition et dosage</h3>${ulf(substances.map(([substance, amount, unit]) => [substance, amount, unit].filter(Boolean).join(" · ")))}</div>` : ""}
           ${conditions.length ? `<div><h3>Prescription et délivrance</h3>${ulf(conditions)}</div>` : ""}
           <p><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/${cis}/extrait" target="_blank" rel="noopener">RCP et notice de cette présentation</a></p></div></details>`);
@@ -3027,6 +3027,7 @@
     ];
     const membres = membresParClasse.get(f.id) || [];
     const points = membres.flatMap(item => {
+      if (item.name === S.hl) return [];
       const fiche = FICHES_INDIVIDUELLES[item.key] || noticesExercices[item.key];
       return (fiche?.points || []).map(([label, point]) => [item.name, label, point]);
     });
@@ -3037,10 +3038,10 @@
         return lignes.length ? `<section class="fsec"><h2>${titre}</h2>${specs(lignes)}</section>` : "";
       }).join("")}`;
   }
-  function detailsMolecules(f) {
-    const membres = membresParClasse.get(f.id) || [];
+  function detailsMolecules(f, selected = false) {
+    const membres = (membresParClasse.get(f.id) || []).filter(item => (item.name === S.hl) === selected);
     if (!membres.length) return "";
-    return `<section class="fsec stack"><h2>Points propres aux molécules</h2>
+    return `<section class="fsec stack"><h2>${selected ? "Médicament recherché" : "Points propres aux molécules"}</h2>
       ${membres.map(item => {
         const med = D.DRUGS[item.drug], notice = noticesExercices[item.key], summary = FICHES_INDIVIDUELLES[item.key];
         const presentations = presentationsMedicament(item, false);
@@ -3049,21 +3050,34 @@
           <div class="stack">${med ? fiche(item.drug) : ""}
           ${item.product ? encartProduits([item.product]) : ""}
           ${[summary, notice].filter(Boolean).map(data => `<section class="stack">${data.brand ? `<h3>${esc(data.brand)}</h3>` : ""}
-            ${f.nouvelle ? "" : dlf(data.points)}<p><a href="${esc(data.url)}" target="_blank" rel="noopener">RCP ou notice</a></p></section>`).join("")}
+            ${dlf(data.points)}${data.url ? `<p><a href="${esc(data.url)}" target="_blank" rel="noopener">RCP ou notice</a></p>` : ""}</section>`).join("")}
           ${presentations}</div></details>`;
       }).join("")}</section>`;
   }
   const medsFiltres = () => {
-    const q = norm(S.q.trim());
+    const query = cleMedicament(S.q.trim());
+    const withoutDose = cleMedicament(S.q.replace(/\b\d+(?:[., ]\d+)?\s*(?:mg|[µμu]g|g|ml|ui|%)\s*/gi, " "));
+    const exact = term => cleMedicament(term) === query || cleMedicament(term) === withoutDose;
+    const matches = term => {
+      const label = cleMedicament(term);
+      const compact = label.replace(/[ +]/g, "");
+      return [query, withoutDose].some(q => {
+        const joined = q.replace(/[ +]/g, "");
+        return q && (label.includes(q) || (joined && compact.includes(joined)));
+      });
+    };
     return classesRecherche.flatMap(f => {
-      if (!q) return [{ f, hits: [] }];
-      const hits = new Set(molsDe(f).filter(([name, brands]) => norm(name + " " + brands).includes(q)).map(([name]) => name));
+      if (!query) return [{ f, hits: [] }];
+      const hits = new Set(molsDe(f).filter(([name, brands]) => matches(name) || matches(brands)).map(([name]) => name));
+      const primary = [];
       for (const item of membresParClasse.get(f.id) || []) {
         const terms = [item.name, ...item.names, ...(IDENTITES_MEDICAMENTS[item.key] || []).map(row => row[1])];
-        if (terms.some(term => norm(term).includes(q))) hits.add(item.name);
+        if (terms.some(exact)) primary.push(item.name);
+        else if (terms.some(matches)) hits.add(item.name);
       }
-      return hits.size || norm(f.nom + " " + (f.sous || "")).includes(q) ? [{ f, hits: [...hits] }] : [];
-    });
+      return hits.size || primary.length || matches(f.nom + " " + (f.sous || ""))
+        ? [{ f, hits: [...new Set([...primary, ...hits])], exact: primary.length > 0 }] : [];
+    }).sort((a, b) => Number(!!b.exact) - Number(!!a.exact));
   };
   const carteFiche = ({ f, hits }) => {
     const ms = molsDe(f);
@@ -3088,6 +3102,7 @@
       return `<div>${retour("cls-close", "Médicaments")}<h1>${esc(f.nom)}</h1><p class="muted">${esc(spe)}${f.sous ? " · " + esc(f.sous) : ""}</p></div>
       ${nc ? `<button class="btn block" data-a="cartes-cls" data-id="${f.id}">${ic("cartes").replace("<svg", '<svg width="18" height="18" style="vertical-align:-3px"')} Cartes liées (${nc})</button>` : ""}
       
+      ${S.hl ? detailsMolecules(f, true) : ""}
       ${f.nouvelle ? ficheClasseAjoutee(f) : ficheClasse(f)}
       ${rappelsCorrections(f)}${detailsMolecules(f)}${ou.length ? `<section class="stack"><h3>Pour s'entraîner</h3><div class="wrap">${ou.join("")}</div></section>` : ""}`;
     }
