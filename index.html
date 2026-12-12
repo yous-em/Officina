@@ -7854,6 +7854,18 @@ function scoreCas(cas, posees, hypAuto, optionId) {
 
 /* ---------- Statistiques ---------- */
 /* store : {cards:{}, reviews:[{id,g,day}], attempts:[{kind,id,day,score,max,details}], days:{}} */
+// Ancienne promotion. La liste explicite laisse les nouveaux cas actifs par défaut.
+const anciensCasPEC = new Set([
+  "c1", "c22", "c23", "c24", "c26", "c27", "c28", "c29", "c30", "c31", "c32",
+  "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42"
+]);
+function casDisponible(store, id) {
+  return store.anciensCasActifs === true || !anciensCasPEC.has(id);
+}
+function essaiDisponible(store, essai) {
+  return essai.kind !== "cas" || casDisponible(store, essai.id);
+}
+
 function stats(store, data, day) {
   const notions = {};
   Object.keys(data.NOTIONS).forEach(n => { notions[n] = { id: n, label: data.NOTIONS[n], sais: [0, 0], applique: [0, 0], rates: 0 }; });
@@ -7862,7 +7874,7 @@ function stats(store, data, day) {
     const c = cardById[r.id]; if (!c || !notions[c.notion]) return;
     notions[c.notion].sais[1] += 1; if (r.g >= 2) notions[c.notion].sais[0] += 1;
   });
-  store.attempts.forEach(a => (a.details || []).forEach(d => {
+  store.attempts.filter(a => essaiDisponible(store, a)).forEach(a => (a.details || []).forEach(d => {
     const n = notions[d.notion]; if (!n) return;
     n.applique[0] += d.score; n.applique[1] += d.max; if (!d.trouve) n.rates += 1;
   }));
@@ -7920,6 +7932,7 @@ const ENTRAINEMENT = (() => {
       if (carte) ranger(carte.notion, "carte:" + carte.id, reponse.day, reponse.g <= 2, { carte });
     }
     for (const essai of store.attempts) {
+      if (!essaiDisponible(store, essai)) continue;
       const parNotion = new Map();
       for (const detail of essai.details || []) {
         const manque = !detail.trouve || (detail.max > 0 && detail.score < 0.7 * detail.max);
@@ -7928,6 +7941,7 @@ const ENTRAINEMENT = (() => {
       for (const [notion, manque] of parNotion) ranger(notion, essai.kind + ":" + essai.id, essai.day, manque, { essai });
     }
     for (const copie of Object.values(store.simulations?.copies || {})) {
+      if (!casDisponible(store, copie.sujet)) continue;
       for (const detail of Object.values(copie.relecture || {})) {
         ranger(detail.notion, "simulation:" + copie.sujet, copie.jour ?? Math.floor(copie.fin / 86_400_000), detail.manque, { copie });
       }
@@ -9131,7 +9145,13 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
 
 /* Interface. Rendu par chaînes HTML, un seul écouteur de clics délégué. */
 (() => {
-  const D = DATA, C = CORE;
+  const C = CORE;
+  const D = {
+    ...DATA,
+    get CAS() {
+      return DATA.CAS.filter(cas => casDisponible(store, cas.id));
+    }
+  };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const day = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   const pct = (v) => (v === null || v === undefined ? "–" : v + " %");
@@ -11608,7 +11628,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   }
 
   const dernier = (kind, id) => { const a = store.attempts.filter((x) => x.kind === kind && x.id === id); return a.length ? a[a.length - 1] : null; };
-  const faitAujourdhui = (kind) => store.attempts.some((x) => x.kind === kind && x.day === day());
+  const faitAujourdhui = (kind) => store.attempts.some((x) => x.kind === kind && x.day === day() && essaiDisponible(store, x));
   const choisir = (kind, liste) => liste.slice().sort((a, b) => {
     const x = dernier(kind, a.id), y = dernier(kind, b.id);
     return (x ? 1 + x.score / x.max : 0) - (y ? 1 + y.score / y.max : 0);
@@ -11874,7 +11894,15 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${cours && cours !== "petit" ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${cours}">Apprendre ce cours</button>` : ""}</div>
     ${cours ? "" : `<div class="wrap"><button class="chip" data-a="theme" data-n="" aria-pressed="${!S.filtre.theme}">Tous les thèmes</button>${th.map((t) => `<button class="chip" data-a="theme" data-n="${t}" aria-pressed="${S.filtre.theme === t}">${esc(D.DOMAINES[t].label)}</button>`).join("")}</div>`}
     <label class="stack" for="cas-recherche">Rechercher un cas<input id="cas-recherche" type="search" data-i="cas-recherche" value="${esc(S.filtre.rechercheCas || "")}" placeholder="Ex. tabac, cas n°37, œil rouge"></label>
-    <section class="stack" id="cas-resultats">${listeCasFiltres()}</section>`;
+    <section class="stack" id="cas-resultats">${listeCasFiltres()}</section>
+    <details class="card" id="archives-pec">
+      <summary>Archives du comptoir</summary>
+      <div class="stack" style="margin-top:12px">
+        <p class="muted">${anciensCasPEC.size} cas de l’année précédente · ${store.anciensCasActifs ? "actifs" : "en veille"}</p>
+        <p class="small">Les cas actifs apparaissent dans la liste et les suggestions de révision. Ton historique est conservé.</p>
+        <button class="btn block" data-a="archives-pec">${store.anciensCasActifs ? "Mettre en veille" : "Réactiver les anciens cas"}</button>
+      </div>
+    </details>`;
   }
   const casCourant = () => D.CAS.find((c) => c.id === S.cas.id);
   function vCas() {
@@ -12915,7 +12943,13 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       store.attempts.push({ kind: "ordo", id: S.ordo.id, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); S.ordo.saved = true; S.ordo.err = ""; render();
     },
-    "cas-open": (d) => { aller("cas"); S.cas = { id: d.id, etape: 1, posees: [], hyp: "", option: null, hypAuto: null, err: "", saved: false }; render(true); },
+    "archives-pec": () => {
+      store.anciensCasActifs = !store.anciensCasActifs;
+      Object.assign(S.filtre, { cours: "", theme: "", rechercheCas: "" });
+      save();
+      render(true);
+    },
+    "cas-open": (d) => { if (!casDisponible(store, d.id)) return; aller("cas"); S.cas = { id: d.id, etape: 1, posees: [], hyp: "", option: null, hypAuto: null, err: "", saved: false }; render(true); },
     "cas-close": () => { S.cas = null; render(true); },
     "cas-q": (d) => { if (!S.cas.posees.includes(d.q)) S.cas.posees.push(d.q); S.cas.err = ""; render(); },
     "cas-opt": (d) => { S.cas.option = d.o; S.cas.err = ""; render(); },
