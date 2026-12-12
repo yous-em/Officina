@@ -403,6 +403,7 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .produit-conseil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
 .produit-conseil img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
 .produit-conseil > div:only-child { grid-column: 1 / -1; }
+.produit-credit { display: block; }
 .produit-conseil h3 { font-size: 15px; color: var(--ink); }
 
 .notes-essais {
@@ -9270,7 +9271,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     {titre:"Molluscum contagiosum · p. 11–13",orientation:"Consultation si gêne esthétique importante, prurit gênant ou crainte d'éviction des activités collectives.",traitement:"Cryothérapie ou curetage médical possible ; hydroxyde de potassium corrosif, efficacité non démontrée dans le cours.",conseils:"Limiter le grattage, ongles courts, éviter partage de serviettes et tapoter plutôt que gratter."},
     {titre:"Varicelle · p. 19–22",orientation:"**Orienter** : diagnostic à confirmer, enfant < 6 ans pour traitement du prurit nécessitant prescription, surinfection, grossesse.",traitement:"Soins symptomatiques selon le cours : chlorhexidine aqueuse 1–2 fois/j, antihistaminique si prescrit, paracétamol ; **pas d'AINS ni aspirine**.",conseils:"Limiter grattage et transmission ; soins lavants doux, asséchant adapté, pas d'éosine ; vaccination selon recommandations."},
     {titre:"Zona · p. 23–26",orientation:"**Consultation généralement systématique et rapide ; zona ophtalmique = urgence** ; vigilance âge élevé/immunodépression.",traitement:"Valaciclovir prescrit à débuter rapidement (dans les 72 h) : le cours indique 1 g trois fois/j pendant 7 jours. Douleurs post-zostériennes : lidocaïne emplâtre selon prescription.",conseils:"Éviter contact avec femmes enceintes, immunodéprimés et personnes non immunisées ; lavage fréquent des mains ; vaccination Shingrix selon recommandations."},
-    {titre:"Poux · p. 27–30",orientation:"**Orienter** si surinfection ou échec après vérification des modalités d'application et de l'absence de réinfestation.",traitement:"Diméthicone (POUXIT, PARANIX) en première intention, durée de pose selon produit ; **2e application à J7** ; peigne fin.",conseils:"Contrôler entourage, respecter notice et durée, éviter sprays notamment si asthme ; ne pas traiter préventivement une personne non infestée."},
+    {titre:"Poux · p. 27–30",orientation:"**Orienter** si surinfection ou échec après vérification des modalités d'application et de l'absence de réinfestation.",traitement:"Diméticone (Pouxit, Paranix) et autres produits à action physique. **Repère du CM et de l’ED, J0 et J7.** Suivre le temps de pose et le renouvellement propres à la présentation choisie, puis contrôler au peigne fin.",conseils:"Contrôler entourage, respecter notice et durée, éviter sprays notamment si asthme ; ne pas traiter préventivement une personne non infestée."},
     {titre:"Gale · p. 31–36",orientation:"**Consultation recommandée** pour le patient et ses contacts ; orienter si surinfection ou prurit persistant au-delà de 4 semaines après traitement.",traitement:"Perméthrine locale (TOPISCAB) ou ivermectine orale selon prescription et contexte ; **ne pas confondre schémas et renouvellements**.",conseils:"Prise en charge des contacts ; lavage linge > 60 °C, sinon sac hermétique 4 jours selon le cours ; ongles courts, émollient, douche tiède."},
     {titre:"Tiques · p. 37–41",orientation:"**Orienter** en cas d'érythème migrant ou signes généraux après piqûre ; distinguer piqûre simple et suspicion de maladie transmise.",traitement:"Retrait rapide et complet au tire-tique ; antibiotique uniquement selon indication médicale, pas systématiquement après une piqûre.",conseils:"Désinfecter, surveiller la zone, prévention par vêtements couvrants, inspection cutanée et répulsifs adaptés."},
     {titre:"Onychomycoses · p. 42–46",orientation:"**ORIENTATION MÉDICALE** si plus de 2 ongles atteints ; diabète, artériopathie ou neuropathie ; ongle décollé ou très épaissi ; atteinte de la matrice ; bande noire ou autre aspect anormal ; surinfection ; échec de traitement.",traitement:"**1re intention : vernis antifongiques, si atteinte limitée.**\n\n**AMOROLFINE (LOCERYL®) — dès 18 ans : 1 à 2 applications par semaine.** **1)** Retirer l'ancien vernis avec un dissolvant ; **2)** limer l'ongle avec une lime neuve, puis la nettoyer ; **3)** nettoyer l'ongle avec la lingette fournie ; **4)** appliquer le vernis et nettoyer la spatule. **Vernis résistant à l'eau.**\n\n**CICLOPIROX (MYCONAIL®) — dès 18 ans : 1 application chaque soir.** **1)** Laver et sécher l'ongle (**ni dissolvant ni limage**) ; **2)** appliquer sur tout l'ongle, environ **5 mm de peau autour** et, si possible, sous le bord libre ; **3)** laisser sécher **30 secondes** ; **4)** **ne pas laver la zone pendant 6 heures** : vernis hydrosoluble, **non résistant à l'eau**.\n\n**Après consultation :** bifonazole + urée (AMYCOR ONYCHOSET®) **1 fois/j pendant 1 à 3 semaines** jusqu'à élimination de l'ongle : pansement occlusif **24 h**, bain tiède puis élimination de la partie ramollie ; ensuite crème antifongique **sans urée pendant 4 à 8 semaines**. Autre option prescrite : **terbinafine orale 250 mg/j**, pendant plusieurs mois selon le cas ; surveiller les effets indésirables graves (atteinte hépatique, réactions cutanées sévères, troubles du goût/odorat). **Solutions EXCILOR®, NAILNER®, URGO® : efficacité peu établie selon le cours.**",conseils:"**Expliquer et faire reformuler le protocole du vernis**, notamment la différence fondamentale **amorolfine = 1–2/semaine, résistante à l'eau** versus **MYCONAIL = chaque soir, ne pas mouiller 6 h**. La repousse complète prend **environ 6 mois pour un ongle de main, plus de 12 mois pour un ongle de pied** ; prévenir que l'amélioration visuelle est lente. Sécher soigneusement les pieds, limiter la transpiration, vêtements/chaussettes en coton, poudre ou spray antifongique dans les chaussures."},
@@ -9288,7 +9289,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     {titre:"Chenilles processionnaires · p. 93",orientation:"Orienter en cas de réaction importante, œdème ou atteinte inhabituelle ; les diapositives ne détaillent pas les critères d'urgence.",traitement:"**Antihistaminique H1** et **dermocorticoïde** selon présentation et avis médical.",conseils:"Éviter contact avec les chenilles et poils urticants (transportés par le vent). Chenille du pin : saison indiquée **octobre–mars** ; chêne : **avril–juin**."},
     {titre:"Urticaire · p. 94–96",orientation:"**URGENCE si gonflement langue/lèvres associé à difficulté respiratoire ou malaise.** Orienter si fièvre, articulations gonflées/douloureuses, œdème lèvres/langue/paupières, symptômes respiratoires/digestifs, enfant < 6 ans, récidive ou persistance après conseil. **Suspecter angio-œdème bradykinique** sous IEC, ARA2, racecadotril, gliptines : **ne répond pas aux anti-H1**.",traitement:"Éviter déclencheur ; **anti-H1 oral** : cétirizine (**dès 6 ans**, **½ à 1 comprimé/j** selon âge et spécialité) ou loratadine (**dès 12 ans**, **1 comprimé/j**) selon cours.",conseils:"Identifier frottement, pression, chaleur, froid, soleil ; adapter éviction et protection. **Ne jamais banaliser un œdème de la langue ou une gêne respiratoire.**"},
     {titre:"Eczéma de contact / dermatite atopique · p. 97–102",orientation:"**Orienter** si lésions importantes ou besoin de dermocorticoïde prescrit ; consulter pour diagnostic/traitement des poussées de dermatite atopique, notamment formes étendues ou suintantes.",traitement:"**Contact : éviction de l'allergène**, dermocorticoïde faible si lésions limitées selon cours ; crème barrière CICALFATE®/BARIEDERM® **après la phase suintante**. **Atopique : nettoyage quotidien surgras sans savon + émollient après douche**, sauf **plaques inflammatoires lésées et suintantes** ; poussée : **dermocorticoïde prescrit dès perte de douceur**, puissance selon localisation/âge (modérée peau fine, forte cure courte si plaques très inflammatoires, très forte adulte si lichénification).",conseils:"**Douches tièdes**, sécher en tamponnant, ongles courts, coton, produits sans parfum/hypoallergéniques ; éviter laine, savon irritant, chaleur, grattage. **La dermatite atopique n'est ni contagieuse ni une infection** ; expliquer usage correct des DC pour lutter contre corticophobie."},
-    {titre:"Alopécies · p. 103–107",orientation:"**ORIENTATION** : moins de 18 ans, chute brutale, chute localisée/en plaques ou avec prurit, dermatose, traumatisme, pelade, absence d'amélioration après plusieurs mois.",traitement:"**Minoxidil ALOPEXY® 2 ou 5 % : 1 mL matin ET soir** sur cuir chevelu sec, **7 pressions du flacon-pompe = 1 mL** selon cours, du centre vers périphérie. **Effet à partir de 3 mois**, repousse **6–12 mois** ; **contre-indication si maladie cardiaque même ancienne** selon diapositive, précaution pour 5 % chez la femme (hirsutisme). **Finastéride oral 1 mg** sur prescription (cours : hommes 18–41 ans, attestation annuelle) ; risques sexuels et psychiatriques. Finastéride local FINCREZO® 1–4 pulvérisations/j selon surface.",conseils:"**Minoxidil : cheveux secs, respecter quantité, prévenir irritations, squames et hypotension**. Brosses à poils naturels, limiter défrisage/colorations/chaleur ; shampooing doux. Compléments alimentaires : **efficacité incertaine**."},
+    {titre:"Alopécies · p. 103–107",orientation:"**ORIENTATION** : moins de 18 ans, chute brutale, chute localisée/en plaques ou avec prurit, dermatose, traumatisme, pelade, absence d'amélioration après plusieurs mois.",traitement:"**Minoxidil ALOPEXY® 2 ou 5 % : 1 mL matin ET soir** sur cuir chevelu sec, **6 pulvérisations = 1 mL pour la pompe d’Alopexy 50 mg/mL selon sa notice** (7 dans la diapo), du centre vers périphérie. **Effet à partir de 3 mois**, repousse **6–12 mois** ; **Antécédent cardiaque : avis médical préalable**, le cours en fait un critère d’orientation. Alopexy 50 mg/mL est indiqué chez l’homme pour cette spécialité. **Finastéride oral 1 mg** sur prescription (cours : hommes 18–41 ans, attestation annuelle) ; risques sexuels et psychiatriques. Finastéride local FINCREZO® 1–4 pulvérisations/j selon surface.",conseils:"**Minoxidil : cheveux secs, respecter quantité, prévenir irritations, squames et hypotension**. Brosses à poils naturels, limiter défrisage/colorations/chaleur ; shampooing doux. Compléments alimentaires : **efficacité incertaine**."},
     {titre:"Lucite estivale bénigne · p. 108–109",orientation:"Orienter si diagnostic incertain ou réaction importante ; critères précis non détaillés dans le cours.",traitement:"**Dermocorticoïde d'activité faible localement** ; nettoyant sans savon, crème/gel apaisant hydratant ; **anti-H1 oral si prurit intense**.",conseils:"**Prévention solaire** : ombre, vêtements couvrants, chapeau, SPF adapté, éviter heures de fort UV ; compléments pour préparer la peau : **efficacité non démontrée dans le cours**."},
     {titre:"Protection solaire · p. 110–119",orientation:"**Repérer lésion suspecte selon ABCDE** (asymétrie, bords, couleur, diamètre, évolution) et orienter vers dermatologue.",traitement:"**Photoprotection : ombre entre 12 h et 16 h en métropole** si UV > 3, vêtements couvrants, chapeau, lunettes CE catégorie 3/4, **écran solaire à renouveler toutes les 2 heures ET après chaque baignade**. Quantité nécessaire **2 mg/cm²**. **SPF = protection UVB**, logo UVA = protection UVA ; filtres minéraux (ZnO, TiO2) ou organiques. Choisir selon phototype, peau, activité et localisation.",conseils:"**Éviter exposition solaire avant 2 ans** ; crème visage, stick lèvres/nez/oreilles, lait pour surfaces étendues ; **éviter brumes** (quantité insuffisante). Bronzage ≠ protection. Produits pour préparer au soleil : **aucune protection UV**, après-soleil : hydratation."},
     {titre:"Dermocorticoïdes · p. 120–129",orientation:"**Ne pas appliquer sur dermatoses infectieuses notamment herpès/varicelle**, ni lésions d'acné/rosacée ou érythème fessier selon cours ; vérifier diagnostic, puissance et localisation.",traitement:"**1 à 2 applications/j selon prescription** ; appliquer suffisamment largement sur les zones atteintes, faire pénétrer ; **arrêter lorsque la peau redevient normale** (plus de rougeur/prurit), **pas de décroissance systématique nécessaire selon le cours**. **1 unité phalangette ≈ 0,5 g = surface des deux paumes d'un adulte**. Choix de puissance selon site, âge et sévérité ; **l'excipient peut modifier l'activité** (ex. DIPROSONE/DIPROLENE, LOCAPRED/LOCATOP).",conseils:"**Rassurer sur la corticophobie** : effets indésirables rares si bien utilisés ; expliquer dose, surface et durée, ne pas sous-appliquer ; surveiller atrophie/amincissement cutané en cas de mésusage ; ne pas confondre avec antifongique ou antibiotique."},
@@ -9297,7 +9298,332 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     {titre:"Furoncle · p. 60–61",orientation:"**Orientation médicale systématique à discuter selon le cours** ; impérative si anthrax, lésions multiples, fièvre ou abcédation.",traitement:"Isolé : ne pas manipuler, lavage eau-savon 1 fois/j, protection par pansement, **pas d'antibiotique**. Compliqué : mesures d'hygiène et antibiothérapie orale prescrite ; incision par professionnel si nécessaire.",conseils:"Ne pas percer ni presser, lavage des mains et surveillance extension/fièvre."},
     {titre:"Panaris péri-unguéal · p. 62–64",orientation:"**Orienter** si abcès, absence d'amélioration après 3 jours, diabète, immunodépression ou ongle incarné (podologue).",traitement:"Sans abcès : lavage eau-savon puis séchage, pansement sec, **bains d'eau chaude 15 min, 4 fois/j**. Le cours ne retient pas de plus-value des bains d'Hexomédine. Cas à risque : antibiotique oral sur prescription.",conseils:"Éviter traumatismes et manipulation d'aliments ; surveiller douleur, tuméfaction, pus et extension."}
   ];
-  const PEC_PROTOCOLS = {"Verrues":[["Cryothérapie WARTNER Cryopharma","Main 20 s ; pied 40 s ; attendre 14 j ; maximum 3 applications","Nettoyer et sécher, appliquer l'embout sur la verrue selon la notice. Le froid provoque la nécrose. Vérifier localisation, âge et contre-indications."],["Kératolytiques DUOFILM, KERAFILM, POMMADE COCHON","1 fois/j, de préférence le soir","Nettoyer/sécher, protéger la peau saine avec un vernis, limer légèrement avant chaque nouvelle application, appliquer uniquement sur la verrue. Éviter acides très corrosifs."]],"Condylomes":[["Podophyllotoxine CONDYLINE","2 fois/j pendant 3 j ; renouvelable chaque semaine, max 5 semaines","Traitement après consultation. Vérifier le schéma à chaque délivrance selon le CM."]],"Molluscum contagiosum":[["Hygiène et protection des lésions","Quotidien","Lavage des mains, pansement, ne pas partager le linge, sécher les lésions en dernier, ongles courts. Cryothérapie et curetage : traitements médicaux douloureux."]],"Herpès labial":[["Aciclovir crème ACTIVIR","5 fois/j pendant 5 j","Débuter aux picotements, idéalement dans les 12 premières heures. Mains propres, application locale. Éviter contacts buccaux ; pas de corticoïde."]],"Varicelle":[["Chlorhexidine aqueuse DIASEPTYL","1 à 2 fois/j","Soins locaux avec antiseptique aqueux, produit lavant sans savon, spray asséchant ; paracétamol si besoin. Pas d'AINS, d'aspirine ou d'éosine."]],"Zona":[["Valaciclovir ZELITREX 500 mg","2 comprimés 3 fois/j pendant 7 j","Antiviral prescrit, à débuter dans les 72 h. Zona ophtalmique : urgence."],["Lidocaïne VERSATIS","Max 12 h de pose ; max 3 emplâtres simultanés","Emplâtres prescrits pour douleurs neuropathiques post-zostériennes."]],"Poux":[["Diméthicone POUXIT, PARANIX","2 applications à 7 jours d'intervalle","Lotion sur cheveux secs, temps de pose selon spécialité, shampoing doux, puis peigne fin. Ne pas traiter les personnes non infestées."],["Peigne fin et environnement","Peigne 30 min, 2 à 3 fois/j selon CM","Cheveux mouillés ; linge à 60 °C ou sac clos 15 jours. Éviter sprays, surtout asthmatiques."]],"Gale":[["Perméthrine TOPISCAB","J0 et J8 ; pose 8 h","Fine couche le soir selon zones indiquées, puis lavage eau-savon. Traitement des contacts."],["Benzoate de benzyle ASCABIOL","J0 et J8 ; pose 24 h (12 h avant 2 ans)","Deux badigeonnements espacés de 15 min (un seul avant 2 ans), puis lavage eau-savon."],["Ivermectine STROMECTOL","200 µg/kg en une prise selon prescription","À distance des repas : 2 h avant et après ; deuxième dose J21 non systématique selon CM."],["APAR environnement","Pulvériser à 30 cm ; laisser agir 4 h","Aérer ; ne pas utiliser literie pendant 12 h ni vêtements pendant 2 h. Linge à plus de 60 °C ou sac hermétique 4 j."]],"Tiques":[["Tire-tique","Retrait dès découverte","Retirer uniquement avec tire-tique, désinfecter, surveiller 1 mois. Pas d'éther."],["Amoxicilline, érythème migrant","Adulte 3–4 g/j en 3 prises ; enfant 50 mg/kg/j en 3 prises ; 14 j","Après diagnostic médical ; parfois 21 j si lésions multiples ou signes généraux selon CM."],["Doxycycline, érythème migrant","Adulte 200 mg/j en 2 prises ; enfant >8 ans 4 mg/kg/j en 2 prises (max 200 mg) ; 14 ou 21 j","Sur prescription. Alternative du CM : azithromycine 500 mg/j pendant 7 j."]],"Mycoses cutanées":[["Éconazole, ciclopirox local","CM : 2 applications/j pendant 7 j puis 2 semaines si efficace","Nettoyer et sécher. Crème/gel sur peau, poudre dans les plis, spray/solution zones pileuses. Vérifier notice par spécialité."]],"Mycoses génitales":[["MYLEUGYNE (éconazole)","1 ovule le soir","Voie vaginale ; CM : possibilité de renouveler le lendemain matin en cas de récidive."],["LOMEXIN (fenticonazole)","1 ovule le soir, renouveler à J3","Introduire par voie vaginale ; bien distinguer des autres schémas."],["MONAZOL (sertaconazole)","1 ovule le soir, renouveler à J7","Introduire par voie vaginale."],["MYCOHYDRALIN (clotrimazole)","200 mg : 1 comprimé vaginal/j pendant 3 j ; 500 mg : 1 prise, renouvelable J3 si symptômes","Introduire par voie vaginale. Conseils d'hygiène et orientation si signes atypiques."]],"Impétigo":[["Mupirocine locale","2 à 3 applications/j pendant 5 j chez enfant selon prescription","Laver eau-savon, sécher, appliquer, pansement sec. Pas d'antiseptique systématique selon CM."]],"Érysipèle / DHBNN":[["Amoxicilline","50 mg/kg/j en 3 prises, max 6 g/j pendant 7 j","Consultation systématique. Vérifier allergie. Si morsure, amoxicilline/acide clavulanique selon CM."],["Pristinamycine / clindamycine","Pristinamycine 1 g 3 fois/j ; clindamycine 1,8 g/j en 3 prises (2,4 g si >100 kg) ; 7 j","Alternatives prescrites si allergie pénicillines."]],"Furoncle":[["Soins locaux","Lavage eau-savon 1 fois/j","Ne pas percer ni manipuler ; protéger avec pansement. Pas d'antibiotique si isolé selon CM."]],"Panaris péri-unguéal":[["Bains chauds et pansement","15 min, 4 fois/j","Si pas d'abcès : eau-savon, séchage, bains chauds, pansement sec. Orienter si abcès, terrain à risque ou échec J3."]],"Acné":[["CURASPOT 5 % (peroxyde de benzoyle)","1 à 2 fois/j","Sur peau propre et sèche, laisser agir puis rincer. Irritation, photosensibilisation, décoloration textiles."],["Rétinoïdes locaux trétinoïne, adapalène","Le soir un jour sur deux, puis tous les soirs si toléré","Mains propres, peau sèche, petite quantité, hydratant matin et protection solaire. CI grossesse/allaitement."],["Doxycycline / lymécycline","100 mg/j / 300 mg/j","Sur prescription ; photosensibilité, œsophagite, interactions fer, zinc, calcium, vitamine A."]],"Rosacée":[["ROZEX (métronidazole), FINACEA (acide azélaïque)","2 applications/j pour chacun selon CM","Application locale ; nettoyant doux à l'eau tiède. Pas de dermocorticoïdes."],["Doxycycline orale","50 mg/j pendant 3 à 4 mois","Formes sévères sur prescription ; réévaluation."]],"Psoriasis":[["ENSTILAR (calcipotriol + bétaméthasone)","1 fois/j pendant 4 semaines ; max 15 g/j et 30 % surface","Agiter, pulvériser à au moins 3 cm, flacon non horizontal. 2 s = 0,5 g ; 60 g doit durer au moins 4 j."]],"Dermatite séborrhéique":[["SEBIPROX (ciclopirox shampooing)","2 à 3 fois/semaine","Cuir chevelu ; mode d'emploi exact selon notice. Éviter bains chauds et frottements."],["MYCOSTER crème (ciclopirox)","2 fois/j pendant 4 semaines","Visage/thorax selon prescription."],["KELUAL DS","Shampooing 2–3 fois/semaine 3–6 semaines puis 1–2 fois/semaine ; crème 2 fois/j 2 semaines puis 2 fois/semaine","Entretien : 2–4 applications/mois selon CM."]],"Urticaire":[["Cétirizine / loratadine","CM : cétirizine dès 6 ans, ½ à 1 cp/j selon âge ; loratadine dès 12 ans 1 cp/j","Vérifier âge et spécialité. Œdème langue/lèvres avec gêne respiratoire : urgence."]],"Eczéma de contact / dermatite atopique":[["Émollient et dermocorticoïde","Émollient après douche ; dermocorticoïde selon ordonnance","Nettoyant surgras sans savon, douche tiède, tamponner. Ne pas hydrater les plaques suintantes selon CM ; choisir puissance DC selon âge et site."]],"Alopécies":[["ALOPEXY (minoxidil)","1 mL matin et soir ; 7 pressions selon flacon du CM","Sur cuir chevelu sec, du centre vers périphérie. Résultat après 3 mois ; repousse 6–12 mois."]],"Kératose actinique":[["ALDARA (imiquimod)","3 applications/semaine pendant 4 semaines","Laver/sécher, appliquer, laver mains avant/après. Dermatologue systématique."],["ZYCLARA (imiquimod)","1 fois/j 2 semaines, pause 2 semaines, puis 2 semaines","Schéma différent d'ALDARA, vérifier prescription."],["EFFUDIX (fluorouracile)","1 à 2 fois/j pendant 3 à 4 semaines","Laver/sécher, appliquer sur lésions, laver mains. Réaction inflammatoire attendue."]],"Dermocorticoïdes":[["Dermocorticoïdes locaux","1 à 2 applications/j selon spécialité","Appliquer sur toute zone atteinte. 1 unité phalangette = 0,5 g = 2 paumes. Arrêter peau normale selon CM ; pas de décroissance systématique."]],"Protection solaire":[["Écrans solaires","Renouveler toutes les 2 h et après baignade","Quantité suffisante : 2 mg/cm² ; crème visage, stick lèvres/nez/oreilles, lait corps. Éviter brumes."]],"Cors, durillons, hyperkératose":[["Kératolytiques / hydrocolloïdes","Selon spécialité","Bain de pieds, sécher, limer doucement, protéger peau saine, appliquer sur cor ; hydrocolloïde jusqu'au décollement. Orienter diabète/neuropathie."]],"Tatouages et piercings":[["Soins de tatouage","Nettoyage 2 fois/j ; cicatrisant 2 à 3 fois/j","Mains propres, eau tiède/savon doux, rinçage, séchage, antiseptique aqueux puis crème. Pas d'alcool."],["Piercing buccal","Bain de bouche sans alcool 2 fois/j pendant 7 j","Brossage des dents, éviter manipulations, consulter si infection."]],"Gelures":[["Réchauffement","Progressif","Mains sous aisselles ou bain tiède ; pas de massage, frottement ni chaleur sèche. Orienter si cloques/perte sensibilité."]],"Lucite estivale bénigne":[["Soins locaux","Selon prescription","Nettoyant sans savon, apaisant ; dermocorticoïde faible ou anti-H1 si prurit important. Photoprotection."]],"Hyperhidrose":[["Sels d'aluminium ETIAXIL","Selon notice","Antitranspirant obstruant les canaux sudoripares. Le CM ne détaille pas la fréquence par spécialité."]],"Chenilles processionnaires":[["Anti-H1 / dermocorticoïdes","Selon prescription","Symptomatique ; éviter poils urticants. Pas de posologie précisée dans le CM."]]};
+  const PEC_PROTOCOLS = {"Verrues":[["Cryothérapie WARTNER Cryopharma","Main 20 s ; pied 40 s ; attendre 14 j ; maximum 3 applications","Nettoyer et sécher, appliquer l'embout sur la verrue selon la notice. Le froid provoque la nécrose. Vérifier localisation, âge et contre-indications."],["Kératolytiques DUOFILM, KERAFILM, POMMADE COCHON","1 fois/j, de préférence le soir","Nettoyer/sécher, protéger la peau saine avec un vernis, limer légèrement avant chaque nouvelle application, appliquer uniquement sur la verrue. Éviter acides très corrosifs."]],"Condylomes":[["Podophyllotoxine CONDYLINE","2 fois/j pendant 3 j ; renouvelable chaque semaine, max 5 semaines","Traitement après consultation. Vérifier le schéma à chaque délivrance selon le CM."]],"Molluscum contagiosum":[["Hygiène et protection des lésions","Quotidien","Lavage des mains, pansement, ne pas partager le linge, sécher les lésions en dernier, ongles courts. Cryothérapie et curetage : traitements médicaux douloureux."]],"Herpès labial":[["Aciclovir crème ACTIVIR","5 fois/j pendant 5 j","Débuter aux picotements, idéalement dans les 12 premières heures. Mains propres, application locale. Éviter contacts buccaux ; pas de corticoïde."]],"Varicelle":[["Chlorhexidine aqueuse DIASEPTYL","1 à 2 fois/j","Soins locaux avec antiseptique aqueux, produit lavant sans savon, spray asséchant ; paracétamol si besoin. Pas d'AINS, d'aspirine ou d'éosine."]],"Zona":[["Valaciclovir ZELITREX 500 mg","2 comprimés 3 fois/j pendant 7 j","Antiviral prescrit, à débuter dans les 72 h. Zona ophtalmique : urgence."],["Lidocaïne VERSATIS","Max 12 h de pose ; max 3 emplâtres simultanés","Emplâtres prescrits pour douleurs neuropathiques post-zostériennes."]],"Poux":[["Diméthicone POUXIT, PARANIX","CM et ED, seconde application à J7 si le protocole du produit le prévoit","Lotion sur cheveux secs, temps de pose selon spécialité, shampoing doux, puis peigne fin. Ne pas traiter les personnes non infestées."],["Peigne fin et environnement","Peigne 30 min, 2 à 3 fois/j selon CM","Cheveux mouillés ; linge à 60 °C ou sac clos 15 jours. Éviter sprays, surtout asthmatiques."]],"Gale":[["Perméthrine TOPISCAB","J0 et J8 ; pose 8 h","Fine couche le soir selon zones indiquées, puis lavage eau-savon. Traitement des contacts."],["Benzoate de benzyle ASCABIOL","J0 et J8 ; pose 24 h (12 h avant 2 ans)","Deux badigeonnements espacés de 15 min (un seul avant 2 ans), puis lavage eau-savon."],["Ivermectine STROMECTOL","200 µg/kg en une prise selon prescription","À distance des repas : 2 h avant et après ; deuxième dose J21 non systématique selon CM."],["APAR environnement","Pulvériser à 30 cm ; laisser agir 4 h","Aérer ; ne pas utiliser literie pendant 12 h ni vêtements pendant 2 h. Linge à plus de 60 °C ou sac hermétique 4 j."]],"Tiques":[["Tire-tique","Retrait dès découverte","Retirer uniquement avec tire-tique, désinfecter, surveiller 1 mois. Pas d'éther."],["Amoxicilline, érythème migrant","Adulte 3–4 g/j en 3 prises ; enfant 50 mg/kg/j en 3 prises ; 14 j","Après diagnostic médical ; parfois 21 j si lésions multiples ou signes généraux selon CM."],["Doxycycline, érythème migrant","Adulte 200 mg/j en 2 prises ; enfant >8 ans 4 mg/kg/j en 2 prises (max 200 mg) ; 14 ou 21 j","Sur prescription. Alternative du CM : azithromycine 500 mg/j pendant 7 j."]],"Mycoses cutanées":[["Éconazole, ciclopirox local","CM : 2 applications/j pendant 7 j puis 2 semaines si efficace","Nettoyer et sécher. Crème/gel sur peau, poudre dans les plis, spray/solution zones pileuses. Vérifier notice par spécialité."]],"Mycoses génitales":[["MYLEUGYNE (éconazole)","1 ovule le soir","Voie vaginale ; CM : possibilité de renouveler le lendemain matin en cas de récidive."],["LOMEXIN (fenticonazole)","1 ovule le soir, renouveler à J3","Introduire par voie vaginale ; bien distinguer des autres schémas."],["MONAZOL (sertaconazole)","1 ovule le soir, renouveler à J7","Introduire par voie vaginale."],["MYCOHYDRALIN (clotrimazole)","200 mg : 1 comprimé vaginal/j pendant 3 j ; 500 mg : 1 prise, renouvelable J3 si symptômes","Introduire par voie vaginale. Conseils d'hygiène et orientation si signes atypiques."]],"Impétigo":[["Mupirocine locale","2 à 3 applications/j pendant 5 j chez enfant selon prescription","Laver eau-savon, sécher, appliquer, pansement sec. Pas d'antiseptique systématique selon CM."]],"Érysipèle / DHBNN":[["Amoxicilline","50 mg/kg/j en 3 prises, max 6 g/j pendant 7 j","Consultation systématique. Vérifier allergie. Si morsure, amoxicilline/acide clavulanique selon CM."],["Pristinamycine / clindamycine","Pristinamycine 1 g 3 fois/j ; clindamycine 1,8 g/j en 3 prises (2,4 g si >100 kg) ; 7 j","Alternatives prescrites si allergie pénicillines."]],"Furoncle":[["Soins locaux","Lavage eau-savon 1 fois/j","Ne pas percer ni manipuler ; protéger avec pansement. Pas d'antibiotique si isolé selon CM."]],"Panaris péri-unguéal":[["Bains chauds et pansement","15 min, 4 fois/j","Si pas d'abcès : eau-savon, séchage, bains chauds, pansement sec. Orienter si abcès, terrain à risque ou échec J3."]],"Acné":[["CURASPOT 5 % (peroxyde de benzoyle)","1 à 2 fois/j, peau sensible 1 fois/j","Sur peau propre et sèche, laisser agir 1 à 5 minutes puis rincer. Irritation, photosensibilisation, décoloration des textiles."],["Rétinoïdes locaux trétinoïne, adapalène","Le soir un jour sur deux, puis tous les soirs si toléré","Mains propres, peau sèche, petite quantité, hydratant matin et protection solaire. CI grossesse/allaitement."],["Doxycycline / lymécycline","100 mg/j / 300 mg/j","Sur prescription ; photosensibilité, œsophagite, interactions fer, zinc, calcium, vitamine A."]],"Rosacée":[["ROZEX (métronidazole), FINACEA (acide azélaïque)","2 applications/j pour chacun selon CM","Application locale ; nettoyant doux à l'eau tiède. Pas de dermocorticoïdes."],["Doxycycline orale","50 mg/j pendant 3 à 4 mois","Formes sévères sur prescription ; réévaluation."]],"Psoriasis":[["ENSTILAR (calcipotriol + bétaméthasone)","1 fois/j pendant 4 semaines ; max 15 g/j et 30 % surface","Agiter, pulvériser à au moins 3 cm, flacon non horizontal. 2 s = 0,5 g ; 60 g doit durer au moins 4 j."]],"Dermatite séborrhéique":[["SEBIPROX (ciclopirox shampooing)","2 à 3 fois/semaine","Cuir chevelu ; mode d'emploi exact selon notice. Éviter bains chauds et frottements."],["MYCOSTER crème (ciclopirox)","2 fois/j pendant 4 semaines","Visage/thorax selon prescription."],["KELUAL DS","Shampooing 2–3 fois/semaine 3–6 semaines puis 1–2 fois/semaine ; crème 2 fois/j 2 semaines puis 2 fois/semaine","Entretien : 2–4 applications/mois selon CM."]],"Urticaire":[["Cétirizine / loratadine","CM : cétirizine dès 6 ans, ½ à 1 cp/j selon âge ; loratadine dès 12 ans 1 cp/j","Vérifier âge et spécialité. Œdème langue/lèvres avec gêne respiratoire : urgence."]],"Eczéma de contact / dermatite atopique":[["Émollient et dermocorticoïde","Émollient après douche ; dermocorticoïde selon ordonnance","Nettoyant surgras sans savon, douche tiède, tamponner. Ne pas hydrater les plaques suintantes selon CM ; choisir puissance DC selon âge et site."]],"Alopécies":[["ALOPEXY (minoxidil)","1 mL matin et soir. Alopexy 50 mg/mL, 6 pulvérisations selon la notice de cette pompe","Sur cuir chevelu sec, du centre vers périphérie. Résultat après 3 mois ; repousse 6–12 mois."]],"Kératose actinique":[["ALDARA (imiquimod)","3 applications/semaine pendant 4 semaines","Laver/sécher, appliquer, laver mains avant/après. Dermatologue systématique."],["ZYCLARA (imiquimod)","1 fois/j 2 semaines, pause 2 semaines, puis 2 semaines","Schéma différent d'ALDARA, vérifier prescription."],["EFFUDIX (fluorouracile)","1 à 2 fois/j pendant 3 à 4 semaines","Laver/sécher, appliquer sur lésions, laver mains. Réaction inflammatoire attendue."]],"Dermocorticoïdes":[["Dermocorticoïdes locaux","1 à 2 applications/j selon spécialité","Appliquer sur toute zone atteinte. 1 unité phalangette = 0,5 g = 2 paumes. Arrêter peau normale selon CM ; pas de décroissance systématique."]],"Protection solaire":[["Écrans solaires","Renouveler toutes les 2 h et après baignade","Quantité suffisante : 2 mg/cm² ; crème visage, stick lèvres/nez/oreilles, lait corps. Éviter brumes."]],"Cors, durillons, hyperkératose":[["Kératolytiques / hydrocolloïdes","Selon spécialité","Bain de pieds, sécher, limer doucement, protéger peau saine, appliquer sur cor ; hydrocolloïde jusqu'au décollement. Orienter diabète/neuropathie."]],"Tatouages et piercings":[["Soins de tatouage","Nettoyage 2 fois/j ; cicatrisant 2 à 3 fois/j","Mains propres, eau tiède/savon doux, rinçage, séchage, antiseptique aqueux puis crème. Pas d'alcool."],["Piercing buccal","Bain de bouche sans alcool 2 fois/j pendant 7 j","Brossage des dents, éviter manipulations, consulter si infection."]],"Gelures":[["Réchauffement","Progressif","Mains sous aisselles ou bain tiède ; pas de massage, frottement ni chaleur sèche. Orienter si cloques/perte sensibilité."]],"Lucite estivale bénigne":[["Soins locaux","Selon prescription","Nettoyant sans savon, apaisant ; dermocorticoïde faible ou anti-H1 si prurit important. Photoprotection."]],"Hyperhidrose":[["Sels d'aluminium ETIAXIL","Selon notice","Antitranspirant obstruant les canaux sudoripares. Le CM ne détaille pas la fréquence par spécialité."]],"Chenilles processionnaires":[["Anti-H1 / dermocorticoïdes","Selon prescription","Symptomatique ; éviter poils urticants. Pas de posologie précisée dans le CM."]]};
+  const complementsDermatologie = {
+  "Verrues": [
+    [
+      "choix",
+      "Choisir un traitement et éviter la brûlure",
+      "Une verrue gênante, douloureuse ou exposée aux chocs peut être traitée après nettoyage et séchage. Le diaporama présente cryothérapie (froid sec d’environ −50 °C à l’officine, azote liquide à −196 °C chez le dermatologue), puis kératolytiques. Le traitement ne prévient pas une récidive.\nLe cours cite les acides salicylique (Le Diable, Pommade Cochon 50 %), salicylique/lactique (Duofilm, Kerafilm), formique (Objectif Zéro Verrue) et trichloracétique (certaines présentations Wartner). Ne pas transposer les fréquences entre eux. Les fortes concentrations et acides très corrosifs risquent brûlure, cicatrice et déficit sensitif. Vérifier la localisation, le terrain et l’âge dans la notice."
+    ]
+  ],
+  "Condylomes": [
+    [
+      "specialites",
+      "Repères sur prescription · diapo 10",
+      "Le cours cite podophyllotoxine (Condyline) et imiquimod (Aldara). Zyclara est cité dans le contexte d’une rupture et son indication est la kératose actinique. Vérifier la spécialité, le schéma et la tolérance avant chaque délivrance. Expliquer prévention HPV, vaccination et protection des rapports."
+    ]
+  ],
+  "Molluscum contagiosum": [
+    [
+      "hygiene",
+      "Protéger les lésions",
+      "La guérison spontanée est fréquente en quelques mois. Couvrir les lésions qui frottent, sécher les zones atteintes en dernier, laver le linge en contact et limiter le grattage. Le cours évoque hydroxyde de potassium jusqu’à la réaction locale (2–10 jours dans son exemple), à titre indicatif. Efficacité incertaine et produit corrosif (brûlure, rougeur, dyschromie)."
+    ]
+  ],
+  "Herpès labial": [
+    [
+      "mode-oral",
+      "Distinguer crème, crise et traitement de fond · diapos 15–17",
+      "**Au comptoir.** Demander localisation, délai depuis les picotements, récidives, taille, fièvre, immunodépression et contact avec nouveau-né. Expliquer lavage des mains, aucun baiser ni contact de la lésion avec le nourrisson jusqu’à cicatrisation, pas de corticoïde. Les patchs hydrocolloïdes protègent du grattage, leur bénéfice sur la durée reste incertain. Le cours cite docosanol (Erazaban), aromathérapie et homéopathie sans retenir d’efficacité suffisante pour les recommander.\n**Diapo 15 · Exemples sur ordonnance.** En crise, valaciclovir 2 g puis 2 g 12 h plus tard sur un jour dans le schéma spécifique de l’herpès labial, ou aciclovir oral 200 mg 5 fois/j pendant 5 à 10 jours dans le support. En prévention, le cours cite valaciclovir 500 mg/j chez l’immunocompétent ou 500 mg 2 fois/j si immunodéprimé, ou aciclovir 400 mg 2 fois/j. Vérifier indication, durée, clairance rénale et hydratation. Ces schémas sont distincts du zona, de la crème et des autres formes d’herpès.",
+      "dermaActivir"
+    ]
+  ],
+  "Varicelle": [
+    [
+      "vaccination",
+      "Soins, prévention et vaccination ciblée",
+      "Transmission aérienne et par contact avec les vésicules. Éviter la collectivité pendant la phase contagieuse selon le cours et prévenir l’exposition des personnes vulnérables. Grossesse, nouveau-né, immunodépression ou signes de surinfection nécessitent un avis médical rapide. Le cours cite desloratadine si prescrite pour le prurit, asséchant adapté, produit lavant doux et paracétamol si nécessaire. **Pas d’AINS ni d’aspirine.** Pour le nettoyage de routine, l’Assurance Maladie privilégie eau et savon.\nVaccins vivants Varivax et Varilrix à partir de 12 mois dans le cours, prévention ciblée après vérification des antécédents (adolescents, femmes en âge de procréer ou après une première grossesse, entourage de personnes fragiles, candidats à une greffe et certaines professions). Deux injections selon spécialité (repères du CM, 4–8 semaines pour Varivax ou 6–10 pour Varilrix). Après exposition, avis rapide pour vérifier l’indication d’une vaccination dans les 3 jours. Contre-indiqués pendant la grossesse et chez les personnes immunodéprimées selon le calendrier.",
+      "dermaVaricelle"
+    ]
+  ],
+  "Zona": [
+    [
+      "soins",
+      "Soulager, protéger et orienter",
+      "Éruption douloureuse d’un dermatome, évolution habituelle sur quelques semaines. Les vésicules peuvent transmettre le VZV et provoquer une varicelle chez une personne non immunisée. Mains propres, couvrir si possible, protéger femmes enceintes non immunisées, nouveau-nés et personnes immunodéprimées. Paracétamol si adapté en attendant l’avis.\nValaciclovir du cours, 1 g 3 fois/j 7 jours, le plus tôt possible, idéalement sous 72 h, à vérifier selon indication et fonction rénale. Douleur post-zostérienne sur peau guérie, Versatis prescrit, au plus 3 emplâtres et 12 h de port sur 24 h. Shingrix, 2 doses (2 à 6 mois dans le cours), dès 65 ans et selon recommandations pour les adultes immunodéprimés dès 18 ans, y compris si antécédent de zona.",
+      "dermaZona"
+    ]
+  ],
+  "Poux": [
+    [
+      "ed23",
+      "ED 1, cas 23 · enfant asthmatique et fratrie",
+      "==Vérifier qui a des poux vivants et traiter uniquement les personnes infestées. Chez une enfant asthmatique, proposer une lotion sans pulvérisation.== Demander date, signes de surinfection, essais et technique, antécédents et enfants concernés. Une lente collée se distingue d’une pellicule, mais une lente isolée ne prouve pas une infestation active. L’ED donne un schéma J0/J7, à ajuster à la notice du produit choisi. Le Pouxit XF en lotion montré dans le cas se pose 15 min sur cheveux secs, puis appliquer le shampooing avant de mouiller, laver et rincer. Son protocole fabricant prévoit une application. Le CM cite aussi Paranix, huile de silicone, et Duo LP Pro (ester de triglycérides).\n**Au peigne et dans la maison.** Dans l’ED, peigne fin sur cheveux humides 30 min, 2–3 fois/j la première semaine, puis 2–3 fois/semaine pendant 1–2 semaines. Vérifier toute la fratrie, traiter le même jour les personnes infestées. Linge en contact à 60 °C, sèche-linge chaud si compatible ou sac clos 15 jours dans le protocole de l’ED. Pour un produit d’environnement cité dans l’ED, respecter la notice, aspirer, ventiler et tenir enfants, asthmatiques et animaux à l’écart. Le lavage et le nettoyage du linge en contact sont la priorité.",
+      "dermaPoux"
+    ]
+  ],
+  "Gale": [
+    [
+      "chronologie",
+      "Synchroniser traitement, contacts et linge · diapos 31–37",
+      "Incubation de 3 à 6 semaines dans le cours avec transmission possible avant les signes. Sillons, prurit nocturne et entourage qui se gratte. Examiner la topographie selon l’âge. Consultation du patient et des contacts proches pour traiter ensemble, même si certains n’ont pas de symptômes. Le prurit peut persister après traitement. De nouvelles lésions, la surinfection ou la persistance au-delà de quatre semaines justifient un avis.\n**Topiscab 5 %.** Dès 2 mois selon la notice, deux applications séparées d’au moins 7 jours et d’au plus 14 jours, temps de contact d’au moins 8 h. Appliquer sur les zones prescrites. Chez le jeune enfant, la tête, le cou et les oreilles peuvent devoir être inclus selon la notice. Si lavage des mains pendant la pose, réappliquer sur les mains.\n**Ascabiol.** J0/J8, généralement deux couches à 15 min d’intervalle et pose 24 h chez l’adulte. Avant 2 ans, une seule couche, temps de pose adapté (12 h, voire 6 h chez le très jeune enfant selon le RCP et le médecin). Vérifier grossesse et âge. La diapo 37 cite aussi Spregal à titre de repère du support. Vérifier sa disponibilité et son statut avant tout conseil.\n**Ivermectine.** 200 µg/kg selon ordonnance à partir de 15 kg, à jeun 2 h avant et après. Le CM note qu’une 2e prise à J21 n’est pas systématique. Suivre la stratégie prescrite, l’Assurance Maladie indique une deuxième prise 7 jours après la première pour la gale commune. Traiter le linge et la literie le même jour selon les consignes (cours, lavage ≥60 °C ou sac fermé 4 jours si non lavable, une semaine dans les consignes de l’Assurance Maladie). Le retour en collectivité dépend des consignes médicales. Le cours indique 48 h, l’Assurance Maladie indique trois jours pour l’enfant en collectivité en cas de gale commune.",
+      "dermaGale"
+    ]
+  ],
+  "Tiques": [
+    [
+      "cm-has",
+      "Piqûre simple, érythème migrant et traitement médical",
+      "==Réaction locale précoce qui régresse en quelques jours : surveillance. Plaque qui s’étend quelques jours à quelques semaines plus tard : faire examiner rapidement.== L’érythème migrant n’a pas toujours un centre clair. Demander date et lieu, durée d’attachement présumée, retrait, croissance de la plaque, autres lésions et signes généraux (fièvre, céphalées, arthralgies, déficit neurologique). Penser aussi à l’encéphalite à tiques selon région et exposition. Retirer au tire-tique, sans produit préalable, désinfecter, dater et surveiller un mois. Pas d’antibiothérapie préventive après une piqûre isolée selon la HAS.\n**Diapo 40.** Amoxicilline 3–4 g/j en 3 prises chez l’adulte, 50 mg/kg/j en 3 prises chez l’enfant, 14 jours. Doxycycline 200 mg/j en 2 prises adulte ou 4 mg/kg/j (max. 200 mg/j, enfant de plus de 8 ans dans la diapo), 14–21 jours. Azithromycine 500 mg/j 7 jours dans le cours. **HAS 2025, en pratique sur ordonnance.** Doxycycline 10 jours si isolé, 14 jours si multiple, 200 mg/j adulte ou 4 mg/kg/j avec plafond 200 mg/j, choix et galénique à vérifier en pédiatrie. Alternative amoxicilline 50 mg/kg/j max. 4 g/j, 3 prises pendant 14 jours. Si moins de 20 kg, privilégier la suspension d’amoxicilline. Vérifier le référentiel pour les alternatives et situations particulières.",
+      "dermaLyme"
+    ]
+  ],
+  "Onychomycoses": [
+    [
+      "cas-ongle",
+      "Au comptoir · localiser, compter et vérifier le terrain",
+      "Demander depuis quand, le nombre d’ongles, si la base est atteinte, douleur, inflammation, plaie, diabète et troubles sensitifs/vasculaires. L’épaississement et l’effritement distal peuvent évoquer une onychomycose, à distinguer d’un traumatisme, d’un psoriasis ou d’une autre atteinte. **Dans le cas d’entraînement, l’atteinte de la base et la neuropathie diabétique justifient toutes deux l’orientation.** Sécher les pieds et éviter de limer profondément en attendant. Les deux vernis illustrés servent à comparer les gestes pour une atteinte limitée qui peut être traitée."
+    ]
+  ],
+  "Mycoses cutanées": [
+    [
+      "formes",
+      "Choisir selon la localisation et le produit",
+      "Pied d’athlète, peau blanchâtre macérée entre les orteils, prurit ou fissures. Grand pli et peau glabre, regarder forme, bordure, humidité et extension. Teigne du cuir chevelu : avis médical pour confirmer et traiter, un topique seul ne suffit pas. Pityriasis versicolor, dyschromie avec fines squames, avis pour traitement adapté. Le cours cite kétoconazole local dans différentes présentations, avec exemple de monodose moussante à rincer après 5 min. Vérifier la notice selon indication.\n**Lamisilate Monodose 1 %.** Chez l’adulte, une application unique sur les deux pieds, y compris si un seul semble atteint. Nettoyer/sécher, étaler selon la notice, ne pas masser, attendre le séchage et ne pas laver pendant 24 h. Les crèmes, solutions et poudres ont leurs propres durées. Éviter un dermocorticoïde seul sur une suspicion de mycose.",
+      "dermaLamisilate"
+    ]
+  ],
+  "Mycoses génitales": [
+    [
+      "differentiels",
+      "Vulve, vagin et diagnostics différentiels",
+      "La vulvite touche l’extérieur, la vaginite l’intérieur. Candidose évoquée devant prurit, irritation et pertes blanchâtres, parfois dysurie externe. Antibiotiques, grossesse et diabète augmentent le risque. Pertes verdâtres, mousseuses, malodorantes, fièvre, douleurs pelviennes ou risque d’IST nécessitent une évaluation. Le CM cite métronidazole ou clindamycine pour vaginose, et métronidazole ou secnidazole pour trichomonose selon indication médicale. Le partenaire n’a pas à être traité systématiquement pour une candidose asymptomatique.\nVérifier dose, forme (ovule, capsule, comprimé vaginal, crème) et intervalle de répétition sur la notice. Plusieurs présentations fragilisent certains préservatifs. Suivre les consignes de la spécialité pour le matériau, les rapports et les protections menstruelles.",
+      "dermaVaginal"
+    ]
+  ],
+  "Impétigo": [
+    [
+      "tableau-info",
+      "Formes graves · tableau indiqué « info » en diapo 57",
+      "Retenir l’orientation, l’hygiène et la distinction entre la mupirocine locale des formes limitées sur prescription (2–3 fois/j 5 j) et l’antibiothérapie orale des formes graves. Pour consulter la diapo, exemples de formes graves sur 7 jours : adulte pristinamycine 1 g 3 fois/j ou céfalexine 2–4 g/j, enfant amoxicilline–acide clavulanique 80 mg/kg/j (sur l’amoxicilline) ou céfadroxil 100 mg/kg/j. Le tableau cite la josamycine en alternative pédiatrique. Pour la pratique, vérifier la recommandation actualisée, les prélèvements et la disponibilité. Le ronéo classe ce tableau des formes graves à titre informatif.",
+      "impetigo"
+    ]
+  ],
+  "Érysipèle / DHBNN": [
+    [
+      "tableau",
+      "Cas particuliers du tableau de la diapo 59",
+      "Adulte, amoxicilline 50 mg/kg/j en 3 prises, max. 6 g/j, 7 jours dans le cours. Enfant, amoxicilline–acide clavulanique 80 mg/kg/j en amoxicilline en 3 prises, max. 3 g/j, 7 jours. Si allergie chez l’enfant, le tableau cite clindamycine 40 mg/kg/j en 3 prises au-delà de 6 ans, ou cotrimoxazole (30 mg/kg/j de sulfaméthoxazole) chez le plus jeune. Après morsure adulte, amoxicilline–acide clavulanique (50 mg/kg/j sur l’amoxicilline, plafonds 6 g d’amoxicilline et 375 mg de clavulanate/j dans le tableau) et avis spécialisé si allergie. Exposition professionnelle avec suspicion d’érysipéloïde, amoxicilline sur prescription. Le tableau cite une prophylaxie des récidives par benzathine-benzylpénicilline ou pénicilline V, alternative azithromycine, sous suivi spécialisé. **Pour le comptoir, évaluer la vitesse d’extension, la douleur disproportionnée et l’état général pour orienter sans délai.**",
+      "dermaBacterien"
+    ]
+  ],
+  "Furoncle": [
+    [
+      "formes",
+      "Isolé, compliqué ou récidivant",
+      "Isolé, nettoyage à l’eau et au savon et protection. Absence d’amélioration, avis pour évaluer un drainage. Si abcès, lésion du visage, lésions multiples, fièvre ou terrain fragile, adresser. Le CM cite clindamycine 1,8 g/j en 3 prises (jusqu’à 2,4 g/j si >100 kg) ou pristinamycine 1 g 3 fois/j pendant 5 jours dans les formes compliquées de l’adulte, sur ordonnance. La fusidique locale ou la mupirocine ne remplacent pas cette évaluation.",
+      "dermaBacterien"
+    ]
+  ],
+  "Panaris péri-unguéal": [
+    [
+      "risque",
+      "Distinguer début inflammatoire et abcès",
+      "Traumatisme, morsure d’ongle ou ongle incarné, demander délai, douleur pulsatile, pus, fièvre, diabète, immunodépression et vaccination antitétanique. Le cours propose eau-savon, séchage, pansement sec, bains d’eau chaude non brûlante 15 min 4 fois/j au stade précoce. Ne pas inciser au comptoir. Avis rapide si abcès, aggravation, terrain fragile ou absence d’amélioration à J3. La diapo 63 donne comme exemple sur prescription la cloxacilline 50 mg/kg/j en 3 prises, max. 4 g/j, 7 jours chez les sujets à risque. Vérifier la stratégie actuelle avec le prescripteur."
+    ]
+  ],
+  "Acné": [
+    [
+      "graduation",
+      "Grades du cours, traitement et contrôle de délivrance",
+      "L’échelle de la diapo 67 va du grade 1 (très léger) au grade 5 (très sévère). Grades 1–2, topiques peroxyde de benzoyle et/ou rétinoïde selon présentation. Grade 3, association de topiques ou cycline orale avec topiques, selon étendue. Grade 4, cycline et topiques, isotrétinoïne à discuter rapidement si cicatrices ou récidive. Grade 5, isotrétinoïne orale d’emblée chez le spécialiste. Réévaluation généralement à 3 mois, entretien local possible (adapalène avec ou sans peroxyde de benzoyle).\n**Au comptoir.** Curaspot gel à rincer, 1–2 fois/j (peau sensible, 1 fois/j), laisser de 1 à 5 minutes puis rincer et sécher. Éviter yeux/muqueuses, prévoir irritation et décoloration du linge. La diapo distingue Cutacnyl selon dosage, trétinoïne (Effederm, Ketrel, Retacnyl), adapalène (Differine), clindamycine locale et associations (Zanea, Encallik, Erylik, Epiduo 0,1/2,5 et 0,3/2,5), selon prescription et disponibilité. Distinguer une association fixe d’un produit à l’érythromycine seule (Eryfluid, Erythrogel).\n**Oral.** Cyclines avec assez d’eau, éviter le coucher immédiat et espacer les sels minéraux conformément à la notice. Éviter association cyclines + isotrétinoïne (HTIC). La diapo donne pour l’isotrétinoïne un repère initial autour de 0,5 mg/kg/j, avec doses inférieures dans certaines situations. Contrôler prescription initiale spécialisée et programme de prévention de grossesse, délai de délivrance de 7 jours pour les patientes concernées, surveillance de l’humeur, du bilan hépatique et des lipides. Conseiller hydratant, baume à lèvres et photoprotection.",
+      "dermaCuraspot"
+    ]
+  ],
+  "Rosacée": [
+    [
+      "difference",
+      "Différencier rosacée et acné",
+      "Les bouffées vasomotrices, télangiectasies et rougeur centrofaciale dominent. Les papulopustules peuvent ressembler à l’acné, dont les comédons sont un indice. Demander gêne ou irritation oculaire et orienter si nécessaire. Les expositions au chaud/froid, alcool et plats épicés peuvent déclencher des poussées. Le cours cite Mirvaso (brimonidine) pour l’érythème et Soolantra (ivermectine) pour les formes inflammatoires avec moins de recul. Vérifier indication et forme avant de comparer au métronidazole ou à l’acide azélaïque."
+    ]
+  ],
+  "Psoriasis": [
+    [
+      "info-enstilar",
+      "Ce que le ronéo demande pour la délivrance",
+      "La diapo 75 donne Enstilar comme exemple à titre informatif. Le protocole détaillé est à vérifier à la délivrance. Plusieurs flacons peuvent être justifiés par la surface et la quantité prescrite. Exemples spécialisés de la diapo 76, acitrétine (Soriatane), méthotrexate, ciclosporine, aprémilast (Otezla), adalimumab et biosimilaires, risankizumab, étanercept et photothérapie UVB. Vérifier le cadre de prescription, la dose et le dispositif selon le produit."
+    ]
+  ],
+  "Dermatite séborrhéique": [
+    [
+      "zones",
+      "Adapter à la zone et distinguer attaque et entretien",
+      "Localisations grasses du visage (sourcils, ailes du nez), cuir chevelu, parfois thorax et autres zones pileuses. Poussées favorisées par le stress. Chez le nourrisson, croûtes de lait. Les exemples de shampooing ou mousse concernent le cuir chevelu, les crèmes le visage ou le thorax selon le produit. Réévaluer signe atypique, lésions étendues, surinfection ou échec. Les durées d’attaque et d’entretien citées sont celles du support, à vérifier selon le RCP ou la notice du produit."
+    ]
+  ],
+  "Hyperhidrose": [
+    [
+      "questions",
+      "Évaluer la transpiration et choisir la zone",
+      "Palmaire, plantaire, axillaire ou faciale. Hyperactivité sympathique selon le cours. Demander si c’est ancien, bilatéral ou localisé, si cela arrive la nuit, les traitements récents et le retentissement. Pour un antitranspirant aux sels d’aluminium, choisir une formule selon la zone. Appliquer sur peau saine et sèche selon sa notice, éviter après rasage ou sur peau irritée."
+    ]
+  ],
+  "Gelures": [
+    [
+      "stades",
+      "Identifier les stades et les signes d’alerte",
+      "Exposition prolongée au gel, surtout extrémités et visage. Première phase, peau blanche, engourdissement et picotements. Ensuite rougeur, œdème, bulles parfois hémorragiques et crevasses, avec risque de nécrose si sévère. Protéger du froid et réchauffer sans frottement ni chaleur directe. Si risque de regel, faire évaluer avant de réchauffer activement."
+    ]
+  ],
+  "Tatouages et piercings": [
+    [
+      "suivi",
+      "Soins selon la localisation et signes d’infection",
+      "Au tatouage, respecter le pansement conseillé, éviter produits alcoolisés et surveiller une rougeur croissante, un écoulement purulent, une douleur croissante ou de la fièvre. Après cicatrisation d’un piercing, conserver une hygiène douce, éviter les traumatismes et le retrait prolongé du bijou. Pendant la cicatrisation, adapter boissons, aliments et hygiène buccale, éviter piscine et frottements. En cas d’infection suspectée demander rapidement un avis, notamment au cartilage ou si fièvre."
+    ]
+  ],
+  "Cors, durillons, hyperkératose": [
+    [
+      "reperage",
+      "Reconnaître le mécanisme et choisir une protection",
+      "Le cor est localisé sur l’orteil, l’œil-de-perdrix entre deux orteils, le durillon sur la plante ou sur la paume. L’hallux valgus est une déformation du gros orteil dont les frottements peuvent être soulagés par une protection adaptée. Dans la diapo 88, Epitact illustre coussinet plantaire, digitube et protection hallux valgus. Choisir selon la zone de pression, la chaussure et la taille. En cas de diabète ou pied à risque, faire évaluer avant kératolyse ou limage."
+    ]
+  ],
+  "Kératose actinique": [
+    [
+      "consignes",
+      "Identifier une lésion et préparer la délivrance",
+      "Plaque rugueuse, rouge ou croûteuse d’une zone exposée au soleil. Orientation dermatologique systématique. L’imiquimod et le fluorouracile sont des traitements sur ordonnance, leurs schémas sont différents. Le cours demande de vérifier le protocole à chaque délivrance et d’expliquer réaction locale et photoprotection (exemples Sunsimed KA et AK Secure DM Protect). Réaction très intense ou signes généraux, contacter le prescripteur."
+    ]
+  ],
+  "Chenilles processionnaires": [
+    [
+      "eviction",
+      "Reconnaître l’exposition et orienter",
+      "Poils urticants transportés par le vent, même sans contact direct avec la chenille. Peau douloureuse et prurigineuse, papules ou œdème. Éloigner la personne, enlever les vêtements exposés et se rincer sans frotter. Atteinte oculaire ou douleur visuelle, avis urgent. Gêne respiratoire, gonflement de la gorge ou malaise, appeler le 15/112. Le cours cite les anti-H1 et les dermocorticoïdes pour les symptômes cutanés selon avis.",
+      "dermaChenilles"
+    ]
+  ],
+  "Urticaire": [
+    [
+      "triage",
+      "Papules fugaces ou angio-œdème",
+      "Papules surélevées prurigineuses, migratrices. Demander début, durée d’une lésion, déclencheur (pression, friction, froid, chaleur, soleil, aliments, contact latex/plante/animal), médicaments et signes généraux. Un œdème isolé sans plaques sous IEC ou autre médicament cité par le CM évoque notamment le mécanisme bradykinique. Une atteinte de la langue ou de la gorge est urgente, même sans urticaire.\nAntihistaminique en conseil seulement si tableau simple et spécialité adaptée. Vérifier âge, fonction rénale, dose et somnolence de la cétirizine. La limite d’âge et le schéma diffèrent entre spécialités et entre indications."
+    ]
+  ],
+  "Eczéma de contact / dermatite atopique": [
+    [
+      "comparer",
+      "Contact ou atopie, les questions qui aident",
+      "Contact, hypersensibilité retardée (24–48 h dans le cours), demander bijou, adhésif, cosmétique, médicament local, peinture ou exposition professionnelle et correspondance de la zone. L’éruption peut passer de l’érythème aux vésicules, suintement puis desquamation. Atopie, sécheresse et altération de la barrière favorisent inflammation puis grattage. Évolue par poussées, parfois associée à rhinite, asthme ou allergie alimentaire. Chez le nourrisson, les joues sont souvent atteintes. Plus tard, regarder plis, cou et visage.\nSoins quotidiens sur peau sèche non suintante, choisir le galénique selon sécheresse et acceptabilité (lait, émulsion, crème, baume, cérat). Suivre l’ordonnance pour traiter la poussée. Douleur, fièvre, vésicules groupées ou extension rapide justifient un examen urgent, en particulier si possible herpès sur eczéma."
+    ]
+  ],
+  "Alopécies": [
+    [
+      "types",
+      "Chute diffuse, androgénétique ou par plaques",
+      "Effluvium anagène, notamment après chimiothérapie, ou télogène après accouchement, fièvre ou traitement. Alopécie androgénétique, évolution progressive et terrain familial possible. Pelade, plaques glabres bien limitées. Chute soudaine, prurit, squames ou lésions, plaques, moins de 18 ans, avis médical.\n**Minoxidil.** 1 mL matin et soir sur cuir chevelu sec pour la présentation étudiée. La diapo indique 7 pressions mais la notice d’Alopexy 50 mg/mL indique 6 pulvérisations = 1 mL pour sa pompe. Contrôler appareil de mesure et concentration. Le 50 mg/mL est indiqué chez l’homme pour cette spécialité. Antécédents cardiaques, demander un avis médical avant usage. Prévenir irritation, vertiges ou palpitations et respecter le lavage des mains. **Ne pas appliquer sur un cuir chevelu lésé.**\n**Autres repères du cours.** Shampooing Dercos à l’aminexil, lotion Klorane citée dans le cours, compléments selon leur notice (bénéfice incertain). Fincrezo local, vérifier le nombre de pulvérisations prescrit et le risque de transfert. Finastéride oral 1 mg sur prescription avec attestation annuelle d’information partagée. Expliquer effets indésirables sexuels et troubles de l’humeur, signaler rapidement ces symptômes.",
+      "dermaMinoxidil"
+    ]
+  ],
+  "Lucite estivale bénigne": [
+    [
+      "signes",
+      "Repérer la distribution et prévenir la récidive",
+      "Après les premières expositions, UVA, papules ou vésicules très prurigineuses au décolleté, épaules, bras ou pieds, visage moins souvent. Demander produits ou médicaments photosensibilisants, délai et épisodes antérieurs. Réduire l’exposition solaire, vêtements couvrants et produit à bonne protection UVA. Vérifier le diagnostic si lésions inhabituelles, réaction importante ou persistance."
+    ]
+  ],
+  "Protection solaire": [
+    [
+      "indices",
+      "Indice UV, phototype et quantité",
+      "Diapos 110–115. UV 1–2 bas, 3–5 modérés, 6–7 élevés, 8–10 très élevés, 11+ extrêmes. Se protéger dès UV 3. Ombre, vêtements, lunettes et chapeau, notamment aux heures les plus exposées (repère CM, 12–16 h en métropole, 11–15 h dans les DROM). Protéger particulièrement le jeune enfant. Les UV ont des effets aigus (érythème, coup de chaleur associé à l’exposition) et cumulatifs (photovieillissement, kératoses, carcinomes, mélanome). Apprendre ABCDE et faire examiner une lésion qui évolue.\nLe ronéo indique de ne pas apprendre par cœur le tableau des phototypes. Retenir que le SPF dépend de la sensibilité et de l’exposition. Pour peau très sensible ou UV intenses, viser haute à très haute protection, souvent SPF 50+. Chercher le logo UVA. Quantité testée 2 mg/cm². Réappliquer toutes les 2 h et après baignade ou essuyage. Les exemples de filtres minéraux sont oxyde de zinc et dioxyde de titane, les filtres organiques peuvent être combinés. Adapter la forme, la résistance à l’eau, le parfum et l’alcool à l’usage et au terrain. Les produits après-soleil hydratent."
+    ]
+  ],
+  "Dermocorticoïdes": [
+    [
+      "repere-classes",
+      "Activité et galénique · tableau à consulter",
+      "La numérotation des classes varie selon les référentiels. Le ronéo précise que le détail de la classification du tableau n’est pas demandé à l’examen. Repères de la diapo 120, très forte clobétasol (Clarelux, Clobex, Dermoval) ou Diprolène, forte Betneval, Betesil, Diprosone, Efficort, Epitopic 0,05 %, Flixovate, Locatop, Locoïd, Nérisone, modérée Epitopic 0,02 %, Locapred, Tridésonit, faible hydrocortisone (Cortapaisyl, Cortisédermyl, Dermofénac). Vérifier spécialité et galénique. Les différences d’excipient expliquent que Diprosone et Diprolène, ou Locapred et Locatop, n’aient pas la même activité malgré une DCI commune.\nPuissance et forme selon site, âge et épaisseur. Paupières, visage, plis, peau d’enfant : zones à risque qui nécessitent un choix adapté par le prescripteur. Pommade pour plaques sèches, crème pour zones moins sèches ou plis selon prescription, lotion/gel pour zones pileuses, shampooing pour cuir chevelu, emplâtre pour certaines plaques résistantes. Éviter les véhicules alcoolisés sur peau suintante. Les schémas des diapos 124–125 illustrent des prescriptions possibles, à adapter à la dermatose."
+    ],
+    [
+      "unite-phalangette",
+      "Unité phalangette et quantité réelle",
+      "C’est un trait de crème sur la dernière phalange de l’index adulte, environ 0,5 g pour deux surfaces de paume. Exemple, quatre surfaces de paume nécessitent environ deux unités, soit 1 g par application. À une application/j pendant 10 jours, environ 10 g. Le nombre de tubes dépend de la surface et de la durée. Pour consulter le tableau de la diapo 123, un membre supérieur entier main comprise représente 1 unité à 3–6 mois, 1,5 à 1–2 ans, 2 à 3–5 ans, 2,5 à 6–10 ans, 4 à 12 ans et chez l’adulte.\nLes dermocorticoïdes agissent sur les récepteurs intracellulaires, modulent la transcription et réduisent les médiateurs inflammatoires. L’effet réservoir de la couche cornée explique la fréquence souvent quotidienne. Traitement selon l’ordonnance, sur les zones atteintes. Expliquer le risque d’atrophie en cas d’usage prolongé ou sur zones fragiles et éviter l’application sur une infection non traitée."
+    ]
+  ]
+};
+  const sourcesDermatologie = {
+  "dermaActivir": [
+    "RCP · Valaciclovir, schéma oral de l’herpès labial",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/64914777/extrait"
+  ],
+  "dermaVaricelle": [
+    "Assurance Maladie · Varicelle, soins et consultation",
+    "https://www.ameli.fr/assure/sante/themes/varicelle/que-faire-cas-faut-consulter"
+  ],
+  "dermaZona": [
+    "Assurance Maladie · Traitement et prévention du zona",
+    "https://www.ameli.fr/assure/sante/themes/zona/consultation-traitement-zona"
+  ],
+  "dermaPoux": [
+    "Assurance Maladie · Traitement des poux",
+    "https://www.ameli.fr/assure/sante/themes/poux/bons-reflexes"
+  ],
+  "dermaGale": [
+    "Assurance Maladie · Traitement de la gale",
+    "https://www.ameli.fr/assure/sante/themes/gale/traitement-mesures-prendre"
+  ],
+  "dermaLyme": [
+    "HAS · Antibiothérapie de la borréliose de Lyme, 2025",
+    "https://www.has-sante.fr/upload/docs/application/pdf/2025-02/fiche_pratique_-_antibiotherapie_recommandee_dans_la_borreliose_de_lyme.pdf"
+  ],
+  "dermaLamisilate": [
+    "RCP · Lamisilate Monodose 1 %",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/67758027/extrait"
+  ],
+  "dermaVaginal": [
+    "RCP · Mycohydralin 500 mg comprimé vaginal",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/68001621/extrait"
+  ],
+  "dermaBacterien": [
+    "HAS · Antibiothérapies des infections courantes",
+    "https://www.has-sante.fr/jcms/p_3537539/fr/choix-et-durees-d-antibiotherapie-preconisees-dans-les-infections-bacteriennes-courantes-synthese"
+  ],
+  "dermaCuraspot": [
+    "RCP · Curaspot gel à rincer",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/64401746/extrait"
+  ],
+  "dermaChenilles": [
+    "Anses · Chenilles processionnaires",
+    "https://www.anses.fr/fr/content/les-chenilles-processionnaires-des-chenilles-urticantes-ne-pas-toucher-ni-approcher"
+  ],
+  "dermaMinoxidil": [
+    "RCP · Alopexy 50 mg/mL",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/69301899/extrait"
+  ],
+  "dermaFina": [
+    "Ordre des pharmaciens · Attestation finastéride 1 mg",
+    "https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/finasteride-1-mg-l-attestation-d-information-partagee-necessaire-pour-toute-dispensation"
+  ],
+  "dermaTopiscab": [
+    "RCP · Topiscab",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/61712553/extrait"
+  ],
+  "dermaAscabiol": [
+    "RCP · Ascabiol",
+    "https://base-donnees-publique.medicaments.gouv.fr/medicament/69516026/extrait"
+  ]
+};
+  const produitsDermatologie = {
+    "Herpès labial": ["activir"],
+    "Poux": ["pouxit"],
+    "Onychomycoses": ["loceryl", "myconail"]
+  };
+  Object.assign(D.SRC, {
+    dermatoCM4: {label:"Ronéo de dermatologie · CM4, 22/09/2026", url:"https://drive.google.com/file/d/1EnswrGPkAJUgNCDti38BteVUtzrbGFf2/view"},
+    dermatoCM5: {label:"Ronéo de dermatologie · CM5, 22/09/2026", url:"https://drive.google.com/file/d/13XrU6ODmYg--VVHRyTSyCHAdpraJBF0I/view"},
+    dermatoED23: {label:"Ronéo de l’ED 1, partie 2 · Cas 23", url:"https://drive.google.com/file/d/1wMmg7TMtuQZsSF5oR-b7qFNbBjdrDeVq/view"}
+  });
+  Object.assign(FICHES_COURS.find(f => f.id === "dermato"), {
+    source:"Thomas Petit · Diaporama Dermatologie PH6 (129 diapos), ronéos CM4–CM5 et ED 1, cas 23",
+    exam:"**Pour l’oral** · décrire la lésion et son évolution, rechercher le terrain à risque, annoncer l’orientation et expliquer le geste ou le produit. Dans l’ED 1, cas 23, préciser qui est infesté, l’asthme, la lotion choisie, la pose, le peigne et le linge. Pour l’ongle, vérifier l’atteinte de la base et la neuropathie avant de parler de vernis.",
+    informative:"D’après les supports, les noms et doses de l’antibiothérapie orale de l’impétigo grave, le protocole détaillé d’Enstilar, le tableau des phototypes et la numérotation des classes de dermocorticoïdes sont des repères à consulter. Pour Enstilar et les traitements spécialisés, retrouver le protocole à chaque délivrance.",
+    references:["dermatoCM4","dermatoCM5","dermatoED23"],
+    status:"Fiche détaillée"
+  });
+
   const PEC_GROUPES = [
     {titre:"Dermatoses virales",cles:["Verrues","Condylomes","Molluscum contagiosum","Herpès labial","Varicelle","Zona"]},
     {titre:"Dermatoses parasitaires",cles:["Poux","Gale","Tiques"]},
@@ -9313,6 +9639,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       : esc(p.titre.match(/p\. .*/)?.[0] || "");
     return `<details class="fc-accordion fc-condition"><summary><span>${esc(nom)}</span><span class="fc-chevron">⌄</span></summary>
       <div class="fc-detail pec-content">${topic.cards.map(card => `<section class="pec-block"><h4>${esc(card.title)}</h4>${pecRecallAnswer(card)}</section>`).join("")}
+      ${encartProduits(produitsDermatologie[nom], nom === "Onychomycoses" ? "Comparer les vernis sur une atteinte limitée" : "Produit illustré dans le cas")}
       <p class="fc-secondary">Diaporama de M. Petit · ${source}</p></div></details>`;
 
   };
@@ -11426,6 +11753,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   ]
 };
   const PEC_RECALL_SOURCES = {
+    ...sourcesDermatologie,
     zona: ["Assurance Maladie · Zona", "https://www.ameli.fr/assure/sante/themes/zona/bons-reflexes-cas-faut-consulter"],
     impetigo: ["HAS · Impétigo", "https://www.has-sante.fr/jcms/p_3282449/fr/"],
     urticaire: ["Assurance Maladie · Urticaire", "https://www.ameli.fr/assure/sante/themes/urticaire/que-faire-cas-faut-consulter"],
@@ -11489,7 +11817,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
               }),
               pecCard(prefix + "/conseils", "Conseils officinaux", () => renderPecPoints(part.conseils)),
             ];
-        const additions = PEC_RECALL_DERMATO[name] || [];
+        const additions = [...(PEC_RECALL_DERMATO[name] || []), ...(complementsDermatologie[name] || [])];
         const revised = new Map(additions.map(([key, title, notes, source]) => {
           const id = prefix + "/" + key;
           return [id, pecCard(id, title, () => renderPecPoints(notes), source)];
@@ -12118,7 +12446,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     67119691
   ],
   "beclo": [
-    "Humex Rhume des foins 50 µg/dose",
+    "Humex Rhume des foins à la béclométasone 50 µg/dose · 100 doses",
     "Béclométasone • suspension nasale",
     "Pour la rhinite allergique saisonnière à partir de 15 ans. Ne pas instiller dans l’œil.",
     "1 pulvérisation dans chaque narine 4 fois par jour pendant l’exposition aux pollens. Réévaluer si persistance.",
@@ -12191,8 +12519,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     "https://www.pharmazon.fr/sachets-7g-boite-de-10-adiaril.html"
   ],
   "pouxit": [
-    "https://cdn.redcare-pharmacie.fr/images/F00/555/204/F00555204-p3.jpg",
-    "https://www.redcare-pharmacie.fr/hygiene-et-sante/F00555204/pouxit-xf-lotion-anti-poux-et-lentes-sans-insecticide.htm"
+    "https://www.illicopharma.com/93060-thickbox_default/pouxit-xf-lotion-traitement-anti-poux-lentes-100ml.jpg",
+    "https://www.illicopharma.com/traitement-anti-poux/1133-pouxit-xf-lotion-traitement-anti-poux-lentes-100ml-3401596695491.html"
   ],
   "comprime1": [
     "https://cdn.redcare-pharmacie.fr/images/F10/000/446/F10000446-p15.jpg",
@@ -12219,8 +12547,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     "https://www.illicopharma.com/doliprane-efferalgan-dafalgan/2463-doliprane-500mg-16-gelules-3400934507786.html"
   ],
   "beclo": [
-    "https://pharmaciedesrochettes.fr/resize/600x600/media/finish/img/normal/84/19746-humex-rhume-des-foins-suspension-pour-pulverisation-nasale-100-doses-2x.jpg",
-    "https://pharmaciedesrochettes.fr/produit/humex-rhume-des-foins-suspension-pour-pulverisation-nasale-100-doses"
+    "https://www.pharmacie-urrugne.com/resize/800x800/media/finish/img/origin/41/3400934321313-humex-rhume-des-foins-50-g-dose-spray-nasal.png",
+    "https://www.pharmacie-urrugne.com/produit/humex-rhume-des-foins"
   ],
   "cetirizine": [
     "https://media.pharmaciedesdrakkars.com/media/images/products/w-532-h-532-zc-2-zyrtecset-autre5-1709119221.jpg",
@@ -12263,6 +12591,24 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   })) {
     const cas = D.CAS.find(c => c.id === id);
     cas.sources = [...new Set([...(cas.sources || []), ...refs])];
+  }
+
+    Object.assign(D.PRODUITS_COMPTOIR.loceryl, {
+    image:"https://cdn.redcare-pharmacie.fr/images/F10/58/127/F10058127-p15.jpg",
+    credit:"https://www.redcare-pharmacie.fr/medicaments/F10058127/loceryl-amorolfine-5.htm",
+    usage:"Amorolfine pour une atteinte limitée après vérification de l’ongle et du terrain. Le vernis résiste à l’eau.",
+    posologie:"1 à 2 applications par semaine. Retirer le vernis antérieur, limer la partie atteinte avec une lime réservée à cet usage, nettoyer, appliquer et nettoyer la spatule selon la notice."
+  });
+  Object.assign(D.PRODUITS_COMPTOIR.myconail, {
+    image:"https://cdn.pharma-gdd.com/cache/product_thumbnail/6d79636f6e61696c2d626f782d66722d336451681e0d.jpg",
+    credit:"https://www.pharma-gdd.com/fr/mycose-des-ongles",
+    usage:"Ciclopirox pour une atteinte limitée après vérification de l’ongle et du terrain. Vernis hydrosoluble.",
+    posologie:"1 fois par jour le soir. Laver et sécher, appliquer sur tout l’ongle, 5 mm autour et si possible sous le bord libre, sans limage ni dissolvant. Laisser sécher 30 secondes et ne pas mouiller pendant 6 h."
+  });
+  pratiquesPEC["petit-ed1-23"].note += " L’ED conseille aussi de laver le linge en contact (dont doudou, bonnet, oreiller et manteau), de recourir au sèche-linge chaud quand l’étiquette le permet et de vérifier la notice si un produit d’environnement est utilisé. Il faut aspirer, aérer et tenir l’enfant asthmatique et les animaux hors de la pièce.";
+  for (const [id, source] of [["c10","dermatoCM4"],["c11","dermatoCM4"],["petit-ongle","dermatoCM4"],["petit-ed1-23","dermatoED23"]]) {
+    const cas = D.CAS.find(c => c.id === id);
+    cas.sources = [...new Set([...(cas.sources || []), source])];
   }
 
   const brulureMain = D.CAS.find(c=>c.id==="c20");
@@ -12310,7 +12656,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${ids.map(id => {
         const p = D.PRODUITS_COMPTOIR[id];
         return `<article class="card produit-conseil">
-          ${p.image ? `<a href="${esc(p.credit||p.image)}" target="_blank" rel="noopener noreferrer" style="max-width:min(100px,23vw)" class="small"><img src="${esc(p.image)}" width="100" height="100" loading="lazy" referrerpolicy="no-referrer" alt="${esc(p.nom)}" onerror="this.hidden=true"><br>Voir le visuel ↗</a>` : ""}
+          ${p.image ? `<a href="${esc(p.credit||p.image)}" target="_blank" rel="noopener noreferrer" style="max-width:min(100px,23vw)" class="small"><img src="${esc(p.image)}" width="100" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(p.nom)}" onerror="this.hidden=true"><span class="produit-credit">Voir le visuel ↗</span></a>` : ""}
           <div class="stack"><h3>${esc(p.nom)}</h3><p class="small">${esc(p.type)}</p>
           <p>${esc(p.usage)}</p><p><strong>Mode d’emploi</strong> · ${esc(p.posologie)}</p>
           <p class="small">${sources([p.source])}</p></div></article>`;
