@@ -13636,8 +13636,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
           <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}
           ${section.references?.length ? '<p class="fc-secondary">' + sources(section.references) + '</p>' : ""}</section>`).join("")
-          : `${f.sections.length ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
-            <div class="fc-detail stack">${f.sections.map(section => `<section><h3>${esc(section.title)}</h3>${ulf(section.items)}</section>`).join("")}</div></details>` : ""}
+          : `${f.sections.some(section => section.items?.length) ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
+            <div class="fc-detail stack">${f.sections.filter(section => section.items?.length).map(section => `<section><h3>${esc(section.title)}</h3>${ulf(section.items)}</section>`).join("")}</div></details>` : ""}
             ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] && f.id !== "ophtalmo" ? encartCoursPEC(f.id) : f.id === "ophtalmo" ? situationsFiche(f) : encartDisp(f)}`}
       </div>
       ${f.informative ? `<section class="fc-info"><strong>À titre informatif — ne pas apprendre les détails signalés</strong><p>${fmt(f.informative)}</p></section>` : ""}
