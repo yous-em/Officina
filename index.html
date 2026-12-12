@@ -115,13 +115,33 @@ button.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--i
 .statut.verifie { background: var(--ok-bg); color: var(--ok); }
 .statut.partiel, .statut.a_verifier { background: #ECEFEE; color: var(--ink-2); border: 1px dashed var(--ink-3); }
 
-/* Gravité : couleur + forme */
+/* Repères visuels VIDAL */
+:root {
+  --vidal-ci: #cf123d;
+  --vidal-asdec: #ff4325;
+  --vidal-pe: #fa7c01;
+  --vidal-apec: #ffdd2b;
+}
+.grav.ci, .sigle-vidal.ci, .risques-grossesse .ci { background: var(--vidal-ci); color: #fff; }
+.grav.asdec, .sigle-vidal.asdec, .risques-grossesse .asdec { background: var(--vidal-asdec); color: #210900; }
+.grav.pe, .sigle-vidal.pe, .risques-grossesse .pe { background: var(--vidal-pe); color: #221000; }
+.grav.apec, .sigle-vidal.apec, .risques-grossesse .apec { background: var(--vidal-apec); color: #292000; }
+.grav .sigle-vidal { border: 1px solid currentColor; }
+.sigle-vidal { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 1.65em; height: 1.65em; padding-inline: .18em; border-radius: 50%; font: 700 .88em/1 system-ui, sans-serif; vertical-align: middle; flex-shrink: 0; }
+.sigle-vidal.ci { border-radius: .2em; }
+.sigle-vidal.inline { margin-inline-end: .38em; }
+.legende-vidal summary { cursor: pointer; font-weight: 600; }
+.legende-vidal .stack { gap: 7px; padding-top: 8px; }
+.legende-vidal p { font-size: .86rem; }
+.risques-grossesse { min-width: 20rem; text-align: center; }
+.risques-grossesse th, .risques-grossesse td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; font-size: .8rem; }
+.risques-grossesse th { background: #e8e8e8; color: #252525; }
+.risques-grossesse th[scope="col"]:not([rowspan]) { width: 7.5%; }
+.risques-grossesse .sigle-vidal { border: 1px solid currentColor; }
+.risques-molecule { border-top: 1px solid var(--line); padding-top: 12px; }
+
 .grav { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px 3px 7px; border-radius: 8px; }
 .grav svg { width: 15px; height: 15px; flex-shrink: 0; }
-.grav.ci { background: var(--g-ci-bg); color: var(--g-ci); }
-.grav.asdec { background: var(--g-asdec-bg); color: var(--g-asdec); }
-.grav.pe { background: var(--g-pe-bg); color: var(--g-pe); }
-.grav.apec { background: var(--g-apec-bg); color: var(--g-apec); }
 .grav.poso { background: var(--g-poso-bg); color: var(--g-poso); }
 .grav.inap { background: var(--g-inap-bg); color: var(--g-inap); }
 .grav.reg { background: var(--g-reg-bg); color: var(--g-reg); }
@@ -9349,17 +9369,36 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   };
   const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ""}</svg>`;
   const FORME = {
-    ci: '<polygon points="5,1 11,1 15,5 15,11 11,15 5,15 1,11 1,5"/>',
-    asdec: '<polygon points="8,1.5 15,14.5 1,14.5"/>',
-    pe: '<polygon points="8,1 15,8 8,15 1,8"/>',
-    apec: '<circle cx="8" cy="8" r="7"/>',
     poso: '<rect x="2" y="2" width="12" height="12" rx="1"/>',
     inap: '<polygon points="8,1 15,6.5 12.5,15 3.5,15 1,6.5"/>',
     reg: '<path d="M3 1h7l3 3v11H3z"/>',
     ok: '<path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.6 5.3L7.3 10.9 4.5 8.2l1-1 1.8 1.7 3.3-3.6z"/>'
   };
-  const forme = (n) => `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${FORME[n]}</svg>`;
+  const SIGLES_VIDAL = { ci: "X", asdec: "III", pe: "II", apec: "I" };
+  const sigleVidal = (n, seul = false) => `<span class="sigle-vidal ${n}${seul ? " inline" : ""}"${seul ? ` role="img" aria-label="${esc(D.NIVEAUX[n].label)}" title="${esc(D.NIVEAUX[n].label)}"` : ' aria-hidden="true"'}>${SIGLES_VIDAL[n]}</span>`;
+  const forme = (n) => SIGLES_VIDAL[n] ? sigleVidal(n) : `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${FORME[n]}</svg>`;
   const grav = (n, long) => `<span class="grav ${n}">${forme(n)}${esc(long ? D.NIVEAUX[n].label : D.NIVEAUX[n].court)}</span>`;
+  const legendeVidal = () => `<details class="legende-vidal"><summary>Légende X · III · II · I</summary><div class="stack">
+    <p>${grav("ci", true)} Ne pas utiliser dans la situation indiquée.</p>
+    <p>${grav("asdec", true)} À éviter. Si indispensable, décision médicale et surveillance adaptée.</p>
+    <p>${grav("pe", true)} Respecter les adaptations ou la surveillance précisées.</p>
+    <p>${grav("apec", true)} Risque à évaluer au cas par cas, sans conduite standard.</p>
+    <p>Pour la grossesse et l’allaitement, III signifie « contre-indication relative » et II « précaution ».</p>
+    <p><a href="https://www.ameli.fr/assure/sante/medicaments/effets-indesirables-et-interactions-lies-aux-medicaments/interactions-medicamenteuses" target="_blank" rel="noopener">Niveaux d’interaction · Assurance Maladie</a></p>
+  </div></details>`;
+
+  // Repères dans les textes de correction qui nomment explicitement le niveau.
+  const RANG_TEXTE = /^(?:(?:\*\*)?)(association (?:déconseillée|contre[-‑ ]indiquée)|contre[-‑ ]indiqu[ée](?:e?s?)|contre[-‑ ]indication(?: absolue| relative)?|pr[ée]caution d['’]emploi|[àa] prendre en compte)(?![\p{L}-])([^.!?;\n]*)/iu;
+  function texteRisque(texte) {
+    return String(texte ?? "").split(/([.!?;]\s+|:\s+|\n)/).map(segment => {
+      const match = segment.trimStart().match(RANG_TEXTE);
+      if (!match || /^\s*(?:\*\*)?\s*(?:[?]|ou non[- ]conformité|à vérifier|à confirmer|à exclure)/i.test(match[2]) || /^(?:s\s|s?:|s?$)/i.test(match[2]) && /^contre.*indication$/i.test(match[1])) return fmt(segment);
+      const libelle = match[1].toLowerCase();
+      const n = libelle.includes("relative") || libelle === "association déconseillée" ? "asdec"
+        : libelle.includes("contre") ? "ci" : libelle.startsWith("pr") ? "pe" : "apec";
+      return sigleVidal(n, true) + fmt(segment);
+    }).join("");
+  }
   const STATUT = { verifie: "Vérifié", partiel: "Vérifié en partie", a_verifier: "À vérifier" };
   const statut = (s) => `<span class="statut ${s}">${STATUT[s]}</span>`;
   const sources = (ids) => (ids || []).map((k) => D.SRC[k].url ? `<a href="${D.SRC[k].url}" target="_blank" rel="noopener">${esc(D.SRC[k].label)}</a>` : esc(D.SRC[k].label)).join(" · ");
@@ -13713,8 +13752,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${fiche?`<p class="small">${esc(origineCas(c))}</p><p class="small">${sources(c.sources)}</p><p>${esc(c.patient)}</p><p class="citation">« ${esc(c.demande)} »</p>
         <h3>Les questions à poser</h3>${c.questions.filter(q=>q.attendue).map(q=>`<div><strong>${esc(q.q)}</strong><p>« ${esc(q.r)} »</p><p class="small">${fmt(q.pourquoi||"")}</p></div>`).join("")}
         <h3>${fmt(c.hypothese.attendu)}</h3>${ulf(c.hypothese.mecanisme)}
-        <p><strong>${esc(choix.texte)}</strong></p><p>${fmt(choix.pourquoi)}</p>${ulf(c.synthese)}
-        <details><summary>Pourquoi écarter les autres choix ?</summary>${c.options.filter(o=>!o.correct).map(o=>`<p><s>${esc(o.texte)}</s></p><p>${fmt(o.pourquoi)}</p>`).join("")}</details>`:""}
+        <p><strong>${esc(choix.texte)}</strong></p><p>${texteRisque(choix.pourquoi)}</p>${listeContreIndications(c.synthese)}
+        <details><summary>Pourquoi écarter les autres choix ?</summary>${c.options.filter(o=>!o.correct).map(o=>`<p><s>${esc(o.texte)}</s></p><p>${texteRisque(o.pourquoi)}</p>`).join("")}</details>`:""}
       ${p.note?`<section class="fc-focus"><h3>${c.numeroED ? "Repères de l’ED · cas " + c.numeroED : "Point de vigilance"}</h3><p>${esc(p.note)}</p></section>`:""}
       <section class="card stack"><h3>Comment le dire au comptoir</h3><p class="citation">« ${esc(p.a)} »</p>
       ${c.id==="c20"?sources(["brulureAmeli"]):""}</section>
@@ -13811,7 +13850,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   const toutesCartes = () => D.CARDS.map((c) => (store.edits[c.id] ? Object.assign({}, c, store.edits[c.id], { modifiee: true }) : c)).concat(store.custom.map((c) => Object.assign({ perso: true }, c)));
   const cartesActives = () => toutesCartes().filter((c) => !store.susp[c.id]);
   const DV = () => Object.assign({}, D, { CARDS: cartesActives() });
-  const verso = (c) => `<p class="cle">${fmt(c.cle)}</p>${(c.points || []).length ? `<dl class="pts">${c.points.map(([l, t]) => `<div>${l ? `<dt>${esc(l)}</dt>` : ""}<dd>${fmt(t)}</dd></div>`).join("")}</dl>` : ""}`;
+  const verso = (c) => `<p class="cle">${texteRisque(c.cle)}</p>${(c.points || []).length ? `<dl class="pts">${c.points.map(([l, t]) => `<div>${l ? `<dt>${esc(l)}</dt>` : ""}<dd>${texteRisque(t)}</dd></div>`).join("")}</dl>` : ""}`;
   function exempleOrdo(c) {
     if (c.miniOrdo) return "";
     for (const ordonnance of D.ORDOS) {
@@ -13843,7 +13882,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     const ul = (a) => (a.length ? `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>` : `<p class="small">Rien à signaler ici.</p>`);
     return `<div class="fiche">
       <div class="z poso"><h3>Posologie usuelle</h3>${ul(m.poso)}</div>
-      <div class="z alertes"><h3>Alertes</h3>${ul(m.alertes)}</div>
+      <div class="z alertes"><h3>Alertes</h3>${m.alertes.length ? listeContreIndications(m.alertes) : ul(m.alertes)}</div>
       <div class="z conseils"><h3>Conseils au comptoir</h3>${ul(m.conseils)}</div>
     </div>
     ${m.complementDermato ? `<div class="rflx"><h3 class="rtit">Priorité examen — CM4 Petit</h3><p>${fmt(m.complementDermato)}</p></div>` : ""}
@@ -13854,9 +13893,67 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     ${ids.map((id) => `<details class="rappel"><summary><span class="tile" style="width:30px;height:30px;border-radius:8px">${ic("medicaments")}</span><span class="grow">${esc(D.DRUGS[id].dci)}</span>${statut(D.DRUGS[id].statut)}</summary><div class="in stack">${fiche(id)}<button class="btn ghost" data-a="med-open" data-id="${id}">Ouvrir la fiche du médicament</button></div></details>`).join("")}
   </section>`;
   const rappelCours = (id) => { const r = D.RAPPELS[id]; return `<article class="card stack cours"><h3>Pour faire le lien</h3><h2>${esc(r.titre)}</h2><p class="muted">${esc(r.intro)}</p><div class="tablew"><table><thead><tr>${r.colonnes.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.lignes.map((l) => `<tr>${l.map((c) => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="reflexe">${esc(r.reflexe)}</p><p class="small">${statut(r.statut)} ${esc(r.note)}<br>${sources(r.sources)}</p></article>`; };
-  const GA = { ci: "Contre-indiqué", asdec: "Déconseillé", pe: "Avec précaution", ok: "Possible" };
+  const GA = { ci: "Contre-indication absolue", asdec: "Contre-indication relative", pe: "Précaution", apec: "À prendre en compte", ok: "Possible" };
   const ulf = (a) => `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
-  const dlf = (a) => `<dl class="pts">${a.map(([l, t]) => `<div><dt>${fmt(l)}</dt><dd>${fmt(t)}</dd></div>`).join("")}</dl>`;
+  const dlf = (a, render = fmt) => `<dl class="pts">${a.map(([l, t]) => `<div><dt>${fmt(l)}</dt><dd>${render(t)}</dd></div>`).join("")}</dl>`;
+  const grossesseVidal = {
+    ibuprofene: { source: "https://www.vidal.fr/medicaments/substances/ibuprofene-1844.html", forme: "Ibuprofène oral · comprimé 400 mg", mois: [[5, "pe"], [4, "ci"]], lait: "pe" },
+    leflunomide: { source: "https://www.vidal.fr/medicaments/substances/leflunomide-18942.html", forme: "Léflunomide · comprimé 20 mg", mois: [[9, "ci"]], lait: "ci" },
+    isotretinoine: { source: "https://www.vidal.fr/medicaments/substances/isotretinoine-1919.html", forme: "Isotrétinoïne orale · capsule molle 10 mg", mois: [[9, "ci"]], lait: "ci" }
+  };
+  const grossesseParTerme = {
+    ibuprofene: [["pe", "Avant 24 SA"], ["ci", "À partir de 24 SA"]],
+    ramipril: [["asdec", "1er trimestre"], ["ci", "2e et 3e trimestres"]],
+    ains: [["pe", "Avant 24 SA"], ["ci", "À partir de 24 SA"]],
+    iec: [["asdec", "1er trimestre"], ["ci", "2e et 3e trimestres"]],
+    ara2: [["asdec", "1er trimestre"], ["ci", "2e et 3e trimestres"]],
+    cyclines: [["ok", "1er trimestre"], ["ci", "À partir du 2e trimestre"]]
+  };
+  function coteGrossesse(n, texte) {
+    const t = String(texte || "").trim();
+    if (!t || /^sans objet/i.test(t) || /^\*?\*?non indiqu[ée]|^non utilis[ée]\.?$|^pas d['’]utilisation[. ]*$/.test(t.toLowerCase())) return "";
+    if (/^(?:à vérifier|vérifier|(?:aucune donnée|pas de donnée|données limitées)\.?$)/i.test(t)) return "";
+    if (n === "ci" && /^(?:non recommand|à éviter)/i.test(t)) return "asdec";
+    return n;
+  }
+  const pastilleGrossesse = (n) => GA[n] ? `<span class="grav ${n}">${forme(n)}${GA[n]}</span>` : "";
+  function tableauGrossesseVidal(v) {
+    const cellule = (n, mois) => `<td class="${n}" colspan="${mois}"><span class="sr-only">${GA[n]} </span><span aria-hidden="true">${sigleVidal(n)}</span></td>`;
+    return `<div class="tablew"><table class="risques-grossesse"><caption>${esc(v.forme)}</caption>
+      <thead><tr><th rowspan="2" scope="col">Risques</th><th colspan="9" scope="colgroup">Grossesse (mois)</th><th rowspan="2" scope="col">Allaitement</th></tr>
+      <tr>${Array.from({ length: 9 }, (_, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead>
+      <tbody><tr><th scope="row">VIDAL</th>${v.mois.map(([mois, n]) => cellule(n, mois)).join("")}${cellule(v.lait, 1)}</tr></tbody></table></div>
+      <p class="small"><a href="${esc(v.source)}" target="_blank" rel="noopener">Consulter le tableau VIDAL</a></p>`;
+  }
+  function risquesGrossesse(g, id, textes = []) {
+    const v = grossesseVidal[id], periodes = grossesseParTerme[id];
+    const paragraphe = (texte) => `<p>${fmt(texte || "Niveau non renseigné pour cette présentation. Vérifier la rubrique 4.6 du RCP et le CRAT.")}</p>`;
+    const bloc = (titre, n, texte, phases = null) => `<div class="ga"><h3>${titre}</h3>
+      ${phases ? phases.map(([code, t]) => `<div class="wrap">${pastilleGrossesse(code)} <span class="small">${esc(t)}</span></div>`).join("") : pastilleGrossesse(coteGrossesse(n, texte))}
+      ${paragraphe(texte)}</div>`;
+    return `${v ? tableauGrossesseVidal(v) : ""}
+      ${g ? '<p class="small">Repères de la fiche · voir ses sources et le RCP de la présentation.</p>' : ""}
+      <div class="gas">${bloc("Grossesse", g?.g, g?.gTexte, periodes)}${bloc("Allaitement", g?.a, g?.aTexte)}</div>
+      ${textes.length ? dlf(textes, texteRisque) : ""}
+      <p class="small">${g?.f ? `Fertilité · ${esc(g.f)}<br>` : ""}<a href="https://www.lecrat.fr/" target="_blank" rel="noopener">Consulter le CRAT</a></p>`;
+  }
+  function listeContreIndications(lignes, individuelles = false) {
+    return `<ul>${lignes.map(t => {
+      const miseEnForme = texteRisque(t);
+      const reserve = /aucune|pas de |sans objet|selon le cours|à vérifier|selon (?:la spécialité|le rcp)|prudence|non recommand|à éviter|^\**voir |^\**vérifier|^\**adapter|^\**orienter/i.test(t);
+      return `<li>${individuelles && !reserve && !miseEnForme.startsWith('<span class="sigle-vidal') ? sigleVidal("ci", true) : ""}${miseEnForme}</li>`;
+    }).join("")}</ul>`;
+  }
+  const listeInteractions = (lignes) => `<div class="stack">${lignes.map(([n, avec, quoi]) => `<div class="inter bord-${n}">${grav(n, true)}<p><strong>${esc(avec)}</strong></p><p class="muted">${fmt(quoi)}</p></div>`).join("")}</div>`;
+  function risquesMedicament(item, med, fiches) {
+    const c = med?.complet;
+    const points = fiches.flatMap(data => data.points).filter(([titre]) => /grossesse|allaitement|fertilit[ée]/i.test(titre));
+    return `<section class="stack risques-molecule">
+      <h3>Grossesse et allaitement</h3>${risquesGrossesse(c?.grossesse, item.drug || item.key, points)}
+      ${c?.ci?.length ? `<h3>Contre-indications</h3>${listeContreIndications(c.ci)}` : ""}
+      ${c?.interactions?.length ? `<h3>Interactions</h3>${listeInteractions(c.interactions)}` : ""}
+      ${legendeVidal()}</section>`;
+  }
   function ficheComplete(id, k) {
     const m = D.DRUGS[id], c = m.complet, g = c.grossesse;
     const secs = [
@@ -13864,9 +13961,9 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ["mecanisme", "Mécanisme", chaine(c.mecanisme)],
       ["indications", "Indications", ulf(c.indications)],
       ["posologies", "Posologies", dlf(c.posologies) + (c.plafonds.length ? `<h3>Plafonds imposés par une association</h3>${dlf(c.plafonds)}` : "") + `<h3>Mode d'administration</h3>${ulf(c.administration)}`],
-      ["ci", "Contre-indications", ulf(c.ci)],
-      ["interactions", "Interactions", `<div class="stack">${c.interactions.map(([n, avec, quoi]) => `<div class="inter bord-${n}">${grav(n)}<p><strong>${esc(avec)}</strong></p><p class="muted">${fmt(quoi)}</p></div>`).join("")}</div><p class="small">Niveaux indicatifs, déduits du RCP. À vérifier avant de s'y fier.</p>`],
-      ["grossesse", "Grossesse et allaitement", `<div class="gas"><div class="ga"><h3>Grossesse</h3><span class="grav ${g.g}">${forme(g.g)}${GA[g.g]}</span><p>${fmt(g.gTexte)}</p></div><div class="ga"><h3>Allaitement</h3><span class="grav ${g.a}">${forme(g.a)}${GA[g.a]}</span><p>${fmt(g.aTexte)}</p></div></div><p class="small">Fertilité : ${esc(g.f)} Pour aller plus loin : <a href="https://www.lecrat.fr" target="_blank" rel="noopener">CRAT</a> (non consulté pour cette fiche).</p>`],
+      ["ci", "Contre-indications", listeContreIndications(c.ci, true)],
+      ["interactions", "Interactions", listeInteractions(c.interactions) + legendeVidal()],
+      ["grossesse", "Grossesse et allaitement", risquesGrossesse(g, id)],
       ["ei", "Effets indésirables", `<h3>Fréquents</h3>${ulf(c.ei.frequents)}<h3>Plus rares</h3>${ulf(c.ei.rares)}<h3>Graves</h3><div class="graves">${ulf(c.ei.graves)}</div>${c.ei.classe ? `<p class="muted">${fmt(c.ei.classe)}</p>` : ""}`],
       ["surveillance", "Surveillance", ulf(c.surveillance)],
       ["cinetique", "Cinétique", ulf(c.cinetique)]
@@ -14094,15 +14191,15 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   function blocProbleme(o, c) {
     const p = c.p;
     return `<article class="corr bord-${p.niveau}">
-      <div class="zone stack" style="gap:8px"><h3>1 · Problème</h3><h2>${esc(p.titre)}</h2><div class="wrap">${grav(p.niveau, true)}<span class="chip">${p.priorite === 1 ? "Appel avant délivrance" : "Délivrer et surveiller"}</span></div>
+      <div class="zone stack" style="gap:8px"><h3>1 · Problème</h3><h2>${esc(p.titre)}</h2><div class="wrap">${[...new Set([p.niveau, ...p.sfpc.map(code => D.SFPC.inter.find(([k]) => k === code)?.[2]).filter(Boolean)])].map(n => grav(n, true)).join("")}<span class="chip">${p.priorite === 1 ? "Appel avant délivrance" : "Délivrer et surveiller"}</span></div>
         <div class="criteres"><span class="crit ${c.trouve ? "oui" : ""}">${c.trouve ? "Trouvé" : "Non trouvé"}</span><span class="crit ${c.niveau ? "oui" : ""}">Problème ${c.niveau ? "bien classé" : "à reclasser"}</span><span class="crit ${c.interv ? "oui" : ""}">Intervention ${c.interv ? "juste" : "à revoir"}</span><span class="crit ${c.priorite ? "oui" : ""}">Priorité ${c.priorite ? "juste" : "à revoir"}</span></div>
         <dl class="pts"><div><dt>4 · Problème</dt><dd>${p.sfpc.map((x) => `<mark>${esc(sfpcLabel(x))}</mark>`).join(" ou ")}</dd></div><div><dt>5 · Intervention</dt><dd>${p.interv.map((x) => esc(lib(D.SFPC.interventions, x))).join(" ou ")}</dd></div></dl></div>
       ${p.devenir ? `<div class="zone stack" style="gap:6px"><h3>6 · Devenir de l'intervention</h3><p>${esc(p.devenir.scenario)}</p><div class="wrap">${D.SFPC.devenirs.map(([k, t]) => { const ch = (S.ordo.dev || {})[p.id]; return `<button class="chip ${ch && k === p.devenir.code ? "bon" : ""}" data-a="dev" data-p="${p.id}" data-n="${k}" aria-pressed="${ch === k}">${k} · ${esc(t)}</button>`; }).join("")}</div>${(S.ordo.dev || {})[p.id] ? `<p class="small">${(S.ordo.dev || {})[p.id] === p.devenir.code ? "Bien coté." : "À recoter : " + esc(lib(D.SFPC.devenirs, p.devenir.code)) + "."}</p>` : ""}</div>` : ""}
       <div class="zone"><h3>2 · Mécanisme</h3>${chaine(p.mecanisme)}</div>
-      <div class="zone"><h3>3 · Conduite à tenir</h3><p>${esc(p.conduite)}</p></div>
+      <div class="zone"><h3>3 · Conduite à tenir</h3><p>${texteRisque(p.conduite)}</p></div>
       ${c.notes.length ? `<div class="zone stack" style="gap:6px"><h3>Votre analyse</h3>${c.notes.map((n) => `<p class="note-moi">${esc(n)}</p>`).join("")}</div>` : ""}
       ${c.trouve && !S.ordo.saved ? `<div class="zone stack" style="gap:8px"><h3>Comparez et évaluez-vous</h3>${autoEval(p.id, "mecanisme", "Mon mécanisme était")}${autoEval(p.id, "conduite", "Ma conduite à tenir était")}</div>` : ""}
-      <p class="small">${statut(p.statut)} ${esc(p.note)}<br>${sources(p.sources)}</p>
+      <p class="small">${statut(p.statut)} ${texteRisque(p.note)}<br>${sources(p.sources)}</p>
     </article>`;
   }
   function vOrdoCorrection() {
@@ -14114,6 +14211,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     ${blocOrdonnance(o, false)}
     ${p1.length ? `<section class="stack"><h2>Ce qui bloque la délivrance</h2>${p1.map((c) => blocProbleme(o, c)).join("")}</section>` : ""}
     ${p2.length ? `<section class="stack"><h2>Ce qui se surveille ou se corrige</h2>${p2.map((c) => blocProbleme(o, c)).join("")}</section>` : ""}
+    ${p1.length || p2.length ? legendeVidal() : ""}
     ${(o.rappels || []).map(rappelCours).join("")}
     ${cor.nonAttendus.length ? `<section class="card stack"><h2>Signalements non attendus</h2>${cor.nonAttendus.map((f) => `<div class="row">${flagChip(f)}<span class="grow">${esc(o.lignes.find((l) => l.id === f.ligne).libelle)}</span></div>`).join("")}<p class="muted">Ils ne figurent pas dans cette correction. Si vous pensez avoir raison, vérifiez sur le RCP : la correction n'est pas exhaustive.</p></section>` : ""}
     <section class="card stack"><h2>Lignes sans problème</h2>${o.sansProbleme.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
@@ -14201,14 +14299,14 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     return `${tete}
     ${sc.elimine ? `<p class="elim" role="status"><strong>Cas non validé.</strong> La décision est éliminatoire : une mauvaise prise en charge ou une orientation manquée annule le reste, même si tout le reste est juste.</p>` : ""}
     <article class="corr" style="border-radius:14px;border-left:5px solid ${sc.decisionOk ? "var(--ok)" : "var(--g-ci)"}"><div class="zone stack" style="gap:6px"><h3>1 · Votre décision</h3><h2>${sc.decisionOk ? "Bonne décision" : "Décision éliminatoire"}</h2><p class="note-moi">${esc(choix.texte)}</p></div>
-      <div class="zone stack" style="gap:8px"><h3>Les options proposées</h3>${c.options.map((o) => `<p><strong>${o.correct ? "Oui" : "Non"} · ${esc(o.texte)}.</strong> ${esc(o.pourquoi)}</p>`).join("")}</div></article>
+      <div class="zone stack" style="gap:8px"><h3>Les options proposées</h3>${c.options.map((o) => `<p><strong>${o.correct ? "Oui" : "Non"} · ${esc(o.texte)}.</strong> ${texteRisque(o.pourquoi)}</p>`).join("")}</div></article>
     <article class="corr" style="border-radius:14px"><div class="zone stack" style="gap:6px"><h3>2 · Raisonnement</h3><h2>${esc(c.hypothese.attendu)}</h2>${chaine(c.hypothese.mecanisme)}</div>
       <div class="zone stack" style="gap:6px"><h3>Votre hypothèse</h3><p class="note-moi">${esc(k.hyp)}</p>${k.saved ? "" : `<div class="auto">${[["juste", "Juste"], ["incomplet", "Incomplète"], ["absent", "Fausse"]].map(([v, t]) => `<button data-a="cas-auto" data-v="${v}" aria-pressed="${k.hypAuto === v}">${t}</button>`).join("")}</div>`}</div></article>
     <article class="corr" style="border-radius:14px"><div class="zone stack" style="gap:8px"><h3>3 · Vos questions</h3><h2>${sc.questionsOk} question${sc.questionsOk > 1 ? "s" : ""} utile${sc.questionsOk > 1 ? "s" : ""} sur ${sc.questionsAttendues}</h2>
-      ${oubli.length ? `<div class="stack" style="gap:6px"><span class="small">Oubliées</span>${oubli.map((q) => `<p><strong>${esc(q.q)}</strong> ${esc(q.pourquoi)}.</p>`).join("")}</div>` : `<p>Aucune question utile oubliée.</p>`}
+      ${oubli.length ? `<div class="stack" style="gap:6px"><span class="small">Oubliées</span>${oubli.map((q) => `<p><strong>${esc(q.q)}</strong> ${texteRisque(q.pourquoi)}.</p>`).join("")}</div>` : `<p>Aucune question utile oubliée.</p>`}
       ${inut.length ? `<div class="stack" style="gap:6px"><span class="small">Posées sans utilité ici</span>${inut.map((q) => `<p>${esc(q.q)}</p>`).join("")}</div>` : ""}</div></article>
     <p class="small">${statut(c.statut)} ${esc(c.note)}<br>${sources(c.sources)}</p>
-    <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><ul style="margin:0;padding-left:18px" class="stack">${c.synthese.map((s) => `<li>${fmt(s)}</li>`).join("")}</ul></section>
+    <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><ul style="margin:0;padding-left:18px" class="stack">${c.synthese.map((s) => `<li>${texteRisque(s)}</li>`).join("")}</ul></section>
     ${pratiqueCas(c)}
     ${rappels(c.drugs)}
     ${liensMedsSujet(c.id)}
@@ -14237,7 +14335,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   const FI = Object.fromEntries(D.FICHES.map((f) => [f.id, f]));
   const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const molsDe = (f) => f.mols.filter((x) => x.length > 1);
-  const specs = (a) => (a || []).map(([d, t]) => `<div class="spec"><span class="dci">${esc(d)}</span><span>${fmt(t)}</span></div>`).join("");
+  const specs = (a, rendre = fmt) => (a || []).map(([d, t]) => `<div class="spec"><span class="dci">${esc(d)}</span><span>${rendre(t)}</span></div>`).join("");
   const sousTitre = (t) => `<h3 class="stit">${esc(t)}</h3>`;
   const tabMols = (f) => `<table class="mtab">${f.mols.map((x) => x.length === 1 ? `<tr class="mg"><th colspan="2">${esc(x[0])}</th></tr>` : `<tr${S.hl && norm(x[0]).includes(norm(S.hl)) ? ' class="hl"' : ""}><td><b>${esc(x[0])}</b>${x[2] ? ' <span class="pro">prodrogue</span>' : ""}</td><td>${esc(x[1])}</td></tr>`).join("")}</table>`;
   const tabPoso = (f) => {
@@ -14251,9 +14349,9 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ["mecanisme", "Mécanisme", chaine(f.meca) + (f.mecaNote ? `<p class="muted">${fmt(f.mecaNote)}</p>` : "")],
       ["indications", "Indications", ul(f.ind) + specs(f.indS)],
       ["posologies", "Posologies et administration", tabPoso(f) + sousTitre("Administration") + ul(f.adm) + specs(f.admS)],
-      ["ci", "Contre-indications", ul(f.ci) + specs(f.ciS)],
-      ["interactions", "Interactions", (f.inter.length ? `<div class="stack">${f.inter.map(([n, avec, quoi]) => `<div class="inter bord-${n}">${grav(n)}<p><strong>${esc(avec)}</strong></p><p class="muted">${fmt(quoi)}</p></div>`).join("")}</div>` : `<p class="small">Pas d'interaction notable retenue pour la classe.</p>`) + (f.interS.length ? sousTitre("Propres à une molécule") + specs(f.interS) : "")],
-      ["grossesse", "Grossesse et allaitement", `<div class="gas"><div class="ga"><h3>Grossesse</h3><span class="grav ${g[0]}">${forme(g[0])}${GA[g[0]]}</span><p>${fmt(g[1])}</p></div><div class="ga"><h3>Allaitement</h3><span class="grav ${g[2]}">${forme(g[2])}${GA[g[2]]}</span><p>${fmt(g[3])}</p></div></div><p class="small">Pour aller plus loin : <a href="https://www.lecrat.fr" target="_blank" rel="noopener">CRAT</a>.</p>`],
+      ["ci", "Contre-indications", listeContreIndications(f.ci || []) + specs(f.ciS, texteRisque)],
+      ["interactions", "Interactions", (f.inter.length ? listeInteractions(f.inter) : `<p class="small">Pas d'interaction notable retenue pour la classe.</p>`) + (f.interS.length ? sousTitre("Propres à une molécule") + specs(f.interS, texteRisque) : "") + legendeVidal()],
+      ["grossesse", "Grossesse et allaitement", risquesGrossesse({ g: g[0], gTexte: g[1], a: g[2], aTexte: g[3] }, f.id)],
       ["ei", "Effets indésirables", sousTitre("De la classe") + ul(f.ei) + (f.eiG.length ? sousTitre("Graves") + `<div class="graves">${ulf(f.eiG)}</div>` : "") + (f.eiS.length ? sousTitre("Propres à une molécule") + specs(f.eiS) : "")],
       ["surveillance", "Surveillance", ul(f.surv) + specs(f.survS)],
       ["cinetique", "Cinétique", (ul(f.cin) + specs(f.cinS)) || `<p class="small">Rien de particulier à retenir.</p>`]
@@ -14432,7 +14530,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${notes.map(([source, title, conseil, url]) => `<article class="card stack"><h3>${esc(title)}</h3><p>${fmt(conseil)}</p>
         <p class="small">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(source)}</a>` : esc(source)}</p></article>`).join("")}
       ${cas.length ? `<details class="card stack"><summary>${cas.length} remarque${cas.length === 1 ? "" : "s"} issue${cas.length === 1 ? "" : "s"} des corrections d’ED</summary>
-        ${cas.map(({p, subject}) => `<article class="stack"><h3><mark>${esc(p.titre)}</mark></h3>${p.mecanisme?.length ? ulf(p.mecanisme) : ""}
+        ${cas.map(({p, subject}) => `<article class="stack"><h3><mark>${esc(p.titre)}</mark></h3><div>${grav(p.niveau, true)}</div>${p.mecanisme?.length ? ulf(p.mecanisme) : ""}
           <p><strong>Conduite dans ce cas</strong> · ${fmt(p.conduite)}</p>
           <p class="small">${esc(corrigesParOrdonnance.get(subject.id))} · ${statut(p.statut)} ${sources(p.sources || [])}</p></article>`).join("")}
         </details>` : ""}</section>`;
@@ -14475,7 +14573,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${f.meca ? `<section class="fsec"><h2>Mécanisme</h2><p>${fmt(f.meca)}</p></section>` : ""}
       ${rubriques.map(([titre, pattern]) => {
         const lignes = points.filter(([, label]) => pattern.test(label)).map(([nom, , point]) => [nom, point]);
-        return lignes.length ? `<section class="fsec"><h2>${titre}</h2>${specs(lignes)}</section>` : "";
+        return lignes.length ? `<section class="fsec"><h2>${titre}</h2>${specs(lignes, texteRisque)}</section>` : "";
       }).join("")}`;
   }
   function detailsMolecules(f, selected = false) {
@@ -14485,12 +14583,13 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${membres.map(item => {
         const med = D.DRUGS[item.drug], notice = noticesExercices[item.key], summary = FICHES_INDIVIDUELLES[item.key];
         const presentations = presentationsMedicament(item, false);
-        if (!med && !notice && !summary && !item.product && !presentations) return "";
+        const fiches = [summary, notice].filter(Boolean);
         return `<details class="card stack" ${S.hl === item.name ? "open" : ""}><summary>${esc(item.name)}</summary>
           <div class="stack">${med ? fiche(item.drug) : ""}
           ${item.product ? encartProduits([item.product]) : ""}
-          ${[summary, notice].filter(Boolean).map(data => `<section class="stack">${data.brand ? `<h3>${esc(data.brand)}</h3>` : ""}
-            ${dlf(data.points)}${data.url ? `<p><a href="${esc(data.url)}" target="_blank" rel="noopener">RCP ou notice</a></p>` : ""}</section>`).join("")}
+          ${risquesMedicament(item, med, fiches)}
+          ${fiches.map(data => `<section class="stack">${data.brand ? `<h3>${esc(data.brand)}</h3>` : ""}
+            ${dlf(data.points.filter(([titre]) => !/grossesse|allaitement|fertilit[ée]/i.test(titre)), texteRisque)}${data.url ? `<p><a href="${esc(data.url)}" target="_blank" rel="noopener">RCP ou notice</a></p>` : ""}</section>`).join("")}
           ${presentations}</div></details>`;
       }).join("")}</section>`;
   }
