@@ -7809,10 +7809,10 @@ applicationPetit(10, 1, "ophtalmo", ["otologie"], "Des gouttes après plusieurs 
 
 applicationPetit(13, 1, "anxiete", ["psy"], "Du mal à s’endormir depuis deux semaines",
   "Je mets longtemps à m’endormir et je me réveille tôt.", "Femme de 35 ans.",
-  [["Depuis quand, et combien de soirs ?", "Deux semaines, presque chaque nuit.", "Qualifier l’ancienneté et la fréquence."],
+  [["Depuis quand, et combien de soirs ?", "Deux semaines, toutes les nuits.", "Qualifier l’ancienneté et la fréquence."],
    ["Quel impact dans la journée ?", "Je suis fatiguée, mais je poursuis mes activités.", "Évaluer le retentissement."],
-   ["Écrans, stimulants et horaires ?", "Je regarde mon téléphone au lit et bois du café le soir.", "Trouver des mesures concrètes."],
-   ["Quels traitements prenez-vous ?", "Une contraception et deux médicaments pour la tension dont je n’ai pas les noms.", "Vérifier les médicaments avant tout conseil de produit."]],
+   ["Avez-vous essayé quelque chose ? Quels sont vos horaires, les écrans et les excitants ?", "Je n’ai encore rien essayé.", "Vérifier les habitudes avant de proposer un produit."],
+   ["Quels traitements prenez-vous ? Êtes-vous enceinte ?", "Une contraception et deux médicaments pour la tension dont je n’ai pas les noms. Je ne suis pas enceinte.", "Vérifier le terrain et les médicaments avant tout conseil de produit."]],
   ["Trouble récent avec retentissement limité", "Commencer par les mesures de sommeil et vérifier les traitements habituels avant d’envisager un produit.",
    "Fixer un point de réévaluation, demander un avis si les troubles persistent ou retentissent davantage. Le compte rendu évoque la mélatonine après les mesures d’hygiène et la vérification des interactions."],
   [["Conseiller un sédatif au long cours.", "Le cas ne le justifie pas."], ["Supposer que les médicaments sont sans rapport.", "La liste réelle doit être vérifiée."]],
@@ -10817,36 +10817,58 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Interrogatoire et orientation",
           [
-            "Préciser endormissement, réveils, lever précoce, fréquence/durée, possibilité de dormir et retentissement (fatigue, irritabilité, concentration, conduite). Rechercher caféine, alcool, nicotine, prise tardive de stimulants, corticoïdes, douleur, nocturie, anxiété, dépression, horaires et environnement.",
-            "==Conseil si insomnie aiguë, peu sévère et peu invalidante. Orienter si chronique (>3 mois), handicapante, résistante ou évocatrice d’apnées ou de jambes sans repos.== Ronflement avec pauses observées + somnolence diurne : rechercher une apnée avant tout sédatif."
+            "**Questions d’emblée** · Pour qui, âge, grossesse ou allaitement, depuis quand, combien de soirs, quel retentissement et qu’a déjà essayé la personne ? Distinguer difficulté à s’endormir, réveils nocturnes, réveil trop matinal et sommeil non réparateur. Demander fatigue, irritabilité, troubles de concentration, assoupissements et conduite.",
+            "**Causes à rechercher** · Horaires et environnement (bruit, lumière, chaleur, écrans), stress, humeur, douleurs, crampes, jambes sans repos, nocturie, ronflements et pauses observées. Relever caféine, nicotine, alcool et traitements. Les diapos citent méthylphénidate, corticoïdes, hormones thyroïdiennes, antidépresseurs stimulants et bêtabloquants. Pour les cauchemars, penser aussi aux hypnotiques apparentés et aux bêtabloquants, y compris en collyre. Le débrief ajoute la toux sèche sous IEC comme cause possible de réveil.",
+            "**Insomnie chronique** · L’insatisfaction s’accompagne d’un trouble du sommeil au moins 3 soirs par semaine pendant au moins 3 mois, avec retentissement diurne malgré des conditions adéquates. Orienter si durable, sévère, sans amélioration ou évocatrice d’une cause à explorer. Le conseil de première intention à l’officine vise les formes récentes, légères et peu invalidantes. Un retentissement important justifie un avis même si l’insomnie est récente."
           ]
         ],
         [
           "Hygiène, agenda et TCC",
           [
-            "==Heure de lever régulière, lit réservé au sommeil, se relever si on reste éveillé et revenir quand la somnolence apparaît.== Diminuer stimulants 4–6 h avant, alcool et écrans le soir, pratiquer une activité physique régulière, chambre fraîche et sombre.",
-            "Le cours demande un agenda matinal et vespéral sur au moins 3 semaines : coucher, délai, réveils, lever, siestes et consommations. La TCC de l’insomnie travaille le contrôle du stimulus, les croyances et les comportements. À privilégier dans une prise en charge durable."
+            "**Règles du cours** · Lever et coucher réguliers, dormir selon ses besoins, éviter les siestes de plus d’une heure ou après 16 h, chambre fraîche, sombre et calme. Éviter les écrans, les repas copieux et le sport intense avant le coucher. Limiter caféine, alcool et nicotine le soir. Couper les stimulants 4 à 6 h avant de dormir.",
+            "**Contrôle du stimulus** · Se coucher quand la somnolence arrive. Réserver le lit au sommeil et à l’intimité. Si on reste éveillé environ 20 min, se lever, faire une activité calme hors du lit et revenir quand le sommeil revient. Garder la même heure de lever après une mauvaise nuit. La TCC travaille aussi les attentes et les comportements qui entretiennent l’insomnie.",
+            "**Agenda sur au moins 3 semaines dans le cours** · Noter au réveil l’heure du coucher, l’endormissement, les réveils et le lever. Le soir, noter sieste, activité, excitants, traitement et somnolence. Couvrir jours de travail et jours libres si possible. L’agenda aide à préciser le profil, sans retarder un avis si un signe d’orientation est présent."
           ]
         ],
         [
           "Doxylamine · DONORMYL",
           [
-            "Adulte, difficulté occasionnelle : antihistaminique H1 sédatif, ==15 mg le soir au coucher, traitement bref.== La diapo 17 retient 5 jours alors que le ronéo note 15 jours. Pour réviser, retenir la durée courte du diaporama et orienter si l’insomnie persiste. Le maximum cité est 30 mg/j, sans en faire une dose de départ.",
-            "Contre-indications : antécédents personnels/familiaux de glaucome aigu par fermeture de l’angle, troubles urétroprostatiques à risque de rétention. Somnolence, constipation, sécheresse, confusion/chutes (sujet âgé). Éviter alcool, opioïdes/sédatifs et cumul atropinique. Prudence si apnées, chez la personne âgée ou en cas d’insuffisance rénale/hépatique."
+            "**Donormyl 15 mg, comprimé pelliculé sécable** · Anti-H1 sédatif pour l’insomnie occasionnelle de l’adulte. RCP : ½ à 1 comprimé (7,5–15 mg) 15–30 min avant le coucher, en une prise. Le plafond de 30 mg figure au RCP. Privilégier la plus faible dose utile. **Durée : 2 à 5 jours selon le RCP.** La diapo 17 retient 5 jours. Le CM6 écrit 15 jours. À l’oral et en pratique, retenir le traitement bref et réévaluer si persistance.",
+            "**Vérifier avant de proposer** · Antécédents personnels ou familiaux de glaucome aigu par fermeture de l’angle, trouble urétroprostatique avec risque de rétention, association à alcool ou autres sédatifs, cumul anticholinergique et suspicion d’apnée. Prudence en cas d’insuffisance rénale ou hépatique et chez la personne âgée. Vérifier la situation avant tout conseil pendant grossesse ou allaitement.",
+            "**Effets à expliquer** · Somnolence résiduelle et risque pour la conduite, sécheresse buccale, constipation, trouble de l’accommodation, rétention urinaire, confusion et chutes. L’association à d’autres sédatifs (dont opioïdes, hypnotiques, anti-H1 sédatifs) ou atropiniques majore les risques. Réévaluer rapidement si aggravation."
           ]
         ],
         [
           "Mélatonine : distinguer les statuts",
           [
-            "==CIRCADIN LP 2 mg : insomnie primaire avec mauvais sommeil à partir de 55 ans==. Le cours demande de reconnaître l’indication et la forme à libération prolongée. SLENYTO LP 1 ou 5 mg : indication pédiatrique ciblée sur prescription (le CM cite l’insomnie dans le trouble du spectre de l’autisme). Compléments : indication, galénique et teneur à vérifier, durée courte et réévaluation si échec.",
-            "Synchronise les rythmes veille-sommeil. Risque de somnolence, céphalées et rêves inhabituels. Vérifier particulièrement fluvoxamine et ciprofloxacine (CYP1A2), autres sédatifs, épilepsie, grossesse/allaitement et traitements associés. Le repère de 10 mg cité par le cours concerne certaines prescriptions. En conseil, choisir la dose en fonction du produit et de son indication."
+            "**Rôle** · La glande pinéale sécrète la mélatonine la nuit. Sa sécrétion indique à l’organisme le début et la durée de la nuit. Forme immédiate : repère d’endormissement. Forme prolongée : exposition plus étalée, selon indication et produit.",
+            "**Médicaments sur ordonnance** · Circadin LP 2 mg pour l’insomnie primaire avec sommeil de mauvaise qualité à partir de 55 ans. Prendre 1 comprimé entier après le repas, 1 à 2 h avant le coucher, jusqu’à 13 semaines selon RCP. Slenyto LP 1 ou 5 mg : le cours retient l’insomnie pédiatrique dans le TSA. Le RCP européen inclut également certains troubles neurogénétiques (2 à 18 ans selon l’indication) et le TDAH de 6 à 17 ans si l’hygiène du sommeil est insuffisante. Posologies distinctes selon l’indication, sur prescription.",
+            "**Compléments alimentaires** · Vérifier indication du fabricant, teneur et forme. Les allégations du cours sont ≥1 mg avant le coucher pour l’endormissement et ≥0,5 mg près du coucher pour le décalage horaire (jour d’arrivée puis quelques jours, surtout ouest vers est selon le cours). Choisir une durée courte et réévaluer si absence d’amélioration. Le plafond de 10 mg du support renvoie à certaines prescriptions pédiatriques, avec suivi.",
+            "**Sécurité** · Somnolence, céphalées, vertiges, rêves inhabituels, troubles digestifs ou cutanés. L’Anses signale notamment grossesse, allaitement, mineurs, maladies inflammatoires ou auto-immunes, épilepsie, asthme, troubles de l’humeur, traitements concomitants et activités exigeant de la vigilance. Vérifier les interactions : fluvoxamine, fluoroquinolones comme ciprofloxacine et estrogènes (augmentation de l’exposition), rifampicine et carbamazépine (diminution), alcool et sédatifs. Les diapos citent aussi CYP2C19 et plusieurs interactions potentielles. Vérifier chaque produit et traitement dans le RCP ou une référence d’interactions. La démonstration clinique varie selon l’association."
           ]
         ],
         [
           "Hypnotiques et déprescription",
           [
-            "Benzodiazépines et apparentés (zopiclone, zolpidem) : potentialisation GABA-A, sédation, amnésie, chutes, dépendance, effets majorés par alcool/opioïdes. Prescription courte ; pour zolpidem et zopiclone, durée maximale 4 semaines en incluant la réduction éventuelle.",
-            "==Ne pas arrêter brutalement après usage prolongé.== Évaluer indication, ancienneté, chutes, somnolence ; discuter une diminution progressive avec le prescripteur, un suivi et des méthodes non médicamenteuses. Les mnémotechniques de familles sont des repères de reconnaissance, sans apprendre toutes les demi-vies."
+            "**Reconnaître** · Benzodiazépines hypnotiques du support : estazolam, nitrazépam, loprazolam, lormétazépam, témazépam et midazolam selon le cadre d’utilisation. Zopiclone et zolpidem sont apparentés. Le cours propose de les reconnaître en distinguant demi-vie et métabolites actifs. Vérifier la spécialité et son indication.",
+            "**Risques** · Somnolence, troubles de mémoire et de vigilance, chutes/fractures, accidents, tolérance et dépendance. Alcool et opioïdes majorent le risque de sédation et de dépression respiratoire. Zolpidem et zopiclone : durée maximale de 4 semaines, réduction comprise. Adapter au terrain et repérer les renouvellements trop longs.",
+            "**Déprescription** · Demander la raison de la prise, l’ancienneté, la dose habituelle, les effets et l’envie de réduire. Discuter bénéfices et craintes, s’appuyer sur l’entretien motivationnel ou une brochure (EMPOWER), organiser une réduction progressive avec le prescripteur et un suivi. Une interruption brutale après un usage prolongé expose au rebond et au sevrage. Le cours cite BPM et intervention pharmaceutique pour transmettre et suivre le plan."
+          ]
+        ],
+        [
+          "Phytothérapie et autres produits de conseil",
+          [
+            "**Valériane** · Racine et rhizome. La diapo 13 privilégie les extraits aqueux ou hydroalcooliques de faible titre en théorie. Les autres préparations peuvent contenir des valépotriates, avec données de toxicité in vitro citées dans le cours. Vérifier le niveau de preuve et les interactions, notamment cumul de sédation. Hedrine et MSKCC figurent parmi les ressources du CM.",
+            "**Plantes citées** · Aubépine, passiflore, mélisse, oranger, tilleul, verveine odorante. Euphytose (valériane, passiflore, aubépine, ballote) et Spasmine (valériane, aubépine) sont des médicaments traditionnels. Posologies distinctes pour le stress léger et le sommeil. Vérifier âge, terrain hépatique pour Euphytose, grossesse/allaitement et conduite.",
+            "**Autres options discutées** · Sédatif PC et aromathérapie figurent dans le support avec un niveau de preuve limité. Si le patient demande une huile essentielle, vérifier espèce, présentation, voie, âge, asthme, épilepsie, grossesse et traitements. Présenter clairement l’incertitude d’efficacité et identifier d’abord une indication d’orientation."
+          ]
+        ],
+        [
+          "ED 1, cas 13 · insomnie récente chez une patiente traitée pour HTA",
+          [
+            "**Patiente de 35 ans** · Endormissement difficile et lever plus précoce toutes les nuits depuis deux semaines. Fatigue avec activités conservées, aucun essai, pas de grossesse. Contraception et deux antihypertenseurs dont elle ne connaît pas les noms. Demander aussi réveils, sommeil non réparateur, horaires et habitudes.",
+            "**Débrief** · Commencer par vérifier les règles d’hygiène du sommeil. Si elles sont déjà majoritairement appliquées et que le trouble peu invalidant persiste, le groupe propose une mélatonine 1,9 mg à libération biphasique. Le professeur évoque aussi la doxylamine de courte durée et la phytothérapie après vérification du terrain. Le compte rendu ne précise pas de marque.",
+            "**Conduite au comptoir** · Faire venir les boîtes ou vérifier la liste avec l’accord de la patiente avant de conseiller un produit. Rechercher une toux sèche nocturne sous IEC, un horaire gênant, un autre sédatif ou une interaction avec la contraception. Les exemples ci-dessous servent à expliquer une option après vérification, avec un point de suivi et des motifs de consultation."
           ]
         ]
       ]
@@ -10857,22 +10879,25 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Distinguer stress ponctuel et retentissement important",
           [
-            "Quel déclencheur, depuis quand, quels troubles du sommeil ou symptômes corporels, quel impact sur études/travail/vie sociale ? Rechercher consommation de stimulants, traitements psychotropes, antécédents et humeur.",
-            "==Orienter si symptômes chroniques, sévères, invalidants, avec amaigrissement, dépression, échec du conseil ou traitements psychotropes à réévaluer.== Pour un stress léger : écoute, relaxation, activité, réduction des excitants, organisation et point de suivi. TCC si indiqué."
+            "**Interrogatoire** · Déclencheur, durée, fréquence, symptômes corporels (tension, irritabilité, troubles digestifs et du sommeil), conséquences au travail, dans les études et sur la vie sociale. Rechercher changements récents, perte de poids, deuil, consommation d’excitants et traitements psychotropes. Un événement aigu peut aussi être invalidant.",
+            "**Orienter** · Chronicité, symptômes sévères ou invalidants, perte de poids, retentissement social, dépression, échec du premier conseil ou traitement psychotrope à réévaluer. Si idées suicidaires avec danger immédiat, demander une aide d’urgence. Évaluer les symptômes physiques aigus (douleur thoracique, dyspnée, malaise) avant de les attribuer à l’anxiété.",
+            "**Stress ponctuel léger** · Proposer écoute, objectif pratique, respiration ou relaxation, activité adaptée, gestion du temps, pauses, expression des émotions, réduction des excitants et maintien d’un rythme de sommeil. Le cours cite une alimentation équilibrée avec légumineuses, sources de magnésium et poissons gras. La TCC aide à travailler les pensées et à établir des objectifs progressifs avec l’accord du patient."
           ]
         ],
         [
           "Magnésium et produits à preuve limitée",
           [
-            "Le CM propose un ordre de grandeur de 200–400 mg/j de magnésium élément pour les exemples présentés. Une supplémentation se discute selon indication et produit. ==Lire les mg de magnésium élément et vérifier les interactions.== Les arguments de supériorité des sels ne sont pas une priorité d’examen.",
-            "Diarrhée possible. Éviter en insuffisance rénale sévère selon RCP. Prises espacées avec cyclines, fluoroquinolones et lévothyroxine selon la spécialité. Le ronéo insiste sur la chélation et l’espacement ; éviter d’appliquer le même délai à tous les produits. Valériane et associations du cours : efficacité variable, vigilance sédatifs et alcool ; homéopathie et aromathérapie sans bénéfice établi à mettre en avant."
+            "**Magnésium élément** · Le repère 200–400 mg/j du CM concerne les exemples du cours. Vérifier les mg de magnésium élément par unité et l’indication. Exemple : 6 à 8 comprimés de Magné B6 48 mg/5 mg = 288 à 384 mg de magnésium élément/j selon le schéma adulte du RCP en cas de carence. Évaluer les apports et les symptômes avant de proposer.",
+            "**Bisglycinate** · Lire l’étiquette. Pourcentage = (mg de magnésium élément ÷ mg de bisglycinate) × 100. Exemple : 140 mg pour 1 000 mg donne 14 %. Le cours donne 13–16 % comme ordre de grandeur pour la forme pure et conseille de vérifier les mélanges. Le chiffre ne prédit pas à lui seul la tolérance ni le bénéfice clinique.",
+            "**Interactions et tolérance** · Diarrhées et douleurs abdominales possibles. Vérifier l’insuffisance rénale sévère (clairance <30 mL/min pour Magné B6) et le cumul de vitamine B6. Les minéraux réduisent l’absorption de certains médicaments. Pour Magné B6, prendre ciprofloxacine ou lévofloxacine au moins 2 h avant ou 6 h après le magnésium. Vérifier le délai propre au produit pour les cyclines, le calcium et la lévothyroxine. Vérifier la lévodopa seule en raison de la pyridoxine.",
+            "**Stress et plantes** · Euphytose et Spasmine répartissent les prises en journée selon le RCP. Le CM cite aussi rhodiole, ginseng et huiles essentielles. Évaluer qualité des preuves, interactions et tolérance au cas par cas."
           ]
         ],
         [
           "Anxiolytiques sur ordonnance",
           [
-            "Repérer oxazépam, alprazolam, lorazépam, bromazépam, diazépam. Même vigilance GABA-A que pour les hypnotiques : somnolence, chute, dépendance, cumul avec alcool/opioïdes et risque respiratoire.",
-            "La durée maximale réglementaire pour les benzodiazépines anxiolytiques est généralement 12 semaines, réduction comprise. Au comptoir, vérifier durée, renouvellement, bénéfice et signes d’iatrogénie."
+            "**Benzodiazépines anxiolytiques** · Clotiazépam, oxazépam, alprazolam, lorazépam, bromazépam, diazépam, clobazam, prazépam, nordazépam, loflazépate et chlordiazépoxide selon le tableau du cours et la situation de la spécialité. Repérer l’effet sédatif, la dépendance, les chutes et le risque respiratoire avec alcool ou opioïdes. Durée totale généralement limitée à 12 semaines pour les benzodiazépines anxiolytiques en France, réduction comprise.",
+            "**Étifoxine (Stresam)** · Anxiolytique sur ordonnance distinct des benzodiazépines. Le CM insiste sur les réactions cutanées graves et les atteintes hépatiques. Vérifier les antécédents de réaction à l’étifoxine. Éruption étendue, atteinte des muqueuses ou signes d’hépatite nécessitent un arrêt et un avis médical rapide."
           ]
         ]
       ]
@@ -10883,15 +10908,25 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Rechercher une cause et savoir orienter",
           [
-            "==Fatigue non soulagée par le repos, persistante, pâleur, amaigrissement, fièvre, symptômes dépressifs ou retentissement marqué : évaluation médicale.== Le seuil de 6 mois du cours décrit la chronicité ; il n’est pas un délai pour attendre devant un signe d’alerte.",
-            "Rechercher surmenage, troubles du sommeil, infection, carence, cause iatrogène, alimentation ou substances. Apnée : ronflements, pauses, somnolence. Jambes sans repos : besoin de bouger au repos surtout le soir, soulagé en bougeant. Pour fatigue passagère améliorée par le repos : sommeil, apports équilibrés, activité et réévaluation."
+            "**Fatigue physiologique** · Après effort ou surmenage, réversible au repos. Le profil de conseil du cours est passager, variable d’un jour à l’autre, sans signe associé. **Asthénie** · Épuisement durable, parfois au repos, sans effort expliquant l’intensité, avec éventuels signes généraux.",
+            "**Orienter** · Effet insuffisant du repos, fatigue constante ou persistante, pâleur, amaigrissement, fièvre, douleur, essoufflement, humeur dépressive ou retentissement marqué. Rechercher recours au médecin si apparaissent troubles de l’alimentation ou du sommeil, idées noires et signes de maladie. Les 6 mois du support sont un repère de chronicité, sans attendre ce délai devant un signe d’alerte.",
+            "**Chercher la cause** · Sommeil, surmenage, infection, anémie, carence, substances, anxiété et traitements. Exemples des diapos : metformine et IPP (B12 à long terme), colestyramine et huiles minérales (absorption de vitamines), sulfasalazine, méthotrexate, triamtérène et cotrimoxazole (folates), isoniazide (B6). Utiliser ces pistes pour vérifier l’histoire et discuter d’un bilan, avec supplémentation ciblée si indiquée.",
+            "**Conseils si fatigue passagère** · Régulariser le sommeil, prévoir les pauses et la récupération, maintenir une activité adaptée et des apports équilibrés. Définir avec le patient le moment de réévaluation et les signes qui font consulter."
           ]
         ],
         [
           "Vitamines, stimulants, adaptogènes : raisonnement d’examen",
           [
-            "==Réviser les familles et les risques plutôt que les gammes.== Le cours distingue vitamines/minéraux, caféine ou guarana, produits dits adaptogènes (ginseng) et autres. Rechercher un déficit ou une cause avant de supplémenter.",
-            "Caféine/guarana : majoration d’insomnie et palpitations, interaction avec certaines fluoroquinolones. Ginseng : vérifier AVK et traitement du diabète. Vitamine C fortement dosée : vérifier antécédents de lithiase. Magnésium : vérifier reins et interactions. N’attribuer aucun effet curatif à ces produits en l’absence de diagnostic."
+            "**Familles à reconnaître (diapos 41–44)** · Vitamines, oligoéléments, minéraux et acides aminés (exemples Berocca, Bion, Alvityl, Revitalose selon la présentation), stimulants (caféine, guarana, maté, sulbutiamine), plantes dites adaptogènes (ginseng, éleuthérocoque) et autres (spiruline, gelée royale). Le cours demande de raisonner par famille et de contrôler les précautions du produit.",
+            "**Stimulants** · Vérifier anxiété, insomnie, palpitations, HTA, prises de caféine, fluoroquinolones et lithium. Avec le lithium, un arrêt brutal d’un apport habituel en caféine peut augmenter la lithémie. Guronsan contient caféine, vitamine C, glucuronamide et sodium. Vérifier la lithiase oxalocalcique, les autres apports et la situation clinique.",
+            "**Plantes et compléments** · Pour le ginseng, vérifier notamment traitements du diabète et AVK, tension et sommeil. Pour guarana, vérifier cumuls de caféine, HTA et traitements en cours. Vérifier grossesse/allaitement et fonction rénale, notamment pour le magnésium. Expliquer la place d’appoint et les limites d’efficacité."
+          ]
+        ],
+        [
+          "Apnées du sommeil et jambes sans repos · diapo 45",
+          [
+            "**Suspicion d’apnées** · Ronflement, pauses respiratoires observées, sommeil non réparateur, somnolence diurne ou au volant. Les apnées obstructives perturbent le sommeil et sont associées à des risques cardiovasculaires. Orienter rapidement pour évaluation et conseiller de ne pas conduire si somnolent. Éviter le conseil d’un sédatif dans ce tableau.",
+            "**Jambes sans repos (Willis-Ekbom)** · Besoin impérieux de bouger les jambes avec sensations désagréables, déclenché par le repos, soulagé par le mouvement et surtout le soir ou la nuit. Rechercher un retentissement sur l’endormissement. Orienter pour identification des causes, dont carence martiale ou effet médicamenteux."
           ]
         ]
       ]
@@ -11385,8 +11420,23 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     "Varénicline et bupropion : reconnaître en deuxième intention": ["tabacChampix", "tabacZyban"],
     "Cigarette électronique et accès aux substituts": ["ameliTns"]
   };
+  const referencesParSujetSommeil = {
+    "Interrogatoire et orientation": ["anxDiapos", "anxCM", "edSommeil"],
+    "Hygiène, agenda et TCC": ["anxDiapos", "edSommeil"],
+    "Doxylamine · DONORMYL": ["anxCM", "notice-donormylSommeil"],
+    "Mélatonine : distinguer les statuts": ["anxAnses", "anxCircadin", "anxSlenyto"],
+    "Hypnotiques et déprescription": ["anxHAS", "anxDeprescrire"],
+    "Phytothérapie et autres produits de conseil": ["notice-euphytoseSommeil", "notice-spasmineSommeil", "anxHedrine", "anxValeriane"],
+    "ED 1, cas 13 · insomnie récente chez une patiente traitée pour HTA": ["petitEd1A", "notice-melatonine", "notice-donormylSommeil"],
+    "Distinguer stress ponctuel et retentissement important": ["anxDiapos", "anxCM"],
+    "Magnésium et produits à preuve limitée": ["anxCM", "notice-magneB6Sommeil"],
+    "Anxiolytiques sur ordonnance": ["anxCM", "anxEtifoxine"],
+    "Rechercher une cause et savoir orienter": ["anxCM", "ameliFatigue"],
+    "Vitamines, stimulants, adaptogènes : raisonnement d’examen": ["anxCM", "notice-guronsanSommeil"],
+    "Apnées du sommeil et jambes sans repos · diapo 45": ["anxDiapos", "anxApnees"]
+  };
   function referencesSujet(id, sujet) {
-    const sujets = {ophtalmo: referencesParSujetOphtalmo, sevrage: referencesParSujetTabac};
+    const sujets = {ophtalmo: referencesParSujetOphtalmo, sevrage: referencesParSujetTabac, anxiete: referencesParSujetSommeil};
     const refs = sujets[id]?.[sujet];
     return refs ? '<p class="fc-secondary">' + sources(refs) + '</p>' : "";
   }
@@ -11407,6 +11457,16 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     references:["tabacCM", "tabacED", "ameliTns"]
   });
   PRODUITS_COURS.sevrage = ["patch21", "patch16", "comprime1", "gommeNicorette", "sprayFruit"];
+
+  Object.assign(FICHES_COURS.find(f => f.id === "anxiete"), {
+    source:"Thomas Petit · Anxiété, insomnie et fatigue (46 diapos), ronéo CM6 du 02/10/2026 et ED 1, cas 13",
+    exam:"**Attendu du débrief** · Distinguer endormissement, réveils et sommeil non réparateur. Évaluer la fréquence et le retentissement, vérifier les habitudes avant tout produit, relever les traitements et décider si le cas relève de l’officine. Le CM6 demande de vérifier le terrain et les interactions.",
+    priority:"**Trouble récent et peu invalidant** · proposer d’abord des mesures concrètes. **Somnolence au volant, pauses respiratoires, troubles sévères ou fatigue persistante** · rechercher la cause et orienter.",
+    informative:"Le CM6 demande de connaître les grandes familles de produits de la fatigue et de vérifier au cas par cas leurs précautions. Les formules exactes de chaque gamme sont des repères de dispensation.",
+    status:"Cours + ED approfondis",
+    references:["anxDiapos", "anxCM", "petitEd1A", "edSommeil"]
+  });
+  PRODUITS_COURS.anxiete = ["melatonine", "donormylSommeil", "euphytoseSommeil", "spasmineSommeil", "magneB6Sommeil", "guronsanSommeil"];
 
   function encartCoursPEC(id) {
     const families = COURS_PEC[id];
@@ -12655,11 +12715,46 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     "Adulte à fonction rénale normale, 1 comprimé de 10 mg une fois par jour.",
     64949486
   ],
+  "donormylSommeil": [
+    "Donormyl 15 mg · doxylamine",
+    "Comprimé pelliculé sécable · insomnie occasionnelle de l’adulte",
+    "Vérifier apnées, risque de rétention urinaire ou de glaucome par fermeture de l’angle, sédatifs, alcool et conduite.",
+    "½ à 1 comprimé (7,5 à 15 mg) 15 à 30 min avant le coucher en une seule prise. Maximum 30 mg/j selon le RCP. Durée 2 à 5 jours.",
+    62382724
+  ],
+  "euphytoseSommeil": [
+    "Euphytose · comprimé enrobé",
+    "Médicament traditionnel à base de plantes",
+    "Valériane, passiflore, aubépine, ballote. Usage traditionnel pour stress léger ou sommeil. Vérifier antécédent hépatique et traitements hépatotoxiques.",
+    "Adulte : stress léger, 1 à 2 comprimés 3 fois/j. Sommeil, 1 au dîner et 1 au coucher. Avaler sans croquer. Consulter si les symptômes persistent après 2 semaines d’utilisation ou s’aggravent.",
+    68171068
+  ],
+  "spasmineSommeil": [
+    "Spasmine · comprimé enrobé",
+    "Médicament traditionnel à base de valériane et d’aubépine",
+    "Exemple du cours pour stress léger ou sommeil. Vérifier le niveau de preuve, les autres sédatifs et le risque de somnolence.",
+    "Adulte : stress léger, 1 à 2 comprimés 1 à 3 fois/j. Sommeil, 2 au dîner et 2 au coucher. Prendre avec de l’eau. Consulter si persistance après 14 jours.",
+    66085371
+  ],
+  "magneB6Sommeil": [
+    "Magné B6 48 mg/5 mg · magnésium et pyridoxine",
+    "Comprimé enrobé · carence en magnésium",
+    "48 mg de magnésium élément par comprimé. Vérifier fonction rénale, traitements et apports de vitamine B6.",
+    "Adulte : 6 à 8 comprimés par jour en 2 ou 3 prises pendant les repas, selon le RCP. Réévaluer si persistance. Vérifier l’espacement des médicaments qui chélatent.",
+    68617360
+  ],
+  "guronsanSommeil": [
+    "Guronsan · comprimé effervescent",
+    "Médicament d’appoint de l’asthénie fonctionnelle",
+    "Glucuronamide 400 mg, vitamine C 500 mg et caféine 50 mg par comprimé. Vérifier sodium, lithiase oxalocalcique, caféine totale et traitements avant le conseil.",
+    "Adulte : 1 comprimé le matin et 1 le midi, à dissoudre dans un verre d’eau. Éviter la prise après 16 h. Réévaluer la fatigue si elle persiste.",
+    61889660
+  ],
   "melatonine": [
     "Chronobiane LP 1,9 mg",
     "Complément alimentaire • avis médical préalable dans ce cas",
     "Exemple de présentation bicouche. Revoir les antihypertenseurs et les causes des réveils avant toute prise.",
-    "Indication du fabricant, 1 comprimé par jour, soit 0,4 mg à libération immédiate et 1,5 mg à libération prolongée.",
+    "Fabricant : avaler 1 comprimé 1 h avant le coucher. Par comprimé : 0,4 mg à libération immédiate et 1,5 mg à libération prolongée. Vérifier les traitements et réévaluer si absence de bénéfice.",
     "https://solutions.pileje.fr/fr/produit/chronobiane-lp-19-mg"
   ]
 };
@@ -12758,6 +12853,26 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     "https://media.pharmaciedesdrakkars.com/media/images/products/w-532-h-532-zc-2-zyrtecset-autre5-1709119221.jpg",
     "https://www.pharmaciedesdrakkars.com/zyrtecset-10-mg"
   ],
+  "donormylSommeil": [
+    "https://www.pharmashopi.com/media/catalog/product/cache/0150f7f90c4350f46d5248c6d93952d1/p/a/pack_3d_donormyl_cps_pelli_janvier_2023_.png",
+    "https://www.pharmashopi.com/donormyl-15-ml-comprime-xml-704_722_25414-3659.html"
+  ],
+  "euphytoseSommeil": [
+    "https://universpharmacie.fr/30939-large_default/euphytose-troubles-du-sommeil.jpg",
+    "https://universpharmacie.fr/372-euphytose-troubles-du-sommeil.html"
+  ],
+  "spasmineSommeil": [
+    "https://www.pharmacie-prado-mermoz.com/client/840002/media/files/Spasmine-20214_101_1549898419.jpg",
+    "https://www.pharmacie-prado-mermoz.com/SPASMINE/p/4/715/20214/"
+  ],
+  "magneB6Sommeil": [
+    "https://images.lasante.net/61543-200740-thickbox.webp",
+    "https://lasante.net/nos-medicaments/forme-et-vitalite/fatigue-et-baisse-de-tonus/magne-b6-48-mg-5-mg.html"
+  ],
+  "guronsanSommeil": [
+    "https://cdn.redcare-pharmacie.fr/images/F10/000/034/F10000034-p16.jpg",
+    "https://www.redcare-pharmacie.fr/medicaments/F10000034/guronsan.htm"
+  ],
   "melatonine": [
     "https://media.pharmaciedesdrakkars.com/media/images/products/w-532-h-532-zc-2-chronobiane-lp-1-9mg-chronobiane8-1772009092.jpg.webp",
     "https://www.pharmaciedesdrakkars.com/chronobiane-lp-19-mg"
@@ -12852,6 +12967,38 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     D.PRODUITS_COMPTOIR.norlevoStandard[field] = D.PRODUITS_COMPTOIR.norlevoInducteur[field];
   }
 
+  Object.assign(D.SRC, {
+    anxCM: {label:"Thomas Petit · Ronéo CM6 du 02/10/2026", url:"https://drive.google.com/file/d/1XVGPb2JWcF2ZhHjcpD-On8TX4rSStWJD/view"},
+    anxDiapos: {label:"Thomas Petit · Anxiété, insomnie et fatigue, 46 diapos", url:"https://chatgpt.com/library?file_id=libfile_6e22878b7e0c8191aad84217d73dd83d&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+    anxAnses: {label:"Anses · Précautions des compléments à base de mélatonine", url:"https://www.anses.fr/fr/actualite/lanses-recommande-certaines-populations-deviter-consommation-complements-alimentaires"},
+    anxCircadin: {label:"EMA · Circadin, RCP", url:"https://www.ema.europa.eu/fr/documents/product-information/circadin-epar-product-information_fr.pdf"},
+    anxSlenyto: {label:"EMA · Slenyto, RCP", url:"https://www.ema.europa.eu/fr/documents/product-information/slenyto-epar-product-information_fr.pdf"},
+    anxHAS: {label:"HAS · Benzodiazépines et insomnie", url:"https://www.has-sante.fr/jcms/c_2015058"},
+    anxDeprescrire: {label:"Réseau canadien de déprescription · Sédatifs", url:"https://www.reseaudeprescription.ca/video-sedatifs"},
+    anxHedrine: {label:"Hedrine · Interactions plantes et médicaments", url:"https://hedrine.ulb.be/"},
+    anxValeriane: {label:"MSKCC · Valériane", url:"https://www.mskcc.org/cancer-care/integrative-medicine/herbs/valerian"},
+    anxEtifoxine: {label:"Ordre des pharmaciens · Étifoxine, risques hépatiques et cutanés", url:"https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/reactions-cutanees-graves-et-cytolyse-hepatique-avec-etifoxine-gelules-50-mg-stresam-et-generiques-nouvelles-contre-indications-mises-en-garde"},
+    anxApnees: {label:"Assurance Maladie · Symptômes et diagnostic de l’apnée du sommeil", url:"https://www.ameli.fr/assure/sante/themes/apnee-du-sommeil/symptomes-diagnostic"}
+  });
+  const edInsomnie = D.CAS.find(c => c.id === "petit-ed1-13");
+  edInsomnie.sources.push("anxCM", "notice-donormylSommeil", "anxAnses");
+  pratiquesPEC["petit-ed1-13"].t.push("0.6");
+  pratiquesPEC["petit-ed1-13"].a = "On choisit d’abord deux habitudes de sommeil à tester. Apportez-moi le nom des deux traitements pour la tension et de votre contraception pour que je puisse vérifier s’ils jouent sur le sommeil et si une option en pharmacie vous convient. On refait le point si les réveils persistent ou si vous êtes plus gênée la journée.";
+  pratiquesPEC["petit-ed1-13"].note = "Le débrief propose une mélatonine 1,9 mg biphasique après évaluation des habitudes et traitements. Chronobiane LP illustre cette forme, la marque n’est pas donnée dans l’ED. La doxylamine est aussi évoquée pour un usage bref après vérification. Interroge sur les deux traitements pour la tension, dont une éventuelle toux nocturne sous IEC. Les exemples sont à discuter après vérification des traitements.";
+  const casApnees = D.CAS.find(c => c.id === "petit-sommeil");
+  casApnees.sources.push("anxDiapos", "anxApnees");
+  pratiquesPEC["petit-sommeil"].t.unshift("2.2");
+  const casDonormyl = D.CAS.find(c => c.id === "c16");
+  casDonormyl.sources.push("notice-donormylSommeil");
+  pratiquesPEC.c16.p.push("donormylSommeil");
+  pratiquesPEC.c16.note = "Le Donormyl est le produit demandé dans le cas. La fiche de la boîte sert à repérer la contre-indication en cas de risque de rétention urinaire. Chez ce patient âgé avec troubles urinaires, expliquer aussi le risque de somnolence, de confusion et de chute.";
+  pratiquesPEC.c17.t.push("1.0");
+  for (const id of ["c14", "c15", "c17", "c18", "c19"]) {
+    const cas = D.CAS.find(c => c.id === id);
+    cas.sources = [...new Set([...(cas.sources || []), "anxDiapos"])];
+  }
+
+
   const brulureMain = D.CAS.find(c=>c.id==="c20");
   brulureMain.questions[0].pourquoi="Refroidir localement sans retarder l’appel au 15.";
   Object.assign(brulureMain.options.find(o=>o.correct),{
@@ -12877,10 +13024,10 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         <h3>${fmt(c.hypothese.attendu)}</h3>${ulf(c.hypothese.mecanisme)}
         <p><strong>${esc(choix.texte)}</strong></p><p>${fmt(choix.pourquoi)}</p>${ulf(c.synthese)}
         <details><summary>Pourquoi écarter les autres choix ?</summary>${c.options.filter(o=>!o.correct).map(o=>`<p><s>${esc(o.texte)}</s></p><p>${fmt(o.pourquoi)}</p>`).join("")}</details>`:""}
-      ${p.note?`<section class="fc-focus"><h3>Repères de l’ED · cas ${c.numeroED}</h3><p>${esc(p.note)}</p></section>`:""}
+      ${p.note?`<section class="fc-focus"><h3>${c.numeroED ? "Repères de l’ED · cas " + c.numeroED : "Point de vigilance"}</h3><p>${esc(p.note)}</p></section>`:""}
       <section class="card stack"><h3>Comment le dire au comptoir</h3><p class="citation">« ${esc(p.a)} »</p>
       ${c.id==="c20"?sources(["brulureAmeli"]):""}</section>
-      ${p.p.length?encartProduits(p.p, c.id==="chalumeau-chaleur"?"Sur ordonnance uniquement":c.id==="petit-ed1-13"?"À discuter avec le médecin":p.p.length>1?"Exemples à adapter · vérifier les associations":"Exemple pratique"):""}
+      ${p.p.length?encartProduits(p.p, c.id==="chalumeau-chaleur"?"Sur ordonnance uniquement":c.id==="petit-ed1-13"?"Exemple de l’ED · après vérification du traitement":c.id==="c16"?"Produit demandé · contre-indiqué dans ce cas":p.p.length>1?"Exemples à adapter · vérifier les associations":"Exemple pratique"):""}
       <h3>Revoir les points du cours</h3>${lecons}
     </div>`;
   }
