@@ -1470,10 +1470,10 @@ CAS.push(
     mecanisme: ["Cotons-tiges tous les jours", "Le cérumen est **repoussé et tassé** au fond du conduit", "L'eau de la douche le fait gonfler", "Oreille bouchée **progressivement**, sans douleur ni écoulement"] },
   options: [
     O("a", "L'orienter en urgence vers un ORL", false, "Aucun signe de gravité : installation progressive, ni douleur, ni écoulement, ni vertige."),
-    O("b", "Produit auriculaire pour ramollir le cérumen, arrêt des cotons-tiges, et consulter si pas d'amélioration en quelques jours, ou en cas de douleur, d'écoulement ou de fièvre", true, "Tympan sain, pas de signe d'infection : le bouchon relève du conseil officinal."),
+    O("b", "Vérifier la présence du bouchon et l’intégrité du tympan avant de proposer un céruménolytique. Arrêter les cotons-tiges et préciser quand consulter.", true, "Le tableau évoque un bouchon. Un antécédent négatif ne suffit pas à confirmer l’intégrité du tympan."),
     O("c", "Gouttes auriculaires antibiotiques", false, "Sur prescription, et rien n'évoque une infection."),
     O("d", "Lui conseiller de retirer le bouchon lui-même avec un coton-tige", false, "C'est la cause du problème : il l'enfoncerait encore plus.")],
-  statut: "a_verifier", note: "Conduite classique écrite de mémoire : produits disponibles, contre-indications (perforation, chirurgie, aérateurs) et délai de reconsultation à vérifier sur son cours.",
+  statut: "verifie", note: "Conduite, alternatives et délai vérifiés avec les diapos 73–76 et les notices des produits.",
   sources: ["surdRms"],
   synthese: ["Avant tout produit auriculaire : **tympan sain ?** (perforation, chirurgie, aérateurs).", "Bouché **petit à petit**, sans douleur : bouchon probable, conseil possible.", "Bouché **d'un coup** : penser à la **surdité brusque** (cas suivant)."],
   drugs: [], notion: "oreille" },
@@ -1485,13 +1485,13 @@ CAS.push(
     Q("q2", "Une seule oreille ?", "Oui, la gauche.", true, "Surdité brusque : le plus souvent d'un seul côté"),
     Q("q3", "Avez-vous des sifflements ou des bourdonnements ?", "Oui, un sifflement depuis ce matin.", true, "Acouphène associé dans la grande majorité des cas"),
     Q("q4", "Avez-vous des vertiges ?", "Un peu, en me levant.", true, "Peut accompagner une surdité brusque"),
-    Q("q5", "Êtes-vous enrhumée ? Avez-vous mal ou un écoulement ?", "Non, rien de tout ça.", true, "Écarte une otite ou une obstruction tubaire"),
-    Q("q6", "Avez-vous mis un coton-tige ou de l'eau dans l'oreille ?", "Non.", true, "Écarte un bouchon tassé brutalement"),
+    Q("q5", "Êtes-vous enrhumée ? Avez-vous mal ou un écoulement ?", "Non, rien de tout ça.", true, "Recherche des arguments en faveur d’une otite ou d’une obstruction tubaire"),
+    Q("q6", "Avez-vous mis un coton-tige ou de l'eau dans l'oreille ?", "Non.", true, "Recherche une manipulation du conduit sans écarter la nécessité de l’examen"),
     Q("q7", "Avez-vous une faiblesse d'un côté, du mal à parler, le visage qui tombe ?", "Non.", true, "Signes neurologiques : ce serait le 15"),
     Q("q8", "Avez-vous un traitement ?", "Pour la tension.", true, "Terrain vasculaire"),
     Q("q9", "Prenez-vous souvent l'avion ?", "Non.", false, "Sans utilité ici")],
   hypothese: { attendu: "Surdité brusque jusqu'à preuve du contraire.",
-    mecanisme: ["Perte d'audition **en quelques heures**, d'un seul côté", "Acouphène, parfois vertige, **sans rhume ni douleur**", "Atteinte de l'**oreille interne** (surdité de perception)", "Le **délai de prise en charge** pèse sur la récupération : **consultation ORL sans attendre**"] },
+    mecanisme: ["Perte d'audition **en quelques heures**, d'un seul côté", "Acouphène, parfois vertige, **sans rhume ni douleur**", "Une atteinte de l’**oreille interne** est à rechercher à l’examen", "Le **délai de prise en charge** pèse sur la récupération : **consultation ORL sans attendre**"] },
   options: [
     O("a", "Un spray auriculaire et revenir dans une semaine si cela persiste", false, "Une semaine de perdue pour une surdité brusque : c'est l'erreur à ne pas faire."),
     O("b", "Un décongestionnant nasal, c'est sûrement la trompe", false, "Pas de rhume : rien n'évoque une obstruction de la trompe."),
@@ -1499,7 +1499,7 @@ CAS.push(
     O("d", "Lui conseiller du repos et de surveiller", false, "La surveillance seule retarde un traitement dont l'efficacité dépend du délai.")],
   statut: "partiel", note: "Définition (installation brutale, unilatérale, acouphène fréquent) et caractère urgent vérifiés. Délai exact (24 heures ou quelques jours) variable selon les sources : retenir « sans attendre ».",
   sources: ["surdRevPrat", "surdRms"],
-  synthese: ["**Oreille bouchée d'un coup**, d'un côté, sans rhume ni douleur = **surdité brusque**.", "**Consultation ORL dans la journée** : le délai compte.", "Signe neurologique associé : **15**."],
+  synthese: ["**Oreille bouchée d’un coup**, d’un côté, même sans rhume ni douleur : **penser surdité brusque**.", "**Consultation ORL dans la journée** : le délai compte.", "Signe neurologique associé : **15**."],
   drugs: [], notion: "oreille" },
 
 { id: "c10", titre: "Un bouton de fièvre qui arrive", domaines: ["dermato"], niveau: 1, type: "Comptoir", resume: "Demande spontanée, conseil possible",
@@ -9684,49 +9684,59 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     [
       "",
       "Reconnaître et orienter",
-      "Oreille bouchée et baisse auditive progressive, parfois après la baignade.\n==Baisse auditive brutale : avis médical urgent.==\nNe pas instiller de produit si le tympan est perforé ou si son état est incertain, en cas de drain, de chirurgie, d’écoulement ou de douleur importante."
+      0
+    ],
+    [
+      "",
+      "Quand passer la main ?",
+      1
     ],
     [
       "Xylène · CERULYSE",
       "Administration",
-      "Réchauffer le flacon entre les mains. Bouchon mou : quelques gouttes. Bouchon dur : le CM donne 10 gouttes, oreille vers le haut pendant 10 min, 3 fois/j avant extraction."
+      2
+    ],
+    [
+      "A-Cérumen · unidoses",
+      "Administration",
+      3
     ],
     [
       "Docusate · DOCULYSE",
-      "Administration",
-      "Le CM donne 1–2 pulvérisations et un temps de contact de 15–30 min. Suivre la notice du produit."
-    ],
-    [
-      "",
-      "Suivi",
-      "Pas de coton-tige dans le conduit. Si le bouchon persiste après 3–4 jours, orienter."
+      "Administration et suivi",
+      4
     ]
   ],
   "Otite moyenne aiguë purulente : posologie à retenir": [
     [
       "",
       "Avant toute délivrance",
-      "==Orienter pour une otoscopie. Ne pas conseiller de gouttes sans examen du tympan.=="
+      0
     ],
     [
-      "Amoxicilline",
+      "Amoxicilline / cefpodoxime",
       "Posologie du cours",
-      "80–100 mg/kg/j en 2–3 prises, maximum 3 g/j.\nAvant 2 ans : 10 jours.\nAprès 2 ans, symptômes peu marqués : réévaluation à 48–72 h. Si symptômes importants : 5 jours selon le cours, ou 10 jours si récidive ou perforation."
+      1
     ],
     [
       "Amoxicilline + acide clavulanique",
       "Quand y penser ?",
-      "Syndrome otite–conjonctivite. Calculer la dose sur l’amoxicilline. Vérifier la durée selon l’âge et le tableau."
+      2
     ],
     [
-      "Cefpodoxime",
-      "Alternative sur prescription",
-      "8 mg/kg/j en 2 prises, maximum 400 mg/j, si indiqué en cas d’allergie documentée et en l’absence de contre-indication aux céphalosporines."
+      "",
+      "Recommandations de la HAS",
+      3
     ],
     [
       "",
       "Repère d’examen",
-      "Relier la dose au poids. Vérifier le nombre de prises et la durée sur l’ordonnance."
+      4
+    ],
+    [
+      "",
+      "Douleur et surveillance",
+      5
     ]
   ],
   "Doxylamine · DONORMYL": [
@@ -10147,15 +10157,27 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Œil rouge : urgence ou conseil ?",
           [
-            "==Baisse brutale d’acuité, douleur franche, photophobie, traumatisme ou projection, chirurgie récente, œil rouge douloureux sous lentilles : orientation urgente.==",
-            "Tester la vision œil par œil, demander la chronologie et l’existence d’un traitement local, d’un corps étranger, de lentilles ou d’un terrain fragile. Projection chimique : rincer immédiatement et abondamment à l’eau, retirer les lentilles si possible sans retarder le rinçage, puis contacter les urgences. Traumatisme pénétrant : ne pas manipuler ni exercer de pression."
+            "==À savoir pour l’oral · Un seul signe de gravité suffit à orienter.== Demander d’emblée la baisse d’acuité visuelle (BAV, comparer un œil à la fois), la vraie douleur, la photophobie, la plaie ou le traumatisme, le corps étranger ou la projection, le cercle périkératique, le voile noir ou les éclairs et les vésicules en bouquet sur la paupière. Demander systématiquement le port de lentilles.",
+            "Préciser le côté, le début et l’évolution, les sécrétions, les antécédents (chirurgie, diabète, immunodépression), un traitement local déjà essayé et le port nocturne ou la baignade avec lentilles. Si œil rouge douloureux sous lentilles, les retirer, les garder avec l’étui et adresser en urgence. Si la gêne simple disparaît totalement après retrait et lavage, surveiller. Toute persistance justifie un examen.",
+            "**Arbre de la diapo 7.** Œil douloureux avec baisse visuelle → penser uvéite, kératite si photophobie, fermeture de l’angle si mydriase et terrain hypermétrope. Douleur avec rougeur violacée et vision conservée → évoquer sclérite ou épisclérite, faire examiner. Rougeur localisée sans douleur ni baisse visuelle → évoquer une hémorragie sous-conjonctivale. Rougeur diffuse avec chémosis (œdème conjonctival) et sécrétions → évoquer une conjonctivite après le tri.",
+            "**Consigne de l’ED 1.** À l’oral, annoncer l’orientation dès le signe de gravité, puis compléter les questions utiles pour expliquer la décision et transmettre le contexte. Dans une urgence réelle, recueillir ces informations sans retarder les premiers gestes ni l’orientation."
           ]
         ],
         [
           "Zona ophtalmique et kératite",
           [
-            "==Vésicules ou douleur du front dans le territoire du trijumeau avec gêne oculaire : urgence ophtalmologique.== Kératite : œil rouge douloureux, photophobie, baisse d’acuité et sensation de corps étranger. Le port de lentilles renforce l’urgence.",
-            "Faire retirer les lentilles et orienter. Éviter les collyres corticoïdes ou anesthésiques en automédication. Le cours distingue l’exposition UV typique bilatérale (repos à l’abri de la lumière et antalgie), avec avis urgent si douleur forte, baisse d’acuité ou doute."
+            "**Zona ophtalmique.** Atteinte de la branche ophtalmique du trijumeau. Brûlure ou hypersensibilité unilatérale du front ou du cuir chevelu, vésicules, gêne ou douleur oculaire, parfois fatigue. ==Orientation ophtalmologique urgente.==",
+            "**Kératite.** Inflammation de la cornée. Cercle périkératique, douleur, photophobie, baisse d’acuité, parfois sensation de corps étranger, sécrétions ou blépharospasme. Étiologies bactérienne, virale, fongique, parasitaire, traumatique ou auto-immune. Lentilles et projection font changer la conduite. Éviter les corticoïdes ou anesthésiques locaux en automédication.",
+            "**Ophtalmie des neiges · diapo 22.** UV en montagne ou lampe à bronzer sans protection. Le cours décrit, pour la forme typique retenue à l’officine, repos dans la pénombre, paracétamol si adapté, collyre anti-irritation ou produit vitaminé cité (A ou B12), lunettes enveloppantes les jours suivants et arrêt des lentilles 5 jours selon le cours. Cicatrisation attendue en 24–36 h, évolution généralement favorable en 48 h. Sans amélioration en 12–24 h, consulter.",
+            "**ED 1, cas 1.** Le professeur accepte l’orientation anticipée quand les signes de gravité sont présents. Ici, douleur, photophobie et baisse d’acuité justifient un examen urgent. Retenir la distinction entre la discussion de la diapo et la décision pour le patient du cas."
+          ]
+        ],
+        [
+          "Anatomie et blessures oculaires · diapos 3–4 et 8",
+          [
+            "**Anatomie.** Milieux transparents, cornée, humeur aqueuse, cristallin et humeur vitrée. Trois tuniques, sclérotique, uvée (iris, corps ciliaires, choroïde), rétine. Annexes, paupières, glande et voies lacrymales. La conjonctive recouvre la partie visible de la sclère et la face interne des paupières.",
+            "**Contusion, plaie ou corps étranger fiché.** Ne pas frotter, presser, instiller ni retirer un objet fiché. Protéger l’œil sans pression et orienter en urgence. En cas de plaie, signaler le statut vaccinal antitétanique.",
+            "**Projection chimique.** Rincer immédiatement et abondamment en maintenant les paupières ouvertes. Retirer les lentilles si possible sans retarder le lavage. Appeler les secours ou le centre antipoison selon la situation et transmettre nom du produit, quantité, heure et durée de contact. Ne pas neutraliser avec un autre produit."
           ]
         ]
       ]
@@ -10166,29 +10188,38 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Corps flottants, décollement, DMLA",
           [
-            "Corps flottants isolés et anciens : expliquer le phénomène et proposer un bilan si gênants. ==Voile noir, éclairs et apparition soudaine de nombreux corps flottants ou baisse visuelle : urgence rétinienne.==",
-            "Métamorphopsies (lignes ondulées), tache centrale ou baisse visuelle récente : orienter rapidement. DMLA humide : néovaisseaux, anti-VEGF intravitréens (ranibizumab, aflibercept). Après injection : douleur, rougeur croissante ou baisse d’acuité font recontacter immédiatement l’ophtalmologiste. Grille d’Amsler œil par œil, avec correction de près."
+            "**Myodésopsies.** Les fibres de collagène agrégées dans le vitré donnent l’impression de mouches volantes. Si anciennes, isolées et stables, expliquer et proposer un bilan si gêne. La vitrectomie concerne certains cas sévères chez le spécialiste.",
+            "**Décollement rétinien.** Liquide sous la rétine, généralement d’un œil. ==Voile ou ombre périphérique, éclairs, pluie récente de corps flottants, baisse visuelle ou perte de champ → urgence rétinienne.==",
+            "**DMLA.** La forme atrophique correspond à la perte progressive de l’épithélium pigmentaire, la forme exsudative à des néovaisseaux choroïdiens pouvant saigner. Repères du cours, environ 85 % de formes atrophiques et 15 % d’exsudatives. Baisse de vision de près ou de loin, scotome central, micropsies, moindre perception nocturne et des contrastes. Métamorphopsies ou baisse d’acuité récente → orientation urgente.",
+            "**Traitements du cours.** IVT pour la forme néovasculaire, ranibizumab (Lucentis, Ranivisio, Byooziv, Rimmyrah), aflibercept (Eylea, protéine de fusion) et bévacizumab dans le cadre cité par le diaporama. Après IVT, douleur importante, rougeur croissante, photophobie, nouveaux corps flottants ou baisse d’acuité → contacter immédiatement l’ophtalmologiste.",
+            "**Compléments cités.** Macula-Z, vitamines C et E, lutéine, zéaxanthine, zinc et cuivre. Le chiffre de 25 % à 5 ans est un repère de la diapo et dépend de la population et de la formulation étudiées. Le choix relève du suivi ophtalmologique."
           ]
         ],
         [
           "Cataracte et fond d’œil",
           [
-            "Cataracte : opacification du cristallin, baisse progressive, traitement chirurgical. Dilatation pour fond d’œil : tropicamide (MYDRIATICUM), phényléphrine, cyclopentolate (SKIACOL) ou atropine selon l’examen. Les antimuscariniques diffèrent par la durée de cycloplégie.",
-            "Chez l’enfant : ==respecter strictement âge, dose et délai ; comprimer le coin interne 1 à 2 min, essuyer l’excès et surveiller==. Troubles neurologiques, cardiaques ou respiratoires après instillation : urgence. Prévenir vision trouble et sensibilité à la lumière."
+            "**Cataracte.** Opacification du cristallin entraînant baisse visuelle progressive. Chirurgie avec implant. La cataracte secondaire est une opacification capsulaire après chirurgie. Vérifier la prescription des collyres périopératoires, les délais et la technique. Les corticoïdes au long cours sont une cause médicamenteuse possible.",
+            "**Fond d’œil.** Explore notamment la rétine (DMLA, rétinopathie diabétique, myopie, HTA). Phényléphrine (Néosynéphrine), alpha-1-mimétique. Tropicamide (Mydriaticum), atropine, cyclopentolate (Skiacol) et homatropine (Isopto Homatropine, citée en diapo 18) sont des antimuscariniques. Tropicamide pour la mydriase diagnostique, atropine et cyclopentolate pour mydriase et cycloplégie. Attention au risque de fermeture de l’angle. Prévenir photophobie, gêne de près et prudence avec la conduite.",
+            "**Diapo 20 · concentrations à identifier sur prescription.** Avant 1 an, atropine 0,3 %, tropicamide 0,5 %, phényléphrine 2,5 % sous surveillance médicale. De 1 à moins de 12 ans, atropine 0,3 ou 0,5 %, cyclopentolate 0,5 %, tropicamide 0,5 %, phényléphrine 2,5 % à usage limité. À partir de 12 ans, le tableau cite atropine 1 %, cyclopentolate 0,5 %, tropicamide 0,5 %, phényléphrine 5 ou 10 %. Vérifier l’âge, la spécialité et son RCP avant délivrance.",
+            "==Pédiatrie · Respecter le nombre de gouttes et les intervalles prescrits, comprimer l’angle interne 1 à 2 minutes, essuyer la joue et surveiller 30 minutes.== Noter l’ouverture et respecter la conservation. Tachycardie, troubles neurologiques, convulsions ou respiration anormale après administration → aide médicale immédiate. En cas de surdosage, le support indique un rinçage tiède et un avis immédiat."
           ]
         ],
         [
           "Glaucome par fermeture de l’angle",
           [
-            "==Œil rouge très douloureux, halos ou baisse brutale de vision, parfois nausées/vomissements : urgence.==",
-            "La fermeture bloque l’évacuation de l’humeur aqueuse. Repérer le risque induit par certains anticholinergiques ou sympathomimétiques chez un patient prédisposé. Ne pas confondre avec le glaucome à angle ouvert chronique."
+            "Atteinte du nerf optique avec altération du champ visuel. L’excavation papillaire est un indice. Repère de PIO du cours, **9–21 mmHg**, une PIO normale n’exclut pas un glaucome. Formes primitives (ouvert, fermeture, congénital) et secondaires.",
+            "==Œil rouge, douleur intense, flou ou baisse visuelle brutale, mydriase, parfois halos, nausées, vomissements → urgence.== L’iris empêche l’évacuation de l’humeur aqueuse au niveau de l’angle. Le cours cite obscurité, stress, médicaments anticholinergiques et sympathomimétiques comme déclencheurs chez les sujets prédisposés. Vérifier les contre-indications de chaque spécialité en fonction du type de glaucome."
           ]
         ],
         [
           "Glaucome à angle ouvert",
           [
-            "Neuropathie optique progressive souvent silencieuse. Les analogues des prostaglandines augmentent l’évacuation (p. ex. latanoprost, 1 goutte le soir). Les bêtabloquants (timolol) diminuent la production. Le schéma du timolol dépend de la forme. Autres classes : inhibiteurs de l’anhydrase carbonique, agonistes alpha-2.",
-            "==Observance quotidienne et technique d’instillation.== Avec timolol, vérifier asthme, bradycardie, blocs auriculoventriculaires et médicaments bradycardisants. Prostaglandines : hyperhémie, modification progressive de l’iris et des cils. Espacer les collyres et comprimer le point lacrymal. Suivi de la pression, du nerf optique et du champ visuel."
+            "Résorption trabéculaire diminuée. Longtemps asymptomatique, parfois 10 à 20 ans dans le cours, puis perte du champ périphérique. Le diaporama insiste sur le suivi et le dépistage dès 40 ans. Observer la pression, le champ et le nerf optique selon le suivi spécialisé. ==Traitement régulier, montrer l’instillation et vérifier les contre-indications même pour un collyre.== Le ronéo précise que le laser n’est pas abordé.",
+            "**Choix du cours.** Analogue des prostaglandines ou bêtabloquant en première intention selon le terrain, possibilité d’association si l’objectif de PIO n’est pas atteint. Hiérarchie de baisse de PIO du support, prostaglandines, bêtabloquants non sélectifs, agonistes alpha, bêtabloquants sélectifs, puis inhibiteurs de l’anhydrase carbonique.",
+            "**Augmenter l’évacuation.** Latanoprost (Xalatan), travoprost (Travatan), bimatoprost (Lumigan) et association nétarsudil–latanoprost (Roclanda). Le repère des analogues est 1 goutte le soir. Rougeur, irritation, cils plus longs, pigmentation de l’iris.",
+            "**Diminuer la production.** Timolol (Timabak, Ophtim, Timoptol), lévobunolol (Betagan), cartéolol (Cartéol), bétaxolol (Betoptic). Le tableau distingue 1 goutte matin et soir et certaines formes à 1 prise par jour. Vérifier la présentation. Risque de bronchospasme et de bradycardie. Vérifier asthme, BPCO sévère, bradycardie, blocs, insuffisance cardiaque et traitements bradycardisants. Le cours mentionne Raynaud.",
+            "**Autres classes.** Brinzolamide (Azopt) et dorzolamide (Trusopt), inhibiteurs de l’anhydrase carbonique (repère 2–3 fois/j selon produit et association), brûlure locale et goût amer. Brimonidine (Alphagan, repère 2 fois/j) et apraclonidine (Iopidine, repère 3 fois/j pour la forme concernée), agonistes alpha-2, somnolence, hypotension, vertiges et sécheresse. Vérifier le RCP pour la concentration, la durée et les interactions.",
+            "**Associations fixes de la diapo 48.** Timolol avec brinzolamide (Azarga), dorzolamide (Cosopt), latanoprost (Xalacom), bimatoprost (Ganfort), brimonidine (Combigan). Brinzolamide avec brimonidine (Simbrinza). Heure fixe, vérifier flacon et conservation propre au conditionnement. Éviter l’automédication par collyres corticoïdes. Vérifier la notice pour le retrait et la remise des lentilles."
           ]
         ]
       ]
@@ -10199,29 +10230,37 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Conjonctivites virale, bactérienne, irritative",
           [
-            "Bactérienne : sécrétions purulentes, paupières collées. Virale : larmoiement clair, souvent contagieuse. Irritative : repérer puis écarter le déclencheur. ==Douleur, photophobie ou baisse d’acuité font rechercher une autre atteinte.==",
-            "Lavage au sérum physiologique, compresse différente pour chaque œil, hygiène des mains et du linge, pas de lentilles. Orienter si lentilles, immunodépression, chirurgie récente, symptômes marqués ou absence d’amélioration à 48–72 h. BIOCIDAN (céthexonium) et DESOMEDINE (hexamidine) sont les antiseptiques cités par le cours ; vérifier l’indication et la notice de la présentation avant de les proposer."
+            "**Bactérienne.** Rougeur diffuse, gêne, pus, cils agglutinés, un œil puis parfois les deux. Germes du cours, staphylocoques, streptocoques, pneumocoque et Haemophilus. **Virale.** Sécrétions claires, contagiosité fréquente, adénovirus notamment. Un tableau douloureux, avec photophobie ou BAV doit faire chercher une atteinte cornéenne ou autre urgence.",
+            "**Interrogatoire et délai.** Rechercher lentilles, chirurgie, diabète, immunodépression, corticoïde local, produit déjà utilisé et gêne sévère. Le cours fixe une réévaluation à 48–72 h en cas d’absence d’amélioration. Laver au sérum physiologique ou avec une solution ophtalmique de lavage (acide borique/borate selon la présentation), compresse de l’angle interne vers l’extérieur et une par œil. Le cours propose 4 lavages/j. Mains propres, linge individuel, éviter frottement, maquillage et lentilles.",
+            "**Antiseptiques · écart entre cours et RCP.** Le CM cite 1 goutte 4 fois/j, 7 jours et maximum 14 jours pour Biocidan et Désomédine. Pour le Biocidan unidose 0,1 mg/0,4 mL, RCP de 1 goutte 3–4 fois/j, environ 7 jours, maximum 15 jours. Pour Désomédine 0,1 % collyre, RCP de 1 goutte 4–6 fois/j et maximum 8 jours. Vérifier indication, allergie et présentation. L’hygiène et les lavages restent essentiels, notamment dans les formes virales.",
+            "**Irritative.** Larmoiement léger, sécheresse, fatigue, rougeur diffuse uni- ou bilatérale. Retirer le déclencheur, laver, proposer une suppléance si adaptée. Le CM cite Homeoptic. Prévention, lunettes adaptées (soleil ou piscine), pauses sur écran ou conduite, éviter fumée et limiter climatisation. Préférer sans conservateur pour les usages fréquents."
           ]
         ],
         [
           "Conjonctivite allergique",
           [
-            "==Prurit bilatéral dominant + larmoiement, souvent avec rhinite.== Éviction, lavage et compresses fraîches. Lévocabastine (ALLERGIFLASH) : antihistaminique local. Le cours présente 1 goutte jusqu’à 4 fois/j dès 6 ans ; vérifier la posologie et la durée de la présentation délivrée. Le cromoglicate agit sur la dégranulation mastocytaire.",
-            "Distinguer les présentations. Lavage avant le traitement, arrêter les lentilles pendant l’épisode, ne pas se frotter les yeux. Consulter si douleur, atteinte visuelle ou évolution atypique."
+            "==Prurit bilatéral dominant, rougeur diffuse et larmoiement clair, rhinite possible.== Douleur, photophobie, baisse d’acuité ou persistance sous lentilles après retrait → examen. Chercher saison, déclencheur, rhinite, traitement déjà pris. Lavage et compresses fraîches. Rincer les cheveux le soir, éviter de sécher le linge dehors, aérer selon l’exposition pollinique, lavage nasal si rhinite.",
+            "**Diapo 30 et ED 1, cas 6.** Distinguer gêne oculaire isolée (collyre) et rhinite associée (traitement nasal) ou symptômes plus diffus (anti-H1 oral selon terrain). Expliquer quel symptôme chaque produit vise et revoir à 5 jours au plus tard dans le scénario de l’ED. Une amélioration soutient l’hypothèse sans confirmer à elle seule une allergie.",
+            "**Cromabak 20 mg/mL.** Cromoglicate de sodium, antidégranulant mastocytaire. Chez l’adulte 1 goutte dans chaque œil atteint 2 à 6 fois/j à intervalles réguliers. Chez l’enfant, avis médical selon le RCP. La diapo évoque 30 mois comme repère.",
+            "**Allergiflash unidose 0,05 %.** Lévocabastine, anti-H1 local à partir de 6 ans. 1 goutte dans chaque œil 2 fois/j, si nécessaire 3–4 fois/j, maximum 5 jours sans avis médical. Le CM donne directement le repère de 4 administrations.",
+            "**Naabak 19,6 mg/0,4 mL unidose.** Acide spaglumique, anti-allergique local. RCP de 2 à 6 instillations/j chez l’adulte et l’enfant. La diapo cite 6 instillations et propose un repère d’âge au-delà de 4 ans. Vérifier le conditionnement."
           ]
         ],
         [
           "Orgelet, chalazion, blépharite",
           [
-            "==Orgelet : follicule d’un cil, douloureux, parfois point de pus. Chalazion : obstruction d’une glande de Meibomius, nodule plus profond.== Compresses tièdes 5–15 min selon le cours, massage doux du chalazion vers le bord de la paupière, sans percer ni presser. Blépharite : chaleur douce puis hygiène des bords libres, larmes artificielles au besoin.",
-            "Orienter si récidives, lésion persistante ou atypique. Douleur importante, exophtalmie, diplopie, fièvre ou vision diminuée : urgence."
+            "**Orgelet.** Infection du follicule d’un cil, le plus souvent staphylococcique, au bord libre. Nodule d’abord inflammatoire sensible, puis possible point de pus. Guérison souvent en quelques jours, jusqu’à deux semaines dans le cours.",
+            "**Chalazion.** Obstruction non infectieuse d’une glande de Meibomius, nodule plus profond, souvent peu douloureux, conjonctive palpébrale rouge et paupière gonflée. Le cours évoque une résorption en semaines à mois. Pour les deux, compresses tièdes 5–15 min, 5 fois/j selon le support. Massage doux après la chaleur pour le chalazion, ne pas percer. Le cours cite l’antiseptique local en option. Vérifier indication et notice.",
+            "**Orientation.** Si absence d’amélioration au bout de 2 semaines, récidives, lésion atypique ou persistante surtout chez une personne âgée. Douleur importante, exophtalmie, diplopie, fièvre ou baisse d’acuité → urgence (penser cellulite orbitaire).",
+            "**Blépharite.** Inflammation chronique des bords palpébraux et/ou dysfonction meibomienne, poussées et accalmies. Rougeur, brûlure, corps étranger et sécheresse. Facteurs, rosacée, allergie, maquillage, syndrome sec. Soins des bords palpébraux après chaleur, rinçage et larmes artificielles (Vismed, Thealose dans le cours). Si signes de gravité, surinfection ou gêne persistante, orienter."
           ]
         ],
         [
           "Hémorragie sous-conjonctivale, ectropion, entropion, dacryocystite",
           [
-            "Tache rouge bien limitée sans douleur ni baisse d’acuité : souvent bénigne ; rechercher traumatisme, récidive, traitement anticoagulant et autres saignements. Ectropion : paupière vers l’extérieur, larmoiement ; entropion : vers l’intérieur, frottement des cils.",
-            "Dacryocystite : tuméfaction rouge douloureuse au coin interne, parfois pus. ==Orienter pour traitement médical.== Si fièvre, douleur profonde ou baisse d’acuité, avis urgent."
+            "**HSC.** Nappe rouge unilatérale soudaine sans douleur, baisse visuelle ni sécrétion. Résorption spontanée en une dizaine de jours dans le cours. Demander choc, récidive, HTA, diabète, anticoagulant et autres saignements. Vérifier le besoin d’un contrôle d’INR sous AVK avec le professionnel. Ne pas arrêter un anticoagulant ou un antiagrégant prescrit de sa propre initiative. Si doute ou signe d’alerte, faire examiner.",
+            "**Ectropion.** La paupière se retourne vers l’extérieur, exposant la conjonctive et la cornée, avec larmoiement, dessèchement et risque de kératite. **Entropion.** Bascule vers l’intérieur avec frottement des cils. Les deux justifient un avis ophtalmologique, une chirurgie est parfois nécessaire. Le CM cite la lubrification pour l’ectropion et un antiseptique transitoire selon le tableau.",
+            "**Dacryocystite.** Infection du sac lacrymal avec tuméfaction rouge douloureuse à l’angle interne, parfois reflux purulent. Ne pas comprimer au comptoir. Faire consulter rapidement. Douleur profonde, fièvre ou baisse d’acuité → urgence. Le collyre d’appoint cité ne dispense pas de l’évaluation."
           ]
         ]
       ]
@@ -10232,22 +10271,37 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Sécheresse : choisir la viscosité",
           [
-            "Picotements, sable, fatigue visuelle. Rechercher écrans, vent, air sec, lentilles, médicaments anticholinergiques et syndrome sec. LARMABAK, hypromellose ARTELAC, carmellose CELLUVISC, carbomère AQUAREST, hyaluronate VISMED : choisir selon fréquence et viscosité.",
-            "Préférer sans conservateur si usage fréquent. Plus visqueux = séjour plus long et possible flou transitoire. Pauses, clignement et moindre exposition à l’air sec. Douleur, baisse d’acuité ou gêne persistante : examen."
+            "Picotements, prurit, sable, rougeur diffuse, fatigue et flou fluctuant. Rechercher vent, froid, climatisation, tabac, écrans, lentilles, anticholinergiques ou sympathomimétiques. Penser à Gougerot–Sjögren si sécheresse oculaire et buccale, parmi les causes de déficit lacrymal. Toute douleur, BAV inhabituelle, photophobie ou gêne persistante demande un examen.",
+            "**Choix au comptoir.** Une viscosité plus forte prolonge le séjour sur l’œil et peut espacer les applications, avec flou temporaire possible. Adapter à la conduite et aux activités. Préférer sans conservateur si usage répété. Pauses sur écran avec clignement, humidifier l’air, limiter la climatisation et se protéger du vent et du soleil.",
+            "**Diapos 50–51 · solutions fluides citées.** Chlorure de sodium (Larmabak, Larmes artificielles, Physiodose, Optone yeux irrités selon le support). Le tableau cite aussi mauve/camomille (Angiodrop) et acide borique/plantain (Sensivision). Vérifier l’usage précis du produit. Une solution de lavage s’emploie selon sa propre notice.",
+            "**Viscosité intermédiaire ou forte.** Hypromellose (Artelac), carmellose (Celluvisc), povidone (Fluidabak, Dulcilarmes, Refresh, Nutrivisc cité en diapo 50). Carbomères (Aquarest, Gel-Larmes, Lacryvisc, Lacryfluid). Selon la spécialité, benzalkonium (Lacrinorm, Siccafluid et autres présentations du tableau), cétrimide (Lacrigel, certaines présentations de Lacrifluid, Civigel) ou cétrimide et triglycéride (Liposic). Vérifier le conservateur sur la présentation exacte.",
+            "**Autres formulations du tableau.** Carmellose/glycérine/osmoprotecteurs (Optive), émulsion cationique (Cationorm), lécithine et vitamines A/E (Vyséo Tears Again), PEG/hydroxypropylguar (Systane). Hyaluronate (Hyabak, Hyaline, Hylocomod, Hylovis, Vismed, Aqualarm, Optone yeux secs). Le support distingue Vismed 0,18 % et gel 0,3 %. Exemples combinés avec vitamines (Navitae, Vitadrop). La diapo 52 cite Nutrilarm et Dioptec à titre d’exemples de compléments. Vérifier la notice avant conseil et évaluer une sécheresse persistante."
           ]
         ],
         [
           "Lentilles : manipulation et réflexes de sécurité",
           [
-            "==Retirer les lentilles dès gêne ou rougeur. Rougeur douloureuse : avis urgent.== Pas d’eau du robinet, de salive ni de réemploi de la solution. Mains propres et sèches, étui nettoyé avec le produit prescrit et renouvelé.",
-            "Multifonction : respecter le temps de trempage indiqué ; oxydant au peroxyde : neutralisation complète dans l’étui compatible avant tout contact avec l’œil. Pas de collyre sur les lentilles à moins que la notice le permette."
+            "==Retirer les lentilles dès la gêne. Si douleur, photophobie ou BAV, orienter en urgence. Si gêne ou rougeur persistant malgré le retrait, faire examiner.== Les journalières sont à jeter après retrait, les autres s’entretiennent selon leur notice. Si suspicion d’infection, conserver lentilles et étui pour l’examen, puis demander quand reprendre le port. Éviter les collyres ou la pommade sur les lentilles pendant un épisode inflammatoire ou infectieux.",
+            "**Types et dépôts.** Souples hydrophiles, journalières, renouvellement fréquent (2 semaines à 3 mois selon modèle), traditionnelles (12–24 mois dans le cours). Les rigides peuvent donner un inconfort initial et nécessitent une adaptation spécialisée. Respecter le rythme prévu et éviter le port nocturne hors prescription spécifique. Protéines, lipides et impuretés altèrent confort, vision et oxygénation. Les mains sont une source de contamination.",
+            "**Multifonctions.** Souples (Biotrue) ou rigides (Boston Simplus), choix selon lentille. Nettoyage, déprotéinisation, rinçage et conservation suivant le produit. Mains propres et sèches à chaque retrait, solution fraîche et temps de trempage de la notice. Jeter la solution usagée. Éviter eau du robinet, salive ou remplissage par-dessus l’ancienne solution.",
+            "**Peroxyde.** Désinfection des souples, sans conservateur, neutralisation complète dans l’étui avec son disque catalytique et le temps prévu. Le cours cite Total Care 1 comme exemple. Vérifier que le système choisi est bien un oxydant avec neutralisation. Pas de contact direct du peroxyde non neutralisé avec l’œil.",
+            "**Déprotéinisation et sérum.** Ultrazyme/Unizyme cités pour usage hebdomadaire des lentilles à renouvellement long. Suivre la notice concernant la solution compatible. Les solutions salines (Softwear Saline Plus cité) peuvent rincer ou servir à l’étape de déprotéinisation selon notice, sans assurer la désinfection. Noter la date d’ouverture de la solution. Le cours propose de changer l’étui tous les 2 mois et de le rincer après usage avec une solution adaptée."
           ]
         ],
         [
           "Collyre, pommade et bain oculaire",
           [
-            "==Une goutte dans le cul-de-sac inférieur, sans toucher l’œil avec l’embout.== Mains propres, tête en arrière, tirer la paupière, fermer doucement et comprimer l’angle interne 1–2 min. Espacer les collyres d’au moins 5 min selon leurs notices ; pommade à la fin.",
-            "Pommade : appliquer un petit ruban selon prescription, possible flou passager. Unidose : jeter après usage selon la notice. Bain : œillère propre et solution dédiée ; ne pas réutiliser la solution ou partager le dispositif."
+            "==Collyre · Mains propres, tête inclinée, tirer la paupière inférieure et instiller dans le cul-de-sac sans toucher l’œil ni les cils. Fermer doucement et appuyer sur l’angle interne environ 1 min pour limiter le passage systémique.== Agiter si la notice le demande. Jeter l’unidose ou refermer. Noter ouverture et fin d’utilisation, conserver selon la notice et ne pas prêter le flacon.",
+            "**Espacement · diapo 64.** 3–5 min entre deux gouttes d’un même collyre lorsque deux sont prescrites, 10–15 min entre deux collyres différents dans le cours. Vérifier la durée exigée par chaque notice. Gel et pommade en dernier. Les ammoniums quaternaires peuvent détériorer les lentilles souples. Certains collyres les colorent (rifamycine, vitamine B12, fluorescéine, épinéphrine).",
+            "**Pommade.** Regarder vers le haut et déposer dans le cul-de-sac inférieur le petit ruban prévu (repère du cours, taille d’un grain de riz), sans contact avec l’embout. Fermer, essuyer l’excès, refermer. Flou transitoire possible.",
+            "**Bain oculaire.** Solution prévue et œillère propre pour la personne. Remplir au tiers selon le cours, appliquer à l’œil tête penchée puis redresser lentement et mobiliser doucement la tête environ 30 secondes, jeter la solution.",
+            "**Conditionnements.** ABAK, filtre pour préserver la stérilité sans conservateur. COMOD, pompe évitant le retour d’air, vérifier le geste si difficulté. Unidose à jeter selon notice. Limiter l’exposition prolongée aux conservateurs (film lipidique, irritation et allergie). Repères de suivi de la diapo 61, environ tous les 5 ans avant 40 ans, 2–3 ans après 40 ans et 1 an après 55 ans, à adapter aux risques, notamment le diabète."
+          ]
+        ],
+        [
+          "Grille d’Amsler · diapos 68–69",
+          [
+            "Utiliser la correction de lecture et un bon éclairage. Tenir à la distance habituelle de lecture. Cacher un œil, fixer le point central, répéter de l’autre côté. Lignes ondulées, manquantes, déformées ou tache apparue récemment → avis ophtalmologique urgent."
           ]
         ]
       ]
@@ -10258,29 +10312,51 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         [
           "Bouchon de cérumen",
           [
-            "Oreille bouchée, baisse auditive progressive, parfois après baignade. ==Éviter nettoyage profond et toute instillation si tympan perforé ou incertain, drain, chirurgie, écoulement ou douleur importante.== Baisse auditive brutale : avis médical urgent.",
-            "CERULYSE (xylène) : quelques gouttes si bouchon mou. Pour bouchon dur, le CM indique 10 gouttes, oreille vers le haut 10 min, 3 fois/j avant extraction. Réchauffer le flacon entre les mains. DOCULYSE (docusate) : le cours indique 1–2 pulvérisations et attendre 15–30 min selon notice. Aucun coton-tige. Si échec après 3–4 jours, orienter."
+            "==Les trois thèmes prioritaires du ronéo sont le bouchon, l’otite externe et l’OMA.== Le cérumen tapisse et protège le conduit, migre vers l’extérieur. Quand il s’accumule, sensation de plénitude, bourdonnement et hypoacousie progressive, éventuellement après la douche. Localisation dans le conduit externe.",
+            "Demander le début (brutal ou progressif), le côté, douleur, fièvre, écoulement, vertiges, coton-tige/corps étranger, plongeon, appareillage, antécédent de perforation, drains ou chirurgie. ==Pas de gouttes ni de lavage si tympan perforé ou doute sur l’intégrité. Surdité brutale → avis urgent.== Corps étranger, signes d’infection ou échec après 3–4 jours → examen.",
+            "**Cérulyse · xylène.** Tiédir dans la main. Bouchon mou, quelques gouttes dix minutes avant lavage. Bouchon dur, RCP de 3 bains d’oreille/j durant les 3–4 jours avant extraction. La diapo donne le repère de 10 gouttes et 10 min pour un bouchon dur et note un repère d’âge au-delà de 30 mois. Confirmer l’intégrité du tympan avant usage.",
+            "**A-Cérumen · tensioactifs.** Le cours donne 3–4 gouttes matin/soir puis rinçage. Pour les unidoses de 2 mL montrées dans la fiche, notice dès 6 mois, ½ unidose par oreille, massage, attendre environ une minute, laisser s’écouler et rincer selon la notice. Matin et soir 3–4 jours pour un bouchon. Adapter impérativement au format.",
+            "**Doculyse · docusate.** Produit sans rinçage à partir de 6 mois. Pour bouchon, 1–2 pulvérisations, laisser agir 15 min puis essuyer (15–30 min dans le cours). Hygiène, nettoyer l’extérieur et sécher, éviter coton-tige et objets. Le CM cite Audispray et la poire pour certains usages. Demander un avis si doute et éviter un lavage sous pression."
           ]
         ],
         [
           "Otite externe",
           [
-            "==Douleur provoquée par traction du pavillon ou pression sur le tragus==, après baignade ou irritation, parfois otorrhée. Médecin pour examiner le conduit et le tympan. Diabète/immunodépression avec douleur intense : avis urgent.",
-            "Le CM présente un exemple d’ofloxacine auriculaire à 1 unidose matin et soir pendant 7 jours. En pratique, vérifier la spécialité, son indication exacte et l’ordonnance. L’examen du tympan guide le choix des gouttes. Réchauffer, allonger oreille vers le haut, instiller sans toucher le conduit et attendre quelques minutes. Garder au sec, sans coton-tige ; paracétamol si adapté."
+            "==Otalgie à la pression du tragus ou à la traction du pavillon, après baignade ou nettoyage du conduit → examen.== Conduit auditif externe inflammatoire, parfois prurit, otorrhée, gêne auditive si œdème ou douleur irradiant vers la mâchoire. Pseudomonas et staphylocoque cités. Différencier mycose, eczéma, psoriasis. Facteurs, humidité, nettoyage agressif, appareil ou écouteurs.",
+            "**ED 1, cas 10.** Demander durée, baignades, douleur, audition, prurit, fièvre, écoulement, antécédents et traitements. Pas de gouttes sans examen. Paracétamol si adapté, garder l’oreille sèche, suspendre la natation. Douleur intense chez une personne diabétique ou immunodéprimée, fièvre ou extension autour de l’oreille → avis urgent.",
+            "**Repère sur prescription.** Le support cite l’ofloxacine auriculaire, 1 unidose matin et soir pendant 7 jours. Le ronéo demande de reconnaître l’otite externe d’après le traitement présenté en cours. En pratique, vérifier la spécialité et son indication. Oflocet vise certaines otorrhées à tympan ouvert et son RCP indique l’absence d’étude dans l’otite externe. Ciloxan auriculaire 3 mg/mL est indiqué dans l’otite externe bactérienne à partir d’un an. Sur prescription, 4 gouttes matin et soir chez l’adulte ou 3 gouttes matin et soir chez l’enfant, 7 jours pour cette indication. Examiner le tympan pour choisir les gouttes, en particulier en cas de perforation.",
+            "**Technique expliquée par le CM.** Tiédir le produit, oreille atteinte vers le haut, tirer doucement le pavillon, instiller la dose prescrite et attendre 3–5 min. Éviter de toucher le conduit avec l’embout. Pas de substitution d’un collyre par une préparation auriculaire ou inversement sans prescription adaptée.",
+            "**Prévention après guérison.** Le cours évoque 7–10 jours de pause des sports aquatiques, protections de natation si tolérées et séchage doux de l’extérieur. Cérucalm et Audispray Dry figurent sur la diapo 81. Le cours mentionne des préparations acidifiantes à 2 % dans ce contexte. Éviter toute préparation maison ou produit asséchant sur oreille douloureuse, en cas d’écoulement, de drain ou de tympan incertain."
           ]
         ],
         [
           "Otite moyenne aiguë purulente : posologie à retenir",
           [
-            "==Otoscopie médicale : pas de goutte avant d’avoir évalué le tympan.== Amoxicilline, repère du cours : 80–100 mg/kg/j en 2–3 prises, max. 3 g/j, 10 jours avant 2 ans. Après 2 ans si peu symptomatique : réévaluation à 48–72 h. Si symptômes importants : 5 jours selon le cours, 10 jours si récidive ou perforation.",
-            "Syndrome otite–conjonctivite : penser amoxicilline–acide clavulanique, calcul sur l’amoxicilline et durée selon âge et tableau. Cefpodoxime 8 mg/kg/j en 2 prises, max. 400 mg/j, si indication et allergie documentée sans contre-indication aux céphalosporines. Le ronéo demande de connaître ce raisonnement et de contrôler dose, poids et durée sur l’ordonnance."
+            "==À savoir par cœur selon le ronéo · âge, critères d’antibiothérapie, posologie au poids, plafond, prises et durée.== OMA, inflammation de l’oreille moyenne, fréquente chez l’enfant après une rhinopharyngite. Otalgie, fièvre, hypoacousie, parfois otorrhée. Pneumocoque, H. influenzae, S. pyogenes et Moraxella cités dans le cours. Mastoïdite et méningite rares. Otoscopie médicale systématique. Pas de goutte avant examen.",
+            "**Schéma des diapos 85–86.** Avant 2 ans, amoxicilline 80–100 mg/kg/j en 2–3 prises, plafond 3 g/j, 10 jours. Après 2 ans avec symptômes modérés, réévaluation 48–72 h. Si très symptomatique, schéma amoxicilline pendant 5 jours, 10 jours si récidive ou perforation. Alternative si allergie et céphalosporine permise, cefpodoxime 8 mg/kg/j en 2 prises, plafond 400 mg/j, 10 jours avant 2 ans, 5 jours après 2 ans dans le cas standard.",
+            "**Syndrome otite–conjonctivite.** Diapo, amoxicilline–acide clavulanique 80 mg/kg/j d’amoxicilline (max. 3 g/j), 2–3 prises, 10 j avant 2 ans ou si récidive/perforation, 5 j ensuite dans le cas standard. Le support évoque aussi céfuroxime adulte et cotrimoxazole si contre-indication aux bêta-lactamines. Voir la recommandation applicable selon l’âge et l’allergie pour la pratique.",
+            "**HAS · contrôle de prescription pédiatrique.** Avant 3 mois, avis spécialisé. Entre 3 mois et 2 ans, 80 mg/kg/j d’amoxicilline en 2 prises, plafond 3 g/j, 10 j. Chez l’enfant plus grand très symptomatique, même dose 5 j, 10 j en cas d’otorrhée ou de récidive. Si symptômes modérés, surveillance et réévaluation à 48–72 h. En cas d’otite–conjonctivite, association avec l’acide clavulanique. Si allergie documentée à la pénicilline sans CI à une céphalosporine, cefpodoxime selon la fiche. Si CI aux bêta-lactamines, cotrimoxazole selon prescription (30 mg/kg/j de SMX + 6 mg/kg/j de TMP, max. 800/160 mg/j).",
+            "**Calcul d’ordonnance · exemple fictif.** Enfant de 12 kg, amoxicilline à 80 mg/kg/j = 960 mg/j, soit 480 mg par prise en 2 prises. Si suspension étiquetée 500 mg/5 mL, 100 mg/mL, donc 4,8 mL par prise. Toujours vérifier la concentration du flacon après reconstitution et utiliser la mesure prévue. La dose en mg est le point commun entre deux présentations. Les graduations en kg et les dispositifs doseurs dépendent de la spécialité.",
+            "**Douleur.** Paracétamol en première intention selon la HAS. Les AINS se discutent uniquement en seconde intention pour douleur persistante ou contre-indication au paracétamol, selon âge et terrain. Éviter si varicelle ou infection bactérienne sévère ou compliquée. Une fièvre seule ne motive pas un AINS. Si aggravation, douleur ou fièvre persistantes, ou tuméfaction rétro-auriculaire, recontacter rapidement le médecin."
           ]
         ],
         [
           "Autres otites, audition et protection",
           [
-            "Séro-muqueuse : épanchement, baisse auditive sans infection aiguë. Barotraumatique : après variation de pression. Labyrinthite : vertiges marqués, parfois symptômes auditifs. Orienter en cas de persistance, douleur, vertige marqué ou baisse auditive brusque.",
-            "Presbyacousie : progressive ; évaluation auditive. Acouphène pulsatile, unilatéral récent ou avec surdité brusque : avis médical, urgent si baisse brutale. Pour les protections anti-bruit, choisir selon usage et indice SNR. Priorités annoncées du ronéo : bouchon, otite externe, OMA."
+            "**Anatomie · diapo 71.** Oreille externe, pavillon et conduit. Oreille moyenne, tympan, caisse, osselets et trompe d’Eustache. Interne, vestibule, canaux semi-circulaires et cochlée. Le cours différencie otites externe, moyenne aiguë ou chronique, séromuqueuse, barotraumatique et interne.",
+            "**Otite séromuqueuse.** Épanchement derrière le tympan sans infection aiguë. Hypoacousie, impression de claquement ou crépitement à la déglutition. Souvent résolutive, pas d’antibiotique systématique. Le CM conseille un avis spécialisé si elle persiste 6–12 semaines. Chez l’enfant, tenir compte du retentissement auditif et du langage.",
+            "**Barotraumatisme.** Déséquilibre des pressions, notamment en descente en avion ou en plongée. Peut aller de la congestion à la perforation du tympan, avec atteinte de l’oreille interne si accident important ou répété. Demander aussi blast, gifle et traumatisme sonore. Baisse brutale, vertige marqué ou douleur importante → avis urgent.",
+            "**Labyrinthite.** Atteinte de l’oreille interne, origine virale, bactérienne ou inflammatoire. Acouphènes, hypoacousie de perception, vertige ou déséquilibre. Penser aux médicaments ototoxiques, notamment aminosides et cisplatine dans le ronéo. Surdité brusque même indolore → évaluation urgente, sans essayer de produits pour bouchon.",
+            "**Presbyacousie.** Baisse progressive des aigus et difficulté à comprendre dans le bruit, parfois acouphènes et isolement. Orienter pour bilan auditif. Le ronéo distingue les assistants d’écoute préréglés, après entretien, des aides auditives réglées par un audioprothésiste.",
+            "**Acouphènes.** Rechercher bruit récent, médicaments, latéralité, caractère pulsatile, durée, surdité et retentissement. Début brutal avec perte auditive → urgent. Acouphène pulsatile ou unilatéral récent → bilan. Le cours cite TCC, générateurs de bruit et compléments (Cimizén Audition, Tone Audition en illustration), avec efficacité incertaine des compléments."
+          ]
+        ],
+        [
+          "Protections auditives · diapos 90–92",
+          [
+            "Réflexe stapédien, atténuation naturelle limitée. Distinguer bouchons prémoulés (silicone, caoutchouc), à façonner (mousse, cire), moulés sur mesure, ou reliés par une bande. Casques enveloppants, serre-tête ou coquilles sur casque. Ajustement, étanchéité et qualité de pose conditionnent l’atténuation réelle.",
+            "Passif, barrière physique. Atténuation dépendante du niveau, filtre mécanique ou restitution électroacoustique. Actif, dispositif électronique qui contre une part du bruit par opposition de phase. Pour le travail, choisir une protection certifiée pour l’exposition attendue.",
+            "**Choix · SNR et HML.** SNR, indice global en dB. Le cours donne 100 dB − 35 dB ≈ 65 dB comme illustration. H/M/L, atténuation par hautes, moyennes et basses fréquences (exemple 26/20/18 dB), à utiliser si le spectre du bruit est connu. Cible indicative du cours, 70–80 dB au poste, tout en gardant la perception des alertes utiles."
           ]
         ]
       ]
@@ -10775,6 +10851,55 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   ]
 };
 
+  const sourcesOphtalmo = {
+    ophtaEd: {label:"Ronéo de l’ED 1 · 27/11/2026 · cas 1, 6 et 10", url:"https://drive.google.com/file/d/1Fmtbo19RJG-FOt2mDC3G3s17s87BlKR-/view"},
+    ophtaCM: {label:"Ronéo du 22/09/2026 · ophtalmologie et otologie", url:"https://drive.google.com/file/d/1_7MzvXmUCJ92EMt1cWlCdlRR2Ln2z6t9/view"},
+    ophtaMydriatiques: {label:"ANSM · Mydriatiques chez l’enfant", url:"https://archive.ansm.sante.fr/content/download/44675/580078/version/1/file/pi-121120-CollyresMydriatiques.pdf"},
+    ophtaHAS: {label:"HAS · OMA purulente de l’enfant, mai 2025", url:"https://www.has-sante.fr/jcms/c_2722749/fr/choix-et-duree-de-l-antibiotherapie-otite-moyenne-aigue-purulente-de-l-enfant"},
+    ophtaOeil: {label:"Assurance Maladie · Œil rouge", url:"https://www.ameli.fr/assure/sante/themes/oeil-rouge/que-faire-quand-consulter"},
+    ophtaConjonctivite: {label:"Assurance Maladie · Conjonctivite", url:"https://www.ameli.fr/assure/sante/themes/conjonctivite/que-faire-quand-consulter"},
+    ophtaSurdite: {label:"Assurance Maladie · Surdité soudaine", url:"https://www.ameli.fr/assure/sante/urgence/pathologies/surdite-soudaine-que-faire"},
+    ophtaBouchon: {label:"Assurance Maladie · Bouchon de cérumen", url:"https://www.ameli.fr/assure/sante/themes/bouchon-cerumen/bons-gestes-quand-consulter"},
+    ophtaACerumen: {label:"Notice A-Cérumen · unidoses de 2 mL", url:"https://www.laboratoires-grimberg.com/wp-content/uploads/2024/11/Notice-A-Cerumen-unidose.pdf"},
+    ophtaDoculyse: {label:"Vidal · Doculyse spray auriculaire", url:"https://www.vidal.fr/parapharmacie/doculyse-sol-auric-bouchon-cerumen-31620.html"}
+  };
+  Object.assign(D.SRC, sourcesOphtalmo);
+  const noticesOphtalmo = {
+    ophtaBiocidan:[60286556, "Biocidan unidose"],
+    ophtaDesomedine:[62186241, "Désomédine collyre"],
+    ophtaNaabak:[67658048, "Naabak unidose"],
+    ophtaOflocet:[68399214, "Oflocet auriculaire"],
+    ophtaCiloxan:[67901977, "Ciloxan auriculaire"]
+  };
+  for (const [key, [cis, nom]] of Object.entries(noticesOphtalmo)) {
+    D.SRC[key] = {label:"RCP · " + nom, url:"https://base-donnees-publique.medicaments.gouv.fr/medicament/" + cis + "/extrait"};
+  }
+
+  const referencesParSujetOphtalmo = {
+    "Œil rouge : urgence ou conseil ?":["ophtaOeil", "ophtaEd"],
+    "Zona ophtalmique et kératite":["ophtaEd", "ophtaOeil"],
+    "Anatomie et blessures oculaires · diapos 3–4 et 8":["ophtaOeil"],
+    "Cataracte et fond d’œil":["ophtaMydriatiques"],
+    "Conjonctivites virale, bactérienne, irritative":["ophtaConjonctivite", "ophtaBiocidan", "ophtaDesomedine"],
+    "Conjonctivite allergique":["ophtaEd", "rcpCromabak", "notice-allergiflash", "ophtaNaabak"],
+    "Lentilles : manipulation et réflexes de sécurité":["ophtaConjonctivite", "ophtaOeil"],
+    "Bouchon de cérumen":["ophtaBouchon", "notice-cerulyse", "ophtaACerumen", "ophtaDoculyse"],
+    "Otite externe":["ophtaEd", "ophtaOflocet", "ophtaCiloxan"],
+    "Otite moyenne aiguë purulente : posologie à retenir":["ophtaHAS"],
+    "Autres otites, audition et protection":["ophtaSurdite"]
+  };
+  function referencesSujet(id, sujet) {
+    const refs = id === "ophtalmo" && referencesParSujetOphtalmo[sujet];
+    return refs ? '<p class="fc-secondary">' + sources(refs) + '</p>' : "";
+  }
+
+  Object.assign(FICHES_COURS.find(f => f.id === "ophtalmo"), {
+    source:"Thomas Petit · Diaporama Ophtalmologie – Otologie (94 diapos), ronéo du 22/09/2026 et ED 1 du 27/11/2026",
+    exam:"**À savoir par cœur d’après le ronéo** · schémas de l’OMA pédiatrique (âge, dose au poids, fréquence, plafond, durée). **Priorités du ronéo** · bouchon, otite externe et OMA. **À l’oral de l’ED 1** · demander les signes de gravité et les lentilles d’emblée. Même si tu identifies une urgence, poursuis les questions utiles pour argumenter ton orientation. Cas 1, 6 et 10 détaillés dans la fiche.",
+    informative:"Le ronéo précise que le traitement du glaucome par laser n’est pas abordé. Les chiffres épidémiologiques, listes exhaustives de marques et détails des dispositifs restent consultables dans les chapitres.",
+    references:["ophtaCM", "ophtaEd", "ophtaHAS"]
+  });
+
   function encartCoursPEC(id) {
     const families = COURS_PEC[id];
     if (!families) return "";
@@ -10783,7 +10908,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         esc(title) + '</span><span class="fc-chevron" aria-hidden="true">⌄</span></summary><div class="fc-detail">' +
         items.map(([name, paragraphs]) => '<details class="fc-accordion fc-condition"><summary><span>' +
           esc(name) + '</span><span class="fc-chevron" aria-hidden="true">⌄</span></summary><div class="fc-detail">' +
-          renderPecBody(name, paragraphs) +
+          renderPecBody(name, paragraphs) + referencesSujet(id, name) +
           '</div></details>').join("") + '</div></details>').join("") + '</section>';
   }
 
@@ -11409,7 +11534,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         const reference = id === "voyage" && VOYAGE_SOURCES[source];
         return pecCard([id, title, topic, heading].map(pecKey).join("/"), heading, () =>
           paragraphs.map(renderPecPoints).join("") +
-          (reference ? '<p class="fc-secondary"><a href="' + esc(reference[1]) + '" rel="noopener noreferrer" target="_blank">' + esc(reference[0]) + '</a></p>' : ""));
+          (reference ? '<p class="fc-secondary"><a href="' + esc(reference[1]) + '" rel="noopener noreferrer" target="_blank">' + esc(reference[0]) + '</a></p>' : "") + referencesSujet(id, topic));
       }) };
     }) }));
   }
@@ -12107,6 +12232,39 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   ]
 };
   for(const [id,[image,credit]] of Object.entries(visuelsPEC)) Object.assign(D.PRODUITS_COMPTOIR[id],{image,credit});
+    Object.assign(D.PRODUITS_COMPTOIR, {
+    acerumenUnidose: {
+      nom:"A-Cérumen · unidoses de 2 mL", type:"Tensioactifs · dispositif dès 6 mois",
+      usage:"Alternative pour ramollir un bouchon confirmé, une fois l’intégrité du tympan vérifiée. Le spray a son propre mode d’emploi.",
+      posologie:"Instiller une demi-unidose par oreille, masser la base, laisser agir environ une minute, laisser s’écouler puis rincer selon la notice. Matin et soir 3 à 4 jours en cas de bouchon.",
+      source:"ophtaACerumen",
+      image:"https://giphar-giphar-storage.omn.proximis.com/Imagestorage/imagesSynchro/0/0/e7c9b3d809b87ce8d38b548238b1936c60267ccb_image_3518646060724.jpg",
+      credit:"https://www.giphar.fr/fp-solution-pour-oreilles-unidoses-10x2ml-hygiene-des-oreilles-a-cerumen"
+    },
+    doculyse: {
+      nom:"Quies Doculyse · spray 30 mL", type:"Docusate de sodium · dispositif dès 6 mois",
+      usage:"Alternative sans rinçage lorsque le bouchon et l’intégrité du tympan ont été vérifiés.",
+      posologie:"1 à 2 pulvérisations dans l’oreille, laisser agir 15 minutes, puis essuyer la partie externe de l’oreille. En cas d’échec, faire examiner l’oreille.",
+      source:"ophtaDoculyse",
+      image:"https://cdn.redcare-pharmacie.fr/images/BE0/254/441/9/BE02544419-p1.jpg",
+      credit:"https://www.redcare-pharmacie.fr/hygiene-et-sante/BE02544419/quies-doculyse-solution-oreilles.htm"
+    }
+  });
+  pratiquesPEC.c8.p.push("acerumenUnidose", "doculyse");
+  pratiquesPEC.c8.a = "Vérifions que votre gêne correspond bien à un bouchon et que le tympan est intact. Je vous explique ensuite comment utiliser un seul des produits proposés. Sans amélioration après trois à quatre jours, ou si douleur, écoulement ou baisse brutale, faites examiner l’oreille.";
+  pratiquesPEC.c9.t.push("4.0");
+  pratiquesPEC["petit-ed1-1"].note = "L’ED fait préciser l’exposition aux UV, le délai, la protection portée, une éventuelle projection, les lentilles, la douleur, la photophobie et la vision. Le cercle périkératique peut se limiter au pourtour de la cornée. Le professeur accepte l’orientation anticipée dans ce scénario. La diapo détaille aussi les conseils pour la forme typique retenue à l’officine. Ici, la baisse d’acuité conduit à orienter en urgence.";
+  pratiquesPEC["petit-ed1-6"].note = "Commence par les signes de gravité et le port de lentilles. L’ED précise le contexte d’avril ou mai, l’absence de grossesse et de traitement essayé, et la prise de Lamictal et d’Optilova. Explique quel symptôme chaque produit vise. Propose un collyre si signes oculaires isolés, une option nasale pour la rhinite ou une option orale si symptômes plus diffus. Réévalue à cinq jours, plus tôt si aggravation.";
+  pratiquesPEC["petit-ed1-10"].t.push("4.3");
+  for (const [id, refs] of Object.entries({
+    c2:["ophtaOeil"], c3:["ophtaCM", "rcpCromabak"], c8:["ophtaCM","ophtaBouchon"],
+    c9:["ophtaSurdite"], "petit-lentilles":["ophtaCM","ophtaOeil"],
+    "petit-ed1-1":["ophtaEd"], "petit-ed1-6":["ophtaEd"], "petit-ed1-10":["ophtaEd"]
+  })) {
+    const cas = D.CAS.find(c => c.id === id);
+    cas.sources = [...new Set([...(cas.sources || []), ...refs])];
+  }
+
   const brulureMain = D.CAS.find(c=>c.id==="c20");
   brulureMain.questions[0].pourquoi="Refroidir localement sans retarder l’appel au 15.";
   Object.assign(brulureMain.options.find(o=>o.correct),{
@@ -12142,7 +12300,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   function situationsFiche(f) {
     const liste=casComptoir().filter(c=>pratiquesPEC[c.id] && chapitreCas(c)===f.id);
     if(!liste.length)return "";
-    return `<section class="stack"><h2>Situations au comptoir · ${liste.length}</h2>${liste.map(c=>`<details id="pec-cas-${c.id}" class="fc-accordion" style="scroll-margin-top:12rem"><summary><span>${esc(titreCas(c))}</span><span class="fc-chevron">⌄</span></summary>
+    return `<section class="stack" id="f-situations" style="scroll-margin-top:12rem"><h2>Situations au comptoir · ${liste.length}</h2>${liste.map(c=>`<details id="pec-cas-${c.id}" class="fc-accordion" style="scroll-margin-top:12rem"><summary><span>${esc(titreCas(c))}</span><span class="fc-chevron">⌄</span></summary>
       <div class="fc-detail stack">${S.cas?.id===c.id && S.cas.etape===5?'<button class="btn ghost" data-a="retour-correction">Retour à ma correction</button>':""}${pratiqueCas(c,true)}</div></details>`).join("")}</section>`;
   }
 
@@ -12189,17 +12347,18 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     if (f) return `<div class="fc-sticky"><button class="back" data-a="fiche-retour">${ic("retour")} Toutes les fiches</button><p class="fc-eyebrow">FICHE DE RÉVISION · PH5</p><h1>${esc(f.title)}</h1><p class="muted">${esc(f.source)}</p></div>
       ${canRecall ? pecToolbar() : ""}
       <div class="wrap"><button class="chip" data-a="saut" data-s="chapitres">Chapitres</button>
+        ${f.id === "ophtalmo" ? `<button class="chip" data-a="saut" data-s="situations">Cas comptoir</button>` : ""}
         <button class="chip" data-a="saut" data-s="exercices">Exercices</button></div>
       ${f.priority ? `<section class="fc-focus${COURS_PEC[f.id] ? " fc-focus-pec" : ""}"><strong>À retenir en priorité</strong><p>${fmt(f.priority)}</p></section>` : ""}
       ${f.exam ? `<section class="fc-exam"><strong>Annales / ED</strong><p>${fmt(f.exam)}</p></section>` : ""}
       ${f.id === "sport" ? `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="attelles"><span><strong>Attelles et orthèses au comptoir</strong><small>Guide illustré</small></span>${ic("chevron")}</button>` : ""}
-      <div id="f-chapitres" class="stack">
-        ${situationsFiche(f)}
+      <div id="f-chapitres" class="stack" style="scroll-margin-top:12rem">
+        ${f.id === "ophtalmo" ? encartCoursPEC(f.id) : situationsFiche(f)}
         ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
           <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
           : `${f.sections.length ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
             <div class="fc-detail stack">${f.sections.map(section => `<section><h3>${esc(section.title)}</h3>${ulf(section.items)}</section>`).join("")}</div></details>` : ""}
-            ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] ? encartCoursPEC(f.id) : encartDisp(f)}`}
+            ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] && f.id !== "ophtalmo" ? encartCoursPEC(f.id) : f.id === "ophtalmo" ? situationsFiche(f) : encartDisp(f)}`}
       </div>
       ${f.informative ? `<section class="fc-info"><strong>À titre informatif — ne pas apprendre les détails signalés</strong><p>${fmt(f.informative)}</p></section>` : ""}
       ${encartProduits(PRODUITS_COURS[f.id])}
