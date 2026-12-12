@@ -7593,10 +7593,20 @@ casNicorette.sources.push("rcpGommeNicotine");
 
 /* Situations travaillées le 27 novembre 2026. Reformulation des comptes rendus de l’ED 1. */
 Object.assign(SRC, {
-  petitEd1A: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 1 · compte rendu", url: "" },
-  petitEd1B: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 2 · compte rendu", url: "" },
+  petitEd1A: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 1 · compte rendu", url: "https://docs.google.com/document/d/1W6yRrCr1PsF2rN-9lMrdOyMuo9HoXYRp/edit" },
+  petitEd1B: { label: "Thomas Petit · ED 1 du 27/11/2026, partie 2 · compte rendu", url: "https://drive.google.com/file/d/1wMmg7TMtuQZsSF5oR-b7qFNbBjdrDeVq/view" },
   edOeilAllergique: { label: "Assurance Maladie · Conjonctivite, quand consulter", url: "https://www.ameli.fr/assure/sante/themes/conjonctivite/que-faire-quand-consulter" },
   edSommeil: { label: "Assurance Maladie · Traitement de l’insomnie", url: "https://www.ameli.fr/assure/sante/themes/insomnie-adulte/traitement-medical" },
+  cuVIH: {label:"Assurance Maladie · VIH et charge virale indétectable", url:"https://www.ameli.fr/assure/sante/themes/vih/comprendre-infection-vih"},
+  cuTirzepatide: {label:"EMA · Mounjaro, RCP §4.5", url:"https://www.ema.europa.eu/fr/documents/product-information/mounjaro-epar-product-information_fr.pdf"},
+  cuSemaglutide: {label:"EMA · Ozempic, RCP §4.5", url:"https://www.ema.europa.eu/fr/documents/product-information/ozempic-epar-product-information_fr.pdf"},
+  cuCM: {label:"Thomas Petit · Ronéo CM7, chapitre X", url:"https://drive.google.com/file/d/1wendmAxbd2VE_QdbIVqJbLPsyiBZoGlW/view"},
+  cuDiapos: {label:"Thomas Petit · Premiers soins et urgences, diapos 100–122", url:"https://chatgpt.com/library?file_id=libfile_e6b4d31522cc819187207d07d64bd6a5&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+  cuEllaRcp: {label:"EMA · ellaOne, RCP §4.2 à 4.6", url:"https://www.ema.europa.eu/fr/documents/product-information/ellaone-epar-product-information_fr.pdf"},
+  cuLeeloo: {label:"Base publique · Leeloo, conduite en cas d’oubli", url:"https://base-donnees-publique.medicaments.gouv.fr/medicament/66819566/extrait"},
+  cuMicroval: {label:"Base publique · Microval, notice", url:"https://base-donnees-publique.medicaments.gouv.fr/medicament/68486929/extrait"},
+  cuOMS: {label:"OMS · Contraception d’urgence et reprise d’un progestatif", url:"https://www.who.int/news-room/fact-sheets/detail/emergency-contraception"},
+  cuAcces: {label:"Assurance Maladie · Accès gratuit et confidentiel", url:"https://www.ameli.fr/assure/sante/themes/contraception-urgence/contraception-urgence-gratuite"},
   edContraception: { label: "Assurance Maladie · Méthodes de contraception d’urgence", url: "https://www.ameli.fr/assure/sante/themes/contraception-urgence/comprendre-contraception-urgence" },
   edApresContraception: { label: "Assurance Maladie · Après une contraception d’urgence", url: "https://www.ameli.fr/assure/sante/themes/contraception-urgence/bons-reflexes-contraception-urgence" },
   rcpCromabak: { label: "RCP · Cromabak 20 mg/mL", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67898381/extrait" },
@@ -7615,8 +7625,22 @@ Object.assign(DATA.PRODUITS_COMPTOIR, {
   ellaone: {
     nom: "ellaOne 30 mg · ulipristal", type: "Contraception d’urgence orale",
     usage: "Après vérification du délai, des interactions et de la situation contraceptive. Éviter en cas de prise récente d’un inducteur enzymatique.",
-    posologie: "Un comprimé dès que possible, au plus tard dans les 120 heures. Reprendre un comprimé en cas de vomissement dans les trois heures. Vérifier les consignes de reprise de la contraception hormonale et expliquer la protection des rapports suivants.",
+    posologie: "Un comprimé dès que possible, au plus tard dans les 120 heures. Reprendre un comprimé en cas de vomissement dans les trois heures. Préservatifs jusqu’aux prochaines règles selon le RCP. Voir le chapitre sur la reprise de la pilule pour fixer le calendrier.",
     source: "rcpEllaone"
+  },
+  norlevoStandard: {
+    nom:"NorLevo 1,5 mg · lévonorgestrel", type:"Contraception d’urgence orale · dose standard",
+    usage:"Vérifier le délai et les traitements des quatre dernières semaines. Comparer les options si l’efficacité ou la couverture des rapports suivants pose question.",
+    posologie:"1 comprimé de 1,5 mg dès que possible dans les 72 h. Si vomissement dans les 3 h, reprendre 1 comprimé.",
+    source:"rcpNorlevo"
+  },
+  diuCuivre: {
+    nom:"DIU au cuivre · exemple Mona Lisa NT Cu380 Mini", type:"Dispositif intra-utérin · pose par un médecin ou une sage-femme",
+    usage:"Méthode d’urgence la plus efficace. Le professionnel qui pose le DIU évalue le délai, les contre-indications et le modèle adapté.",
+    posologie:"Une pose dans le délai évalué dès aujourd’hui. Le cours donne un repère de 120 h après le rapport. Le dispositif peut rester en place comme contraception régulière.",
+    source:"edContraception",
+    image:"https://medicaldepot.pl/img/p/383249317/wkladka-wewnatrzmaciczna-364241.PNG",
+    credit:"https://medicaldepot.pl/ginekologia-zele-do-usg--wzierniki--oslonki-na-glowice--szkielka-nakrywkowe/wkladka-wewnatrzmaciczna-mona-lisa-nt-cu380-z-miedza-mini-383249317.html"
   },
   norlevoInducteur: {
     nom: "NorLevo 1,5 mg · lévonorgestrel", type: "Contraception d’urgence · situation avec inducteur",
@@ -7627,18 +7651,115 @@ Object.assign(DATA.PRODUITS_COMPTOIR, {
 });
 
 DATA.COURS_COMPTOIR["contraception-urgence"] = {
-  title: "Contraception d’urgence — application de l’ED 1", source: SRC.petitEd1A.label + " et partie 2",
-  sections: [
-    { title: "Préciser le délai et la contraception habituelle", items: [
-      "Demander l’heure du rapport, le nom de la pilule, le retard, la semaine de la plaquette et les rapports précédents. Vérifier l’ensemble des traitements avant de choisir une option.",
-      "Expliquer le délai de chaque méthode. Présenter le DIU au cuivre quand il est indiqué et organiser le recours avec le professionnel habilité."
-    ], produits: ["ellaone"] },
-    { title: "Rechercher un inducteur enzymatique", items: [
-      "Un traitement tel que l’éfavirenz modifie le choix. Le DIU au cuivre est à privilégier ; vérifier l’option orale auprès du RCP quand le DIU n’est pas possible.",
-      "Expliquer la protection pour les rapports suivants, le calendrier du test de grossesse et la conduite à tenir en cas de vomissement ou de retard de règles."
-    ], produits: ["norlevoInducteur"] }
+  "title": "Contraception d’urgence",
+  "source": "Thomas Petit · Premiers soins et urgences (diapos 100–122), CM7 du 02/10/2026 et ED 1 du 27/11/2026 (cas 32 et 33)",
+  "sections": [
+    {
+      "title": "Préciser le délai et la contraception habituelle · ED 1, cas 32",
+      "produits": [
+        "ellaone",
+        "diuCuivre"
+      ],
+      "references": [
+        "petitEd1A",
+        "cuLeeloo",
+        "cuEllaRcp",
+        "cuOMS"
+      ],
+      "items": [
+        "**Questions d’emblée** · Pour qui, quel âge, rapport vaginal non ou mal protégé à quelle date et quelle heure ? Demander les autres rapports à risque du cycle, les dernières règles (date et caractère habituel), la méthode habituelle, puis le nom exact, le numéro du dernier comprimé actif, la durée de l’oubli, les autres oublis, vomissements ou diarrhées sévères. Vérifier les traitements des quatre dernières semaines, l’allaitement et une éventuelle grossesse.",
+        "**Cas 32** · Patiente de 17 ans, vendredi à 15 h. Leeloo habituellement à 20 h. Elle a oublié le comprimé du jeudi soir, soit 19 h de retard, et a commencé la plaquette environ une semaine auparavant. Rapport non protégé lundi soir : entre 72 h et 120 h. Confirmer le rang sur la plaquette. Selon le débrief, proposer l’ulipristal 30 mg en une prise. Expliquer aussi le DIU au cuivre et comment obtenir un rendez-vous en urgence.",
+        "**Ce que dit le corrigé** · Prendre le comprimé oublié, même si deux comprimés de Leeloo sont pris le même jour. Préservatifs jusqu’aux prochaines règles, test à J21, dépistage des IST et nouvelle dose d’ulipristal si vomissement dans les 3 h.",
+        "**Reprise après ulipristal : repérer les deux consignes.** Le RCP d’ellaOne permet de poursuivre la contraception hormonale avec une méthode barrière jusqu’aux règles suivantes. La diapo 109 signale une interaction si reprise dans les 5 jours et donne 12 jours de protection mécanique. L’OMS recommande de reprendre une méthode contenant un progestatif au 6e jour après l’ulipristal. Situer cette différence si elle est discutée à l’oral. Dans la pratique, expliciter le calendrier retenu, en vérifiant la méthode utilisée et la protection des rapports dès aujourd’hui."
+      ]
+    },
+    {
+      "title": "Rechercher un inducteur enzymatique · ED 1, cas 33",
+      "produits": [
+        "norlevoInducteur",
+        "diuCuivre"
+      ],
+      "references": [
+        "petitEd1B",
+        "rcpNorlevo",
+        "cuEllaRcp",
+        "edContraception",
+        "cuVIH",
+        "cuTirzepatide",
+        "cuSemaglutide"
+      ],
+      "items": [
+        "**Cas 33** · Patiente de 36 ans, rapport non protégé la veille, sans contraception régulière. Atripla contient éfavirenz, emtricitabine et ténofovir disoproxil. C’est l’éfavirenz qui induit le métabolisme et réduit l’exposition aux contraceptifs d’urgence oraux.",
+        "**Interroger sur les 4 dernières semaines** · Éfavirenz, rifampicine/rifabutine, carbamazépine, phénytoïne, phénobarbital ou millepertuis, entre autres. L’induction peut persister après l’arrêt. Éviter l’ulipristal si un inducteur a été pris pendant cette période. Proposer le **DIU au cuivre en priorité**. Si la pose ne peut pas se faire ou est refusée et que le rapport date de 72 h ou moins, le RCP de NorLevo prévoit **3 mg en une seule prise (deux comprimés à 1,5 mg ensemble)**. Entre 72 et 120 h sous inducteur, organiser rapidement l’évaluation pour un DIU.",
+        "**Autres médicaments (diapo 112)** · Le cours évoque aussi le ralentissement de la vidange gastrique avec le tirzépatide et le sémaglutide. Le mécanisme est différent de l’induction. Vérifier les RCP et rechercher vomissements ou diarrhée sévère selon le contexte.",
+        "**Suite attendue dans l’ED** · Préservatifs pour les rapports suivants, test de grossesse à J21, effets indésirables possibles et possibilité d’une contraception régulière compatible avec le traitement. Poser les questions sur l’observance et le suivi du VIH avec tact. Pour la prévention, une charge virale durablement indétectable empêche la transmission sexuelle du VIH. Le préservatif garde un rôle pour les autres IST et la contraception. Si un risque d’exposition au VIH est identifié, orienter rapidement pour évaluation du traitement post-exposition."
+      ]
+    },
+    {
+      "title": "Choisir la méthode · délais, doses et situations particulières",
+      "produits": [
+        "norlevoStandard",
+        "ellaone",
+        "diuCuivre"
+      ],
+      "references": [
+        "cuCM",
+        "rcpNorlevo",
+        "cuEllaRcp",
+        "edContraception",
+        "cuAcces"
+      ],
+      "items": [
+        "**Lévonorgestrel (NorLevo)** · 1,5 mg en une prise dès que possible et au plus tard dans les 72 h. En cas de vomissement dans les 3 h, reprendre la dose. La contraception habituelle peut être poursuivie ou reprise immédiatement, avec une méthode barrière pour les rapports suivants selon le RCP. Pour l’allaitement, le RCP propose d’allaiter avant la prise et de suspendre l’allaitement au moins 8 h après.",
+        "**Ulipristal (ellaOne)** · 30 mg en une prise dès que possible et jusqu’à 120 h. Reprendre 30 mg si vomissement dans les 3 h. Vérifier inducteurs, prise de progestatif et asthme sévère sous corticoïde oral. Éviter d’associer l’ulipristal à une contraception d’urgence au lévonorgestrel. Pour l’allaitement, le RCP indique une interruption d’une semaine avec expression et élimination du lait.",
+        "**DIU au cuivre** · Méthode d’urgence la plus efficace et possibilité de contraception régulière après la pose. Contacter rapidement une sage-femme, un médecin ou un centre de santé sexuelle. Le cours retient 120 h après le rapport. Ameli mentionne aussi le repère des 5 jours suivant l’ovulation présumée, à évaluer avec le professionnel qui posera le dispositif.",
+        "**Mécanismes** · Le lévonorgestrel et l’ulipristal retardent ou inhibent l’ovulation. L’ulipristal module les récepteurs à la progestérone. Le cuivre altère le fonctionnement des spermatozoïdes. L’ED évoque aussi une réaction locale de l’endomètre et précise qu’une prise d’AINS ne remet pas en cause l’efficacité du DIU au cuivre.",
+        "**Poids et IMC** · Les diapos 110–111 discutent d’une possible baisse d’efficacité des options orales et de seuils variables selon les études et recommandations. Les notices actuelles ne fixent pas de seuil de poids au-delà duquel refuser une contraception d’urgence orale. Proposer le DIU au cuivre selon le contexte et les préférences et agir dans le délai utile.",
+        "**Accès** · Contraception d’urgence hormonale gratuite, sans ordonnance et sans avance de frais en pharmacie, pour mineures et majeures. Proposer un espace confidentiel et l’anonymat pour une mineure qui le souhaite. Si la demande est faite pour un tiers, le CM7 demande de recueillir les éléments cliniques utiles et de s’assurer que les conseils arrivent à la personne concernée."
+      ]
+    },
+    {
+      "title": "Oubli de pilule et voyage · retrouver le bon protocole",
+      "references": [
+        "petitEd1A",
+        "cuCM",
+        "cuDiapos",
+        "cuLeeloo",
+        "cuMicroval"
+      ],
+      "items": [
+        "**Calcul du retard** · Comparer à l’heure prévue, puis distinguer le retard de l’intervalle entre deux comprimés. Pour Leeloo, seuil de 12 h selon le RCP. Pour Microval, seuil de 3 h, correspondant à 27 h entre prises si la précédente était à l’heure. Les seuils varient selon la spécialité. Le schéma d’oubli est un attendu du débrief. Qlaira et les pilules à comprimés de dosages variables, exemple Trinordiol, sont exclues de ce type de question selon l’ED.",
+        "**Leeloo, repères du RCP** · Si retard inférieur à 12 h, prendre dès que possible et poursuivre à l’heure habituelle. Si oubli au-delà du délai en semaine 1, prendre le dernier comprimé oublié, poursuivre et utiliser une méthode barrière 7 jours. Rechercher un rapport dans les 7 jours précédant l’oubli et évaluer le besoin de contraception d’urgence selon le délai réel. En semaine 2, l’oubli unique après 7 jours de prise correcte se distingue des oublis multiples ou d’une prise irrégulière. En semaine 3, éviter de prolonger l’intervalle sans hormones en appliquant l’une des options du RCP. Si une contraception d’urgence a été utilisée, suivre aussi ses consignes propres.",
+        "**En voyage** · Calculer l’heure de prise locale et l’intervalle entre les deux prises. Exemple du CM : 21 h en France avec 9 h de décalage donne 12 h à Vancouver. Un changement d’heure sur place se planifie selon la marge autorisée par la pilule. Pour les oublis récurrents, proposer un rappel, l’association à une routine ou une discussion sur un implant ou un DIU.",
+        "**Suivi des dispositifs** · Les protocoles détaillés des diapos 115–121 (pilule combinée, anneau et patch) sont des outils de pratique. Le CM7 ne demande pas de mémoriser les tableaux. Identifier la durée de l’interruption, son rapport avec l’intervalle sans hormones, les jours d’utilisation correcte et les rapports à risque, puis vérifier la notice du produit."
+      ]
+    },
+    {
+      "title": "Après la délivrance · protection, test et orientation",
+      "references": [
+        "petitEd1A",
+        "petitEd1B",
+        "edApresContraception",
+        "cuAcces"
+      ],
+      "items": [
+        "**À dire avant de laisser partir** · Expliquer la prise maintenant, la conduite en cas de vomissement, les éventuels spottings, nausées, tensions mammaires ou règles décalées. La contraception d’urgence orale couvre les rapports antérieurs dans son délai d’action. Prévoir des préservatifs pour les rapports suivants et discuter du dépistage des IST.",
+        "**Test et signaux d’alerte** · Planifier un test urinaire 21 jours après le dernier rapport à risque, comme dans les cas de l’ED. Tester plus tôt si règles anormales ou retard de plus de 5 jours selon Ameli, avec contrôle à J21 si le premier test a été trop précoce. Test positif, douleur pelvienne intense ou unilatérale, malaise ou saignements importants : orienter rapidement, en urgence en cas de signes sévères.",
+        "**Démarche à l’oral** · Reprendre le calendrier du rapport et de l’oubli à voix haute. Nommer la molécule, sa dose et son délai. Faire reformuler le nombre de comprimés, le délai de vomissement, la protection des prochains rapports et la date du test. Proposer une orientation concrète pour le DIU et un espace confidentiel si besoin."
+      ]
+    }
   ],
-  references: ["petitEd1A", "petitEd1B", "edContraception", "edApresContraception"]
+  "priority": "**Rapport ≤72 h : évaluer le lévonorgestrel. Entre 72 et 120 h : ulipristal si approprié ou DIU au cuivre. Inducteur dans les 4 semaines : priorité au cuivre.** Calculer le délai en heures, lire la plaquette et annoncer la suite avant de conclure.",
+  "exam": "**Cas 32** · dater le rapport et calculer le retard avec Leeloo. **Cas 33** · reconnaître l’éfavirenz, proposer le DIU et savoir expliquer 2 × 1,5 mg ensemble si le DIU est impossible ou refusé dans le délai du lévonorgestrel.",
+  "informative": "L’ED 1 exclut les oublis complexes de Qlaira et des pilules à dosages variables. Le CM7 indique de consulter les tableaux détaillés pilule, anneau et patch pour la pratique.",
+  "references": [
+    "cuDiapos",
+    "cuCM",
+    "petitEd1A",
+    "petitEd1B",
+    "edContraception",
+    "edApresContraception"
+  ]
 };
 
 function applicationPetit(numero, partie, chapitre, domaines, titre, demande, patient, entretien, decision, distracteurs, sources, produits) {
@@ -7700,9 +7821,9 @@ applicationPetit(13, 1, "anxiete", ["psy"], "Du mal à s’endormir depuis deux 
 applicationPetit(32, 1, "contraception-urgence", ["gyn"], "Un oubli de pilule et un rapport il y a quatre jours",
   "J’ai oublié mon comprimé hier soir. Est-ce qu’il faut une contraception d’urgence ?", "Patiente de 17 ans, vendredi après-midi.",
   [["Quel produit et à quelle heure le prenez-vous ?", "Leeloo, normalement à 20 heures.", "Identifier le type de pilule et le temps de retard."],
-   ["Depuis quand la plaquette est-elle commencée ?", "Environ une semaine.", "Situer l’oubli dans la plaquette."],
+   ["Quand avez-vous pris le dernier comprimé et où en êtes-vous dans la plaquette ?", "C’est celui de jeudi à 20 h que j’ai oublié. Il est vendredi 15 h. J’ai commencé la plaquette il y a environ une semaine.", "Calculer les 19 h de retard et confirmer le rang du comprimé."],
    ["Quand a eu lieu le rapport non protégé ?", "Lundi soir.", "Choisir une méthode compatible avec le délai."],
-   ["Avez-vous pris d’autres médicaments ou du millepertuis ?", "Non.", "Rechercher les interactions avant de délivrer."]],
+   ["Avez-vous pris d’autres médicaments ou du millepertuis dans les quatre dernières semaines ?", "Non.", "Rechercher un inducteur avant de choisir la méthode."]],
   ["Demande de contraception d’urgence à plus de 72 heures et moins de 120 heures", "Aborder le DIU au cuivre et, en l’absence d’interaction ou de contre-indication, l’ulipristal dans le délai indiqué.",
    "Expliquer les consignes de reprise propres à la contraception utilisée, les préservatifs pour les rapports suivants et le test de grossesse de contrôle."],
   [["Donner du lévonorgestrel au quatrième jour.", "Le délai de 72 heures est dépassé."], ["Ignorer le rapport survenu avant l’oubli.", "Son délai fait partie de l’évaluation."]],
@@ -11852,7 +11973,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     const fiche = D.COURS_COMPTOIR[id];
     if (fiche) return fiche.sections.map(section => {
       const chapitre = section.title.split(" · ")[0], cle = id + "/" + pecKey(chapitre);
-      const cards = [pecCard(cle + "/conduite", "Que demandes-tu et que conseilles-tu ?", () => ulf(section.items))];
+      const cards = [pecCard(cle + "/conduite", "Que demandes-tu et que conseilles-tu ?", () => ulf(section.items) +
+        (section.references?.length ? '<p class="fc-secondary">' + sources(section.references) + '</p>' : ""))];
       if (section.produits?.length) cards.push(pecCard(cle + "/produits", "Quels produits proposer ou expliquer, et comment ?", () => encartProduits(section.produits)));
       return { title: chapitre, topics: [{ title: "Restituer avant de relire", cards }] };
     });
@@ -12715,6 +12837,21 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     cas.sources = [...new Set([...(cas.sources || []), "tabacCM"])];
   }
 
+  const casOubliLeeloo = D.CAS.find(c => c.id === "petit-ed1-32");
+  casOubliLeeloo.sources.push("cuLeeloo", "cuEllaRcp", "cuOMS");
+  pratiquesPEC["petit-ed1-32"].t.push("3.0", "4.0");
+  pratiquesPEC["petit-ed1-32"].p.push("diuCuivre");
+  pratiquesPEC["petit-ed1-32"].a = "Votre pilule a 19 heures de retard et le rapport de lundi date de plus de trois jours. Dans ce délai, l’ulipristal est l’option en comprimé après vérification des interactions. On peut aussi organiser une pose de DIU au cuivre. Fixons ensemble la reprise de votre pilule, les préservatifs et le test à J21.";
+  pratiquesPEC["petit-ed1-32"].note = "L’ED donne ulipristal 30 mg, une nouvelle dose si vomissement dans les trois heures, et la prise du comprimé oublié. La diapo 109 et l’OMS décrivent l’intérêt de différer la reprise hormonale de cinq jours après l’ulipristal. Le RCP permet la poursuite avec protection barrière jusqu’aux prochaines règles. Détailler les consignes selon le référentiel utilisé. Vérifier le numéro du comprimé et les autres oublis. La ronéo écarte les oublis complexes de Qlaira et des pilules à doses variables.";
+  const casEfavirenz = D.CAS.find(c => c.id === "petit-ed1-33");
+  casEfavirenz.sources.push("cuCM");
+  pratiquesPEC["petit-ed1-33"].t.push("4.0");
+  pratiquesPEC["petit-ed1-33"].p.unshift("diuCuivre");
+  pratiquesPEC["petit-ed1-33"].note = "Recherche les inducteurs pris dans les quatre dernières semaines. Avec l’éfavirenz, privilégie le DIU au cuivre. S’il est impossible ou refusé, explique pourquoi deux comprimés de NorLevo 1,5 mg se prennent ensemble dans les 72 h et prévois le test à J21. Aborde le suivi VIH et la prévention des IST avec tact. Discute d’une contraception régulière adaptée au traitement.";
+  for (const field of ["image", "credit"]) {
+    D.PRODUITS_COMPTOIR.norlevoStandard[field] = D.PRODUITS_COMPTOIR.norlevoInducteur[field];
+  }
+
   const brulureMain = D.CAS.find(c=>c.id==="c20");
   brulureMain.questions[0].pourquoi="Refroidir localement sans retarder l’appel au 15.";
   Object.assign(brulureMain.options.find(o=>o.correct),{
@@ -12805,7 +12942,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       <div id="f-chapitres" class="stack" style="scroll-margin-top:12rem">
         ${f.id === "ophtalmo" ? encartCoursPEC(f.id) : situationsFiche(f)}
         ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
-          <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
+          <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}
+          ${section.references?.length ? '<p class="fc-secondary">' + sources(section.references) + '</p>' : ""}</section>`).join("")
           : `${f.sections.length ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
             <div class="fc-detail stack">${f.sections.map(section => `<section><h3>${esc(section.title)}</h3>${ulf(section.items)}</section>`).join("")}</div></details>` : ""}
             ${f.id === "attelles" ? encartAttelles() : f.id === "dermato" ? encartCoursPEC(f.id) + `<section class="fc-pec pec-reading" aria-label="Pathologies dermatologiques">${encartPEC()}</section>` : f.id === "voyage" ? encartVoyage() : COURS_PEC[f.id] && f.id !== "ophtalmo" ? encartCoursPEC(f.id) : f.id === "ophtalmo" ? situationsFiche(f) : encartDisp(f)}`}
