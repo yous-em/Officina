@@ -401,7 +401,7 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .epreuve-abandon { color: var(--g-ci); text-align: left; }
 
 .produit-conseil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
-.produit-conseil > img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
+.produit-conseil img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
 .produit-conseil > div:only-child { grid-column: 1 / -1; }
 .produit-conseil h3 { font-size: 15px; color: var(--ink); }
 
@@ -11530,13 +11530,629 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     if (key !== pecDisplayed && !app.querySelector("details[data-pec-card][open]")) render();
   }
 
+  const pratiquesPEC = {
+  "c2": {
+    "t": [
+      "0.0",
+      "3.1"
+    ],
+    "p": [],
+    "a": "Retirez vos lentilles et gardez-les avec leur étui. La douleur et la gêne à la lumière nécessitent un examen ophtalmologique urgent aujourd’hui. Évitez les collyres de votre armoire à pharmacie."
+  },
+  "c3": {
+    "t": [
+      "2.1",
+      "0.0"
+    ],
+    "p": [
+      "allergiflash",
+      "cromabak"
+    ],
+    "a": "Les démangeaisons des deux yeux et le larmoiement évoquent une allergie. Rincez les yeux au sérum physiologique. Choisissons un seul collyre. Si la vue baisse ou si une douleur apparaît, consultez en urgence."
+  },
+  "c4": {
+    "t": [
+      "0.1",
+      "1.0",
+      "1.2"
+    ],
+    "p": [
+      "patch21",
+      "comprime1"
+    ],
+    "a": "Vous fumez 25 cigarettes par jour et la première dès le réveil. Un patch sur 24 h couvre le manque du matin. Une forme orale aide pour les envies ponctuelles. Refaisons le point dans 24 à 48 h."
+  },
+  "c5": {
+    "t": [
+      "1.4",
+      "1.0",
+      "1.2"
+    ],
+    "p": [
+      "patch21",
+      "comprime1"
+    ],
+    "a": "Les envies prolongées malgré le patch de 14 mg évoquent un manque. Vérifions sa tenue et la durée de port avant d’adapter le dosage. Revenez dans 48 h, plus tôt en cas de nausées, palpitations ou vertiges."
+  },
+  "c6": {
+    "t": [
+      "3.0",
+      "3.1",
+      "3.3",
+      "4.0",
+      "5.0"
+    ],
+    "p": [
+      "repulsif"
+    ],
+    "a": "Votre départ est dans douze jours. Prenez rapidement rendez-vous en médecine des voyages pour les vaccins et la prévention du paludisme. Prévoyez aussi une moustiquaire et des vêtements couvrants. Pour votre fils de 4 ans, vérifions séparément les limites de l’étiquette."
+  },
+  "c7": {
+    "t": [
+      "0.1",
+      "4.0"
+    ],
+    "p": [],
+    "a": "Avec cette fièvre au retour d’une zone de paludisme, il faut un examen en urgence aujourd’hui. Donnez au médecin les dates du voyage, les pays traversés et le nom du traitement préventif pris."
+  },
+  "c8": {
+    "t": [
+      "4.0",
+      "4.3"
+    ],
+    "p": [
+      "cerulyse"
+    ],
+    "a": "La baisse progressive après la douche peut venir d’un bouchon. Il faut vérifier que le tympan est intact avant toute instillation. En cas de doute, de douleur, d’écoulement ou de baisse brutale, faites examiner l’oreille."
+  },
+  "c9": {
+    "t": [
+      "4.3"
+    ],
+    "p": [],
+    "a": "Une baisse brutale de l’audition, même sans douleur, impose une consultation ORL aujourd’hui. Si aucun ORL ne peut vous recevoir, allez aux urgences. N’instillez aucune goutte."
+  },
+  "c10": {
+    "t": [
+      "0.3"
+    ],
+    "p": [
+      "activir"
+    ],
+    "a": "Commencez dès les picotements. Lavez-vous les mains avant et après chaque application. Évitez tout contact de la lésion avec le bébé, notamment les bisous, jusqu’à cicatrisation."
+  },
+  "c11": {
+    "t": [
+      "1.2"
+    ],
+    "p": [],
+    "a": "Cette plaque s’agrandit après une piqûre de tique. Faites-la examiner rapidement par un médecin. Notez la date de la piqûre et prenez une photo pour montrer son évolution."
+  },
+  "c12": {
+    "t": [
+      "3.0",
+      "3.1"
+    ],
+    "p": [],
+    "a": "Vous ne pouvez pas faire quatre pas et la malléole est douloureuse. Évitez l’appui et faites examiner la cheville aujourd’hui. Une radiographie peut être nécessaire."
+  },
+  "c13": {
+    "t": [
+      "2.0"
+    ],
+    "p": [],
+    "a": "Les douleurs musculaires et les urines foncées sous simvastatine et clarithromycine font craindre une complication grave. Il faut une évaluation urgente. Je contacte le médecin immédiatement avec vos traitements."
+  },
+  "c14": {
+    "t": [
+      "1.0",
+      "0.1"
+    ],
+    "p": [],
+    "a": "Le millepertuis peut diminuer l’efficacité de votre pilule. Je vous propose d’abord de réduire le café et les boissons énergisantes, surtout le soir. Voyons ensemble si le stress perturbe aussi votre quotidien."
+  },
+  "c15": {
+    "t": [
+      "1.0"
+    ],
+    "p": [],
+    "a": "La douleur thoracique qui dure, le bras douloureux et les sueurs m’inquiètent. Je vous installe au repos et j’appelle le 15 tout de suite. Restez avec moi."
+  },
+  "c16": {
+    "t": [
+      "0.2",
+      "0.1"
+    ],
+    "p": [],
+    "a": "Avec vos troubles urinaires, la doxylamine expose à une rétention d’urine. Elle peut aussi provoquer des chutes. Vérifions vos traitements et ce qui vous réveille la nuit."
+  },
+  "c17": {
+    "t": [
+      "0.0",
+      "0.1"
+    ],
+    "p": [],
+    "a": "Vous décrivez aussi une perte d’envie et un réveil très précoce. Je vous propose de revoir rapidement votre médecin. Avez-vous eu des idées noires ou pensé à vous faire du mal ?"
+  },
+  "c18": {
+    "t": [
+      "2.0"
+    ],
+    "p": [],
+    "a": "La fatigue s’aggrave, vous êtes essoufflée et vos règles sont abondantes. Il faut un avis médical rapide avec un bilan. Si vous êtes essoufflée au repos ou faites un malaise, appelez le 15."
+  },
+  "c19": {
+    "t": [
+      "2.0",
+      "2.1"
+    ],
+    "p": [],
+    "a": "Vous dormez cinq à six heures depuis dix jours. Commençons par récupérer du sommeil, prévoir des pauses et réduire le café après le déjeuner. Si la fatigue persiste ou s’aggrave, consultez."
+  },
+  "c20": {
+    "t": [
+      "1.2"
+    ],
+    "p": [],
+    "a": "Votre enfant a deux ans et la main est brûlée avec des cloques. J’appelle le 15 immédiatement. Refroidissons uniquement la main sous l’eau tempérée, en gardant le reste du corps au chaud."
+  },
+  "c21": {
+    "t": [
+      "2.0",
+      "2.1"
+    ],
+    "p": [],
+    "a": "La gêne pour respirer et la voix qui change après la piqûre sont des signes d’urgence. J’appelle le 15 immédiatement et je reste avec vous. Avez-vous votre auto-injecteur d’adrénaline ?"
+  },
+  "c25": {
+    "t": [
+      "3.0"
+    ],
+    "p": [],
+    "a": "Ce mal de tête maximal dès la première seconde avec vomissement nécessite une prise en charge immédiate. J’appelle le 15. Ne prenez rien par la bouche en attendant les consignes."
+  },
+  "chalumeau-secheresse": {
+    "t": [
+      "2.0"
+    ],
+    "p": [
+      "replens",
+      "mucogyne"
+    ],
+    "a": "Pour une sécheresse présente aussi en dehors des rapports, choisissons un hydratant vaginal à utiliser régulièrement. Évitez les douches vaginales et les produits irritants. Un saignement impose une consultation."
+  },
+  "chalumeau-rapports": {
+    "t": [
+      "2.0"
+    ],
+    "p": [
+      "saforelle"
+    ],
+    "a": "La gêne apparaît pendant les rapports. Un lubrifiant à la demande peut limiter les frottements. Vérifions sa compatibilité avec votre préservatif. Consultez si la douleur persiste ou si vous saignez."
+  },
+  "chalumeau-saignement": {
+    "t": [
+      "0.0",
+      "2.0"
+    ],
+    "p": [],
+    "a": "Même léger, un saignement après la ménopause doit être exploré rapidement. Prenez rendez-vous avec un médecin. Si le saignement est important ou accompagné d’un malaise, appelez le 15."
+  },
+  "chalumeau-cystite": {
+    "t": [
+      "3.0"
+    ],
+    "p": [],
+    "a": "Avec la fièvre, les frissons et la douleur sur le côté, il faut vous faire examiner aujourd’hui. Je vous aide à trouver une consultation rapide. En cas de malaise ou d’aggravation, appelez le 15."
+  },
+  "chalumeau-fuites": {
+    "t": [
+      "3.0"
+    ],
+    "p": [
+      "tena"
+    ],
+    "a": "Les fuites surviennent à l’effort. Un bilan permettra de discuter d’une rééducation périnéale. En attendant, vous pouvez porter une protection adaptée et continuer à boire normalement."
+  },
+  "chalumeau-chaleur": {
+    "t": [
+      "1.0"
+    ],
+    "p": [
+      "veoza"
+    ],
+    "a": "Les réveils répétés vous épuisent. Gardez la chambre fraîche, essayez plusieurs couches légères et limitez l’alcool le soir. Votre antécédent de thrombose doit être signalé au médecin avant tout choix de traitement."
+  },
+  "petit-ongle": {
+    "t": [
+      "2.0"
+    ],
+    "p": [],
+    "a": "Avec votre terrain à risque, mieux vaut faire examiner le pied et confirmer la cause avant de traiter l’ongle. Évitez de le limer profondément ou de couper les tissus autour."
+  },
+  "petit-lentilles": {
+    "t": [
+      "3.1",
+      "0.0"
+    ],
+    "p": [],
+    "a": "Retirez les lentilles et conservez-les avec l’étui. L’association douleur et baisse de vision nécessite un avis ophtalmologique en urgence aujourd’hui."
+  },
+  "petit-sommeil": {
+    "t": [
+      "0.0",
+      "0.1"
+    ],
+    "p": [],
+    "a": "Les pauses respiratoires rapportées et la somnolence nécessitent un bilan médical. Évitez les somnifères en automédication et ne conduisez pas si vous somnolez."
+  },
+  "petit-thorax": {
+    "t": [
+      "3.0"
+    ],
+    "p": [],
+    "a": "Même si cela ressemble à une brûlure digestive, les signes associés imposent d’appeler le 15. Installez-vous au repos et restez avec moi."
+  },
+  "petit-tabac-envies": {
+    "t": [
+      "1.1",
+      "1.4"
+    ],
+    "p": [
+      "gommeNicorette"
+    ],
+    "a": "Le manque survient à la pause et après le café. Vérifions le modèle de patch puis la technique d’une forme orale rapide. Qu’est-ce qui pourrait remplacer la cigarette à ces deux moments ?"
+  },
+  "petit-diarrhee-voyage": {
+    "t": [
+      "1.2",
+      "1.1",
+      "2.1"
+    ],
+    "p": [
+      "adiaril"
+    ],
+    "a": "Emportez des sachets de réhydratation et prévoyez de l’eau potable. En cas de diarrhée, buvez souvent par petites quantités. Fièvre, sang dans les selles ou difficulté à boire nécessitent un avis médical rapide."
+  },
+  "petit-sport-retour": {
+    "t": [
+      "3.0",
+      "3.1"
+    ],
+    "p": [],
+    "a": "Avec la douleur sur l’os et l’appui difficile, suspendez la course. Faites examiner la cheville aujourd’hui avant de reprendre le sport."
+  },
+  "petit-ed1-1": {
+    "t": [
+      "0.0",
+      "0.1"
+    ],
+    "p": [],
+    "a": "Le soleil en montagne peut léser la cornée. La baisse de vision et la douleur justifient un examen ophtalmologique urgent aujourd’hui. Mettez vos yeux au repos et protégez-les de la lumière.",
+    "note": "Même si tu as décidé d’orienter, précise l’exposition aux UV, le délai, la protection portée, la douleur, la photophobie et la vision. L’ED discute l’évolution sur 12 à 24 h. Ici, la baisse de vision justifie un examen urgent sans attendre."
+  },
+  "petit-ed1-6": {
+    "t": [
+      "2.1",
+      "3.1"
+    ],
+    "p": [
+      "cromabak",
+      "beclo",
+      "cetirizine"
+    ],
+    "a": "Enlevez d’abord les lentilles. Si l’œil reste rouge ou irrité après le retrait, faites-le examiner. Une fois les signes de gravité écartés, le choix dépend aussi des symptômes du nez et de la gorge.",
+    "note": "Commence par les signes de gravité et les lentilles. Distingue une atteinte oculaire isolée (cromoglicate) d’une rhinite associée (option nasale) ou de symptômes plus diffus (option orale). Réévalue à cinq jours, plus tôt en cas d’aggravation."
+  },
+  "petit-ed1-10": {
+    "t": [
+      "4.1"
+    ],
+    "p": [
+      "doliprane"
+    ],
+    "a": "La douleur après la piscine impose d’examiner le tympan. Gardez l’oreille au sec et suspendez la natation. Pour vous soulager en attendant, vérifions si vous pouvez prendre du paracétamol.",
+    "note": "Piscine, douleur à la mobilisation du pavillon ou du tragus, écoulement et audition orientent l’interrogatoire. Le soulagement de la douleur ne dispense pas de l’examen du tympan."
+  },
+  "petit-ed1-13": {
+    "t": [
+      "0.0",
+      "0.1",
+      "0.3"
+    ],
+    "p": [
+      "melatonine"
+    ],
+    "a": "Essayez d’abord de supprimer le café du soir et les écrans au lit. Apportez-moi le nom des deux traitements pour la tension. Avant toute mélatonine, demandez un avis médical compte tenu de ces traitements.",
+    "note": "Distingue endormissement, réveils nocturnes et réveil précoce. Précise la fréquence, l’ancienneté et le retentissement. Pour un trouble occasionnel, travaille d’abord sur les habitudes. La présentation à 1,9 mg est un exemple à discuter."
+  },
+  "petit-ed1-32": {
+    "t": [
+      "0.0"
+    ],
+    "p": [
+      "ellaone"
+    ],
+    "a": "Reprenons ensemble votre plaquette et les horaires. Le rapport date de quatre jours. Il faut agir aujourd’hui. Je peux aussi vous orienter rapidement pour un DIU au cuivre. Prévoyons une protection pour les rapports suivants.",
+    "note": "Leeloo, oubli de plus de 12 h. Du lundi soir au vendredi à 15 h, plus de 72 h et moins de 120 h. Vérifie la semaine de la plaquette et les autres oublis. Explique la conduite de reprise, les préservatifs jusqu’aux prochaines règles, le test à J21 et le dépistage des IST. La ronéo écarte le détail de Qlaira pour l’interrogation."
+  },
+  "petit-ed1-33": {
+    "t": [
+      "1.0"
+    ],
+    "p": [
+      "norlevoInducteur"
+    ],
+    "a": "L’éfavirenz diminue l’efficacité des contraceptifs d’urgence oraux. Le DIU au cuivre est prioritaire. Si cette option est impossible ou refusée, nous pouvons discuter du lévonorgestrel à dose adaptée dès maintenant.",
+    "note": "Recherche les inducteurs pris au cours des quatre dernières semaines. Avec l’éfavirenz, privilégie le DIU au cuivre. Si impossible ou refusé, explique pourquoi les deux comprimés se prennent ensemble. Prévois le test à J21, la protection des rapports suivants et le dépistage des IST."
+  },
+  "petit-ed1-37": {
+    "t": [
+      "0.1",
+      "1.0",
+      "1.2",
+      "1.4"
+    ],
+    "p": [
+      "patch21",
+      "comprime1",
+      "gommeNicorette"
+    ],
+    "a": "Vous souhaitez arrêter d’un coup. Le patch sur 24 h peut couvrir l’envie au réveil. Au retour, regardons combien de comprimés vous avez utilisés et si un autre arôme ou une autre forme conviendrait mieux.",
+    "note": "Demande le type de cigarettes et le délai avant la première. Fagerström à 5 dans l’ED, sans mémoriser le barème. Interroge sur les envies, les cauchemars et le goût mentholé. L’ED discute des formes à 2 puis 4 mg. Vérifie la spécialité avant d’adapter. Le schéma Nicotinell ci-dessous utilise des comprimés de 1 mg. La gomme fruitée est une alternative, sans cumul automatique."
+  },
+  "petit-ed1-23": {
+    "t": [
+      "1.0"
+    ],
+    "p": [
+      "pouxit"
+    ],
+    "a": "Traitez uniquement l’enfant chez qui vous avez trouvé des poux vivants. Son asthme nous fait choisir une lotion. Vérifiez les autres têtes au peigne fin et ne partagez ni brosses ni bonnets.",
+    "note": "Peigne fin, environ 30 min deux à trois fois par jour pendant une semaine, puis deux à trois fois par semaine pendant une à deux semaines. Linge à 60 °C ou sac fermé 15 jours. Distingue le schéma J0 et J7 étudié et la notice propre au produit choisi."
+  },
+  "petit-ed1-39": {
+    "t": [
+      "3.0",
+      "3.1"
+    ],
+    "p": [],
+    "a": "Votre fils boite depuis le traumatisme. Faites examiner sa cheville. En attendant, gardez la jambe surélevée, laissez-la au repos et appliquez du froid à travers un linge.",
+    "note": "À 11 ans, vérifie les zones osseuses douloureuses et la possibilité de faire quatre pas. Explique le GREC en attendant l’évaluation, avec du froid à travers un linge 15 min trois fois par jour."
+  }
+};
+  const exemplesPEC = {
+  "activir": [
+    "Activir 5 % · aciclovir",
+    "Crème • herpès labial",
+    "Dès les premiers picotements, sur la lèvre uniquement. Éviter les yeux et l’intérieur de la bouche.",
+    "5 applications par jour en espaçant de 3 à 4 heures au minimum, sans application nocturne. Maximum 5 jours sans avis médical.",
+    68933636
+  ],
+  "allergiflash": [
+    "Allergiflash 0,05 % · lévocabastine",
+    "Collyre unidose • dès 6 ans",
+    "Option pour une conjonctivite allergique sans signe de gravité. Jeter l’unidose après usage.",
+    "1 goutte dans chaque œil 2 fois par jour. Si nécessaire, jusqu’à 3 ou 4 fois par jour. Maximum 5 jours sans avis médical.",
+    69456091
+  ],
+  "cerulyse": [
+    "Cérulyse · xylène 5 g/100 g",
+    "Solution auriculaire",
+    "Uniquement après vérification de l’intégrité du tympan. Réchauffer le flacon dans la main.",
+    "Bouchon mou, quelques gouttes 10 minutes avant lavage. Bouchon dur, quelques gouttes 3 fois par jour pendant 3 à 4 jours avant extraction. Garder l’oreille vers le haut 10 minutes.",
+    69170503
+  ],
+  "patch21": [
+    "Nicotinell TTS 21 mg/24 h",
+    "Dispositif transdermique",
+    "Exemple de dose initiale chez le fumeur de plus de 20 cigarettes par jour. Adapter au manque et à la tolérance avec un professionnel.",
+    "Retirer l’ancien patch. Poser 1 patch par jour sur peau sèche, saine et peu poilue, en changeant de site. Réévaluer avant de réduire progressivement.",
+    62267070
+  ],
+  "comprime1": [
+    "Nicotinell Menthe 1 mg",
+    "Comprimé à sucer • en association",
+    "Exemple chez l’adulte fortement dépendant, avec Nicotinell TTS 21 mg/24 h et suivi professionnel. Laisser fondre lentement en déplaçant le comprimé, sans le croquer.",
+    "En association initiale pendant 6 à 12 semaines, au moins 4 comprimés par jour, généralement 5 à 6, maximum 15 par jour. Réduction progressive ensuite. Ces chiffres sont propres à cette association.",
+    61019983
+  ],
+  "adiaril": [
+    "Adiaril · sachet de 7 g",
+    "Solution de réhydratation orale",
+    "Repère pédiatrique du cours, sous contrôle médical. Pour le voyageur, choisir un SRO adapté à son âge et vérifier le volume sur son sachet.",
+    "Dissoudre 1 sachet entier dans 200 mL d’eau potable, sans sucre ni sel ajoutés. Proposer souvent de petites quantités. Conserver au réfrigérateur 24 h maximum.",
+    "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/produits-nutrition-clinique-pediatrique-hopital.pdf.coredownload.inline.pdf#page=17"
+  ],
+  "pouxit": [
+    "Pouxit XF · diméticone",
+    "Lotion antipoux",
+    "Utiliser la lotion sans pulvérisation. Éloigner de toute flamme ou source de chaleur.",
+    "Imprégner les cheveux secs des racines aux pointes. Laisser agir 15 minutes. Appliquer le shampooing avant de mouiller, puis rincer. Une application selon la notice XF. Contrôler au peigne fin.",
+    "https://www.pouxit.fr/product/pouxit-xf"
+  ],
+  "tena": [
+    "TENA Discreet Mini",
+    "Protection absorbante",
+    "Pour les petites fuites, en attendant le bilan et la rééducation si indiquée.",
+    "Fixer dans le sous-vêtement, changer dès que nécessaire et adapter le degré d’absorption aux fuites.",
+    "https://www.tena.fr/femmes/experts-incontinence/nouveautes/tena-discreet-mini-incontinence-pads"
+  ],
+  "repulsif": [
+    "Insect Écran Zones Infestées · DEET 50 %",
+    "Répulsif cutané • exemple adulte",
+    "Compléter par vêtements et moustiquaire. Vérifier la tranche d’âge et le nombre maximal d’applications sur le flacon avant tout conseil pour l’enfant.",
+    "Agiter, pulvériser dans la main, étaler sur peau découverte saine en évitant yeux et muqueuses. Attendre 20 min après la crème solaire. Contre les moustiques, renouveler si nécessaire après 8 h, maximum 2 applications par jour. Fabricant dès 2 ans, exclure les antécédents de convulsions et l’épilepsie.",
+    "https://www.insectecran.com/product/zones-infestees"
+  ],
+  "doliprane": [
+    "Doliprane 500 mg · paracétamol",
+    "Gélule • antalgique",
+    "Adulte d’au moins 50 kg sans facteur de risque. Vérifier les autres médicaments et les fonctions hépatique et rénale.",
+    "Commencer par 1 gélule, jusqu’à 2 par prise si nécessaire. Au moins 4 h entre les prises. Maximum 6 gélules, soit 3 g par 24 h toutes spécialités confondues, sans avis médical.",
+    67119691
+  ],
+  "beclo": [
+    "Humex Rhume des foins 50 µg/dose",
+    "Béclométasone • suspension nasale",
+    "Pour la rhinite allergique saisonnière à partir de 15 ans. Ne pas instiller dans l’œil.",
+    "1 pulvérisation dans chaque narine 4 fois par jour pendant l’exposition aux pollens. Réévaluer si persistance.",
+    63327481
+  ],
+  "cetirizine": [
+    "Zyrtecset 10 mg · cétirizine",
+    "Antihistaminique oral",
+    "Option en cas de symptômes allergiques associés. Attention à la somnolence et à la conduite.",
+    "Adulte à fonction rénale normale, 1 comprimé de 10 mg une fois par jour.",
+    64949486
+  ],
+  "melatonine": [
+    "Chronobiane LP 1,9 mg",
+    "Complément alimentaire • avis médical préalable dans ce cas",
+    "Exemple de présentation bicouche. Revoir les antihypertenseurs et les causes des réveils avant toute prise.",
+    "Indication du fabricant, 1 comprimé par jour, soit 0,4 mg à libération immédiate et 1,5 mg à libération prolongée.",
+    "https://solutions.pileje.fr/fr/produit/chronobiane-lp-19-mg"
+  ]
+};
+  for (const [id,[nom,type,usage,posologie,ref]] of Object.entries(exemplesPEC)) {
+    const source = "notice-" + id;
+    D.SRC[source] = typeof ref === "number" ? {label:"Base publique · notice et RCP",url:"https://base-donnees-publique.medicaments.gouv.fr/medicament/"+ref+"/extrait"} : {label:"Mode d’emploi du fabricant",url:ref};
+    D.PRODUITS_COMPTOIR[id] = {nom,type,usage,posologie,source};
+  }
+  D.PRODUITS_COMPTOIR.gommeNicorette.posologie += " En monothérapie, généralement 8 à 12 gommes par jour, maximum 30. En association, vérifier le schéma du patch utilisé.";
+  const visuelsPEC = {
+  "activir": [
+    "https://cdn.redcare-pharmacie.fr/images/F10/000/227/F10000227-p14.jpg",
+    "https://www.redcare-pharmacie.fr/medicaments/F10000227/activir-5.htm"
+  ],
+  "cromabak": [
+    "https://www.pharmacie-du-centre-albert.fr/media/finish/img/normal/70/3400934053061-cromabak-20-mg-ml-collyre-10-ml.jpg",
+    "https://www.pharmacie-du-centre-albert.fr/produit/cromabak-20-mg-ml-collyre-10-ml-1273122"
+  ],
+  "replens": [
+    "https://www.pharmacie-du-centre-albert.fr/resize/600x600/media/finish/img/normal/34/3401095384223-replens-gel-vaginal-8-unidose-de-5-9g-hydratation-vaginale-longue-duree.jpg",
+    "https://www.pharmacie-du-centre-albert.fr/produit/replens-gel-vaginal-8-unidose-de-5-9g-hydratation-vaginale-longue-duree-secheresse-3401095384223"
+  ],
+  "mucogyne": [
+    "https://fr.saforelle.com/cdn/shop/files/a-mucogyne-gel-intime-dispositif-medical-saforelle.png?v=1780998522&width=3000",
+    "https://fr.saforelle.com/products/mucogyne-gel-hydratant-intime-dm"
+  ],
+  "saforelle": [
+    "https://be.saforelle.com/on/demandware.static/-/Sites-saforelle-master-catalog/fr_BE/dwfbf4a4c9/images/medium/lubrifiant-intime-gel-vaginal-lubrifiant-saforelle-30ml-face.png",
+    "https://be.saforelle.com/fr/lubrifiant-confort-et-plaisir-v4200.html"
+  ],
+  "gommeNicorette": [
+    "https://www.mon-pharmacien-conseil.com/22703-large_default/nicorette-2mg-fruit-sugar-free-105-gums.jpg",
+    "https://www.mon-pharmacien-conseil.com/en/smoking-cessation/3616-nicorette-2mg-fruit-sugar-free-105-gums.html"
+  ],
+  "ellaone": [
+    "https://cdn.pim.mesoigner.fr/mesoigner/3b378373579cc2541b02e9b6544336f5/mesoigner-thumbnail-1000-1000-inset/877/313/ellaone-30-mg-cpr-pell-plq-pvc-pvdc-alu-1.webp",
+    "https://pharmaciedebantzenheim.mesoigner.fr/medicament-produit-parapharmacie/184945-ellaone-30-mg-comprime-pellicule"
+  ],
+  "norlevoInducteur": [
+    "https://cdn.redcare-pharmacie.fr/images/F10/003/131/F10003131-p12.jpg",
+    "https://www.redcare-pharmacie.fr/medicaments/F10003131/norlevo-1-5-mg-comprime-boite-de-1-plaquette-de-1.htm"
+  ],
+  "patch21": [
+    "https://cdn.redcare-pharmacie.fr/images/F10/000/622/F10000622-p10.jpg",
+    "https://www.redcare-pharmacie.fr/medicaments/F10000622/nicotinell-tts-21-mg-24-h.htm"
+  ],
+  "cerulyse": [
+    "https://www.jevaismieuxmerci.com/fr_FR/image/shop_product_detail_big/cerulyse-solution-pour-instillation-auriculaire-10-ml-10113.ZdmvpCz5qWAe2UdEmBmUPJlm5Gs.jpg",
+    "https://www.jevaismieuxmerci.com/fr_FR/cerulyse-solution-pour-instillation-auriculaire-10-ml-10113"
+  ],
+  "adiaril": [
+    "https://www.pharmazon.fr/media/catalog/product/b/o/boite_adiaril_0322.png",
+    "https://www.pharmazon.fr/sachets-7g-boite-de-10-adiaril.html"
+  ],
+  "pouxit": [
+    "https://cdn.redcare-pharmacie.fr/images/F00/555/204/F00555204-p3.jpg",
+    "https://www.redcare-pharmacie.fr/hygiene-et-sante/F00555204/pouxit-xf-lotion-anti-poux-et-lentes-sans-insecticide.htm"
+  ],
+  "comprime1": [
+    "https://cdn.redcare-pharmacie.fr/images/F10/000/446/F10000446-p15.jpg",
+    "https://www.redcare-pharmacie.fr/medicaments/F10000446/nicotinell-menthe-1-mg.htm"
+  ],
+  "tena": [
+    "https://pharmaciedesrochettes.fr/media/finish/img/normal/77/7322542392836-tena-discreet-mini-20-protections-discretion-et-securite.jpg",
+    "https://pharmaciedesrochettes.fr/produit/tena-discreet-mini-20-protections"
+  ],
+  "veoza": [
+    "https://assets.medipim.be/media/large/41334538b0babf823d19351d907cccfc.jpeg",
+    "https://www.pharmastassen.be/fr/veoza-45mg-comp-pell-28"
+  ],
+  "repulsif": [
+    "https://www.insectecran.com/thumbs/1200%C3%971600%C3%9780%C3%97webp/produit/3401581537201-INSECT-ECRAN-ZONES-INFESTEES-ANTI-MOUSTIQUES-SPRAY-100ML-05.jpg",
+    "https://www.insectecran.com/product/zones-infestees"
+  ],
+  "allergiflash": [
+    "https://www.pharmaj.fr/21741-large_default/allergiflash-005-collyre-en-solution-en-rcipient-unidose.jpg",
+    "https://www.pharmaj.fr/allergie/827-allergiflash-005-collyre-en-solution-en-rcipient-unidose.html"
+  ],
+  "doliprane": [
+    "https://www.illicopharma.com/65996-thickbox_default/doliprane-500mg-16-gelules.jpg",
+    "https://www.illicopharma.com/doliprane-efferalgan-dafalgan/2463-doliprane-500mg-16-gelules-3400934507786.html"
+  ],
+  "beclo": [
+    "https://pharmaciedesrochettes.fr/resize/600x600/media/finish/img/normal/84/19746-humex-rhume-des-foins-suspension-pour-pulverisation-nasale-100-doses-2x.jpg",
+    "https://pharmaciedesrochettes.fr/produit/humex-rhume-des-foins-suspension-pour-pulverisation-nasale-100-doses"
+  ],
+  "cetirizine": [
+    "https://media.pharmaciedesdrakkars.com/media/images/products/w-532-h-532-zc-2-zyrtecset-autre5-1709119221.jpg",
+    "https://www.pharmaciedesdrakkars.com/zyrtecset-10-mg"
+  ],
+  "melatonine": [
+    "https://media.pharmaciedesdrakkars.com/media/images/products/w-532-h-532-zc-2-chronobiane-lp-1-9mg-chronobiane8-1772009092.jpg.webp",
+    "https://www.pharmaciedesdrakkars.com/chronobiane-lp-19-mg"
+  ]
+};
+  for(const [id,[image,credit]] of Object.entries(visuelsPEC)) Object.assign(D.PRODUITS_COMPTOIR[id],{image,credit});
+  const brulureMain = D.CAS.find(c=>c.id==="c20");
+  brulureMain.questions[0].pourquoi="Refroidir localement sans retarder l’appel au 15.";
+  Object.assign(brulureMain.options.find(o=>o.correct),{
+    texte:"Appeler le 15 immédiatement. En parallèle, refroidir la main à l’eau tempérée, retirer le bracelet si possible, protéger avec un linge propre et garder l’enfant au chaud.",
+    pourquoi:"L’âge, la main et les cloques justifient un appel immédiat. Ne pas attendre la fin du refroidissement."
+  });
+  brulureMain.hypothese.mecanisme[3]="**Appel immédiat au 15** et refroidissement local en parallèle.";
+  brulureMain.synthese[0]="Le cours cite 15 minutes pour une brûlure limitée. Ici, **appeler le 15 immédiatement** et suivre ses consignes. Repère Ameli pour une brûlure thermique, eau tempérée autour de 20 °C pendant 20 minutes, sans refroidir l’enfant.";
+  D.SRC.brulureAmeli={label:"Assurance Maladie · Brûlures",url:"https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/brulures-peau"};
+  function pratiqueCas(c, fiche=false) {
+    const p = pratiquesPEC[c.id];
+    if (!p) return encartProduits(c.produits);
+    const choix = c.options.find(o=>o.correct);
+    const groupes = pecGroupsFor(chapitreCas(c));
+    const lecons = (c.id==="c15"?["urgence",...p.t]:p.t).map(pair=>{
+      const [g,t]=pair.split(".");
+      const groupe=pair==="urgence"?pecGroupsFor("urgence")[3]:groupes[g], sujet=groupe.topics[t||0];
+      return `<details class="card"><summary><strong>${esc(sujet.title==="Restituer avant de relire"?groupe.title:sujet.title)}</strong></summary><div class="stack pec-content">${sujet.cards.map(card=>`<section class="stack"><h3>${esc(card.title)}</h3>${pecRecallAnswer(card)}</section>`).join("")}</div></details>`;
+    }).join("");
+    return `<div class="stack">
+      ${fiche?`<p class="small">${esc(origineCas(c))}</p><p class="small">${sources(c.sources)}</p><p>${esc(c.patient)}</p><p class="citation">« ${esc(c.demande)} »</p>
+        <h3>Les questions à poser</h3>${c.questions.filter(q=>q.attendue).map(q=>`<div><strong>${esc(q.q)}</strong><p>« ${esc(q.r)} »</p><p class="small">${fmt(q.pourquoi||"")}</p></div>`).join("")}
+        <h3>${fmt(c.hypothese.attendu)}</h3>${ulf(c.hypothese.mecanisme)}
+        <p><strong>${esc(choix.texte)}</strong></p><p>${fmt(choix.pourquoi)}</p>${ulf(c.synthese)}
+        <details><summary>Pourquoi écarter les autres choix ?</summary>${c.options.filter(o=>!o.correct).map(o=>`<p><s>${esc(o.texte)}</s></p><p>${fmt(o.pourquoi)}</p>`).join("")}</details>`:""}
+      ${p.note?`<section class="fc-focus"><h3>Repères de l’ED · cas ${c.numeroED}</h3><p>${esc(p.note)}</p></section>`:""}
+      <section class="card stack"><h3>Comment le dire au comptoir</h3><p class="citation">« ${esc(p.a)} »</p>
+      ${c.id==="c20"?sources(["brulureAmeli"]):""}</section>
+      ${p.p.length?encartProduits(p.p, c.id==="chalumeau-chaleur"?"Sur ordonnance uniquement":c.id==="petit-ed1-13"?"À discuter avec le médecin":p.p.length>1?"Exemples à adapter · vérifier les associations":"Exemple pratique"):""}
+      <h3>Revoir les points du cours</h3>${lecons}
+    </div>`;
+  }
+  function situationsFiche(f) {
+    const liste=casComptoir().filter(c=>pratiquesPEC[c.id] && chapitreCas(c)===f.id);
+    if(!liste.length)return "";
+    return `<section class="stack"><h2>Situations au comptoir · ${liste.length}</h2>${liste.map(c=>`<details id="pec-cas-${c.id}" class="fc-accordion" style="scroll-margin-top:12rem"><summary><span>${esc(titreCas(c))}</span><span class="fc-chevron">⌄</span></summary>
+      <div class="fc-detail stack">${S.cas?.id===c.id && S.cas.etape===5?'<button class="btn ghost" data-a="retour-correction">Retour à ma correction</button>':""}${pratiqueCas(c,true)}</div></details>`).join("")}</section>`;
+  }
+
   function encartProduits(ids, titre = "Produits et modes d’emploi") {
     if (!ids?.length) return "";
     return `<section class="stack produits-conseil"><h2>${esc(titre)}</h2>
       ${ids.map(id => {
         const p = D.PRODUITS_COMPTOIR[id];
         return `<article class="card produit-conseil">
-          ${p.image ? `<img src="${esc(p.image)}" width="100" height="100" loading="lazy" alt="Boîte de ${esc(p.nom)}">` : ""}
+          ${p.image ? `<a href="${esc(p.credit||p.image)}" target="_blank" rel="noopener noreferrer" style="max-width:min(100px,23vw)" class="small"><img src="${esc(p.image)}" width="100" height="100" loading="lazy" referrerpolicy="no-referrer" alt="${esc(p.nom)}" onerror="this.hidden=true"><br>Voir le visuel ↗</a>` : ""}
           <div class="stack"><h3>${esc(p.nom)}</h3><p class="small">${esc(p.type)}</p>
           <p>${esc(p.usage)}</p><p><strong>Mode d’emploi</strong> · ${esc(p.posologie)}</p>
           <p class="small">${sources([p.source])}</p></div></article>`;
@@ -11578,6 +12194,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${f.exam ? `<section class="fc-exam"><strong>Annales / ED</strong><p>${fmt(f.exam)}</p></section>` : ""}
       ${f.id === "sport" ? `<button class="card tap fc-entry" data-a="fiche-ouvrir" data-id="attelles"><span><strong>Attelles et orthèses au comptoir</strong><small>Guide illustré</small></span>${ic("chevron")}</button>` : ""}
       <div id="f-chapitres" class="stack">
+        ${situationsFiche(f)}
         ${D.COURS_COMPTOIR[f.id] ? f.sections.map(section => `<section class="card stack">
           <h2>${esc(section.title)}</h2>${ulf(section.items)}${encartProduits(section.produits)}</section>`).join("")
           : `${f.sections.length ? `<details class="fc-accordion fc-family"><summary><span>Synthèse par chapitre</span><span class="fc-chevron">⌄</span></summary>
@@ -11993,7 +12610,7 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     if (e === 1) return `${tete}${demande}<p class="muted">Le patient est devant vous. À vous de mener l'entretien avant de décider.</p><button class="btn primary block" data-a="cas-next">Interroger le patient</button>`;
     if (e === 2) return `${tete}${demande}<section class="stack"><h3>Vos questions</h3><p class="muted">Touchez une question pour la poser. Toutes ne sont pas utiles.</p>${c.questions.map((q) => { const p = k.posees.includes(q.id); return `<button class="question ${p ? "posee" : ""}" data-a="cas-q" data-q="${q.id}" aria-pressed="${p}"><span style="font-weight:600">${esc(q.q)}</span>${p ? `<span class="rep">${esc(q.r)}</span>` : ""}</button>`; }).join("")}</section>${err}<button class="btn primary block" data-a="cas-next">J'ai fini mes questions</button>`;
     if (e === 3) return `${tete}${obtenu()}<section class="stack champ"><label for="hyp">Votre hypothèse et son mécanisme</label><textarea id="hyp" data-i="cas-hyp" placeholder="${clinique ? "Problème identifié et justification" : "Ton hypothèse et les éléments qui la soutiennent"}">${esc(k.hyp)}</textarea></section>${err}<button class="btn primary block" data-a="cas-next">Continuer</button>`;
-    if (e === 4) return `${tete}${demande}<p class="bandeau">${clinique ? "Choisis la conduite à tenir en fonction du dossier patient." : "Identifie la situation et décide si une orientation médicale est nécessaire."}</p><section class="stack"><h3>Votre décision</h3>${c.options.map((o) => `<button class="option" data-a="cas-opt" data-o="${o.id}" aria-pressed="${k.option === o.id}">${esc(o.texte)}</button>`).join("")}</section>${err}<button class="btn primary block" data-a="cas-next">Valider ma décision</button>`;
+    if (e === 4) return `${tete}${demande}<p class="bandeau">${clinique ? "Choisis la conduite à tenir en fonction du dossier patient." : "Avant de valider, formule ton conseil à voix haute. Si tu délivres, précise le produit, la dose, la fréquence et la durée. Si tu orientes, indique où et dans quel délai."}</p><section class="stack"><h3>Votre décision</h3>${c.options.map((o) => `<button class="option" data-a="cas-opt" data-o="${o.id}" aria-pressed="${k.option === o.id}">${esc(o.texte)}</button>`).join("")}</section>${err}<button class="btn primary block" data-a="cas-next">Valider ma décision</button>`;
     const sc = C.scoreCas(c, k.posees, k.hypAuto, k.option), choix = c.options.find((o) => o.id === k.option);
     const oubli = c.questions.filter((q) => q.attendue && !k.posees.includes(q.id)), inut = c.questions.filter((q) => !q.attendue && k.posees.includes(q.id));
     return `${tete}
@@ -12007,11 +12624,11 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       ${inut.length ? `<div class="stack" style="gap:6px"><span class="small">Posées sans utilité ici</span>${inut.map((q) => `<p>${esc(q.q)}</p>`).join("")}</div>` : ""}</div></article>
     <p class="small">${statut(c.statut)} ${esc(c.note)}<br>${sources(c.sources)}</p>
     <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><ul style="margin:0;padding-left:18px" class="stack">${c.synthese.map((s) => `<li>${fmt(s)}</li>`).join("")}</ul></section>
-    ${encartProduits(c.produits)}
-    ${FICHES_COURS.some(f => f.id === cours) ? `<button class="btn ghost" data-a="cas-apprendre" data-id="${cours}">Relire le cours</button>` : ""}
+    ${pratiqueCas(c)}
     ${rappels(c.drugs)}
     ${liensMedsSujet(c.id)}
-    <section class="stack">${err}${k.saved ? `<p class="bandeau">Résultat enregistré : ${Math.round(sc.score / sc.max * 100)} %.</p><button class="btn block" data-a="cas-close">Retour · ${retour}</button>` : `<button class="btn primary block" data-a="cas-save">Enregistrer mon résultat</button>`}</section>`;
+    <section class="stack">${err}${k.saved ? `<p class="bandeau">Résultat enregistré : ${Math.round(sc.score / sc.max * 100)} %.</p><button class="btn block" data-a="cas-close">Retour · ${retour}</button>` : `<button class="btn primary block" data-a="cas-save">Enregistrer mon résultat</button>`}</section>
+    ${FICHES_COURS.some(f => f.id === cours) ? `<button class="btn ghost block" data-a="cas-apprendre" data-id="${cours}" data-cible="${c.id}">Revoir la fiche · ${esc(FICHES_COURS.find(f=>f.id===cours).title)}</button>` : ""}`;
   }
 
   /* Classes de conseil officinal : intégrées au classement, jamais en bloc sur l'accueil. */
@@ -12967,7 +13584,12 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
       S.pecMode = "cours";
       history.pushState({ officinaFiche: d.id }, "", "#fiches/" + encodeURIComponent(d.id));
       render(true);
+      if (pratiquesPEC[d.cible]) {
+        const cible=document.getElementById("pec-cas-"+d.cible);
+        if(cible){ cible.open=true; requestAnimationFrame(()=>cible.scrollIntoView({block:"start"})); }
+      }
     },
+    "retour-correction":()=>{ S.tab="cas"; S.ficheCours=null; history.replaceState(null,"","#cas"); render(true); },
     filtre: (d) => { S.filtre.niveau = +d.n; render(); },
     theme: (d) => { S.filtre.theme = d.n || null; render(); },
     dom: (d) => { S.filtre.dom = d.n || null; render(); },
