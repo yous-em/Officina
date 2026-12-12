@@ -11666,6 +11666,13 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   });
   PRODUITS_COURS.sport = ["sportHydra", "sportFroid", "sportDiclo", "sportLigastrap", "sportAircast", "sportCompeed", "sportNok"];
 
+  Object.assign(FICHES_COURS.find(f => f.id === "attelles"), {
+    source:"Thomas Petit · Pathologies du sportif, diapos 19, 28–29, 32 et 34–41, ronéos CM5–CM6 et notices des modèles illustrés",
+    priority:"**Avant l’essayage** · vérifier l’indication, le côté, le maintien attendu, l’appui autorisé et les réglages prescrits. La mesure et la démonstration dépendent du modèle.",
+    exam:"**CM5** · distinguer strapping, chevillère souple, stabilisateur à coques et botte. **CM6** · retenir les différences de maintien du genou et vérifier les consignes de délivrance. Les photos illustrent des modèles concrets des familles du cours.",
+    references:["sportDiapos", "sportCM5", "sportCM6", "sportHASCheville", "orthoSubstitution", "orthoImmobilisation"]
+  });
+
   function encartCoursPEC(id) {
     const families = COURS_PEC[id];
     if (!families) return "";
@@ -11853,22 +11860,142 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   "back": "data:image/webp;base64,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"
 };
 
+  const ORTHO_MODELS = {
+  "tape": [
+    "Hartmann Extensa Plus · bande élastique adhésive",
+    "https://cdn.pharmaciedesdrakkars.com/media/images/products/hartmann-extensa-plus-bande-adhesive-elastique-hartmann8-1700667151.jpg",
+    "https://www.pharmaciedesdrakkars.com/extensa-plus-bande-adhesive-elastique",
+    "Choisir la largeur selon la zone et le montage. Vérifier la peau et l’adhésif. La pose se fait par une personne formée sur une cheville évaluée, avec vérification de la couleur, de la sensibilité et de la température des orteils.",
+    "Cette bande illustre le matériau du strapping. Le cours distingue bandes élastiques Extensa/Elastoplaste et bande rigide Strapal. Une bande cohésive de compression douce dans le GREC a une autre fonction."
+  ],
+  "ankle-soft": [
+    "Thuasne Ligastrap Malleo",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695esrrah55u83nrqo%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/chevilleres-et-bottes-de-marche/ligastrap-malleo",
+    "Mesurer le tour de cheville selon le fabricant. Exemple sur le tableau de Ligastrap Malleo : 22 cm correspond à la taille 2 (21–23 cm). Centrer le talon, suivre le trajet des sangles de la notice et essayer dans la chaussure habituelle.",
+    "Le nombre de sangles et le tableau varient d’un modèle à l’autre. Vérifier que le patient sait refaire le croisement et que le maintien reste confortable en mouvement."
+  ],
+  "ankle-shell": [
+    "Aircast Air-Stirrup",
+    "https://www.enovis-medtech.de/assets/a542a62c-1309-4c05-a649-b6845019363d/web-neu/AIRCAST_Air-Stirrup_Produktbild.png",
+    "https://www.enovis-medtech.de/AIRCAST-Air-Stirrup",
+    "Vérifier la taille et la version du modèle selon la notice. Aligner les coques de part et d’autre de la cheville et centrer la sangle sous le talon. Faire un essai en chaussure fermée si l’appui est permis.",
+    "Les coques freinent surtout les mouvements latéraux et permettent une mobilité dans d’autres plans selon le modèle. Vérifier les points de pression autour des malléoles avant de laisser repartir le patient."
+  ],
+  "walker": [
+    "Thuasne LigaStep Fix Walker · version courte",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695ezi179s5iqafs5o%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/chevilleres-et-bottes-de-marche/ligastep-fix",
+    "Vérifier la hauteur demandée, la pointure sur le tableau LigaStep Fix et l’appui autorisé. Placer le talon au fond, centrer les montants et fermer les sangles selon la notice. Contrôler que les orteils restent libres et vérifier le chaussage opposé si la marche est autorisée.",
+    "Si le prescripteur indique décharge, appui partiel ou appui complet, faire reformuler cette consigne et vérifier que les aides à la marche sont adaptées. En postopératoire, confirmer le retrait autorisé et les soins de peau."
+  ],
+  "warm": [
+    "Gibaud Genouillère Chaleur",
+    "https://www.gibaud.com/sites/master/files/styles/paragraphe/public/2021-11/gibaud-genou-genouillerechaleur.jpg?itok=Aln4uZ6M",
+    "https://www.gibaud.com/produits/genou/genouillere-chaleur-gamme-conseil",
+    "Mesurer au repère du guide des tailles Gibaud. Centrer le manchon sans plis, demander s’il gêne la flexion et vérifier la tolérance de la peau.",
+    "Le modèle en laine mérinos illustre un usage confort. Un genou chaud, rouge et gonflé brutalement, bloqué ou qui se dérobe appelle une autre évaluation."
+  ],
+  "compression": [
+    "Thuasne GenuAction",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695esoshbobf5ftxfr%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/genuaction",
+    "Mesurer la circonférence du genou selon le tableau GenuAction. Enfiler le manchon sans le rouler et répartir le tricot autour de la rotule et du creux du genou. Vérifier les plis en position assise puis debout si autorisé.",
+    "Dans le CM6, si le but est une contention sur un œdème du genou, l’exemple pédagogique est un manchon fermé. Vérifier le terrain vasculaire et le protocole postopératoire."
+  ],
+  "stays": [
+    "Thuasne GenuPro Comfort · exemple à baleines souples",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695esskwn7truhhjky%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/genupro-comfort",
+    "Repérer les baleines souples le long du manchon. Choisir la taille sur le tableau du fabricant et vérifier qu’aucune baleine ne crée de point de pression à la flexion.",
+    "Ce modèle possède aussi un insert rotulien amovible. Une même genouillère peut combiner plusieurs éléments. Pour reconnaître le baleinage à l’examen, regarder le renfort latéral souple et son absence d’articulation mécanique."
+  ],
+  "knee-strap": [
+    "Thuasne Ligastrap Genu",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695ezr7sij8388ikwh%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/ligastrap-genu",
+    "Prendre les mensurations de la notice Ligastrap Genu. Centrer le tricot sur le genou puis montrer le double sanglage, sans traction excessive ni pli derrière le genou.",
+    "Les sangles donnent un soutien fonctionnel. Faire refaire le montage par le patient et vérifier l’appui et la reprise avec le diagnostic. Un dérobement récent ou persistant demande un bilan."
+  ],
+  "patella": [
+    "Thuasne Genu-GO Silistab · version fermée",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695eziqqjx1ui7q8sy%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/genu-go-silistab-version-fermee",
+    "Pour ce modèle : mesurer la cuisse à 15 cm au-dessus du genou et le mollet à 12 cm au-dessous selon le tableau de la marque. Centrer l’insert ovale autour de la rotule et contrôler la pression en flexion.",
+    "Le modèle fermé permet de voir qu’un insert peut être présent sous le textile sans fenêtre. Vérifier le modèle si le patient a une instabilité rotulienne ou un œdème et examiner le genou s’il est bloqué ou a subi un traumatisme aigu."
+  ],
+  "hinged": [
+    "Thuasne Genu Ligaflex · version ouverte",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695ezx3rbwri5y5zjw%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/genu-ligaflex-version-ouverte",
+    "Vérifier les mensurations, la hauteur du modèle et la position des charnières selon la notice. Ajuster les sangles, garder le genou centré et contrôler les plis et pressions pendant une mobilisation autorisée.",
+    "Une articulation peut accompagner le mouvement. Lorsque des limites de flexion et d’extension sont prescrites, vérifier que le dispositif et ses butées peuvent les respecter."
+  ],
+  "zimmer": [
+    "Thuasne Ligaflex Immo 0° · immobilisation en extension",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695ezwcxz9trr8i5ca%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/ortheses-et-supports/genouilleres/ligaflex-immo-00",
+    "Vérifier l’angle demandé. Pour Ligaflex Immo 0°, choisir le tour de cuisse et la hauteur (40, 50 ou 60 cm) selon la notice. Disposer le renfort postérieur et centrer les baleines, sans sangles sur une plaie ni point de pression.",
+    "Ce modèle maintient à 0°. Si l’ordonnance indique un autre angle, confirmer le produit adapté. Expliquer le port nocturne, le retrait pour les soins et l’appui selon le protocole du prescripteur."
+  ],
+  "frame": [
+    "DonJoy Armor · cadre rigide articulé",
+    "https://www.dme-direct.com/media/catalog/product/cache/db068e41682e7689233d8599443e4134/d/o/donjoy-armor-knee-brace-with-standard-hinge.jpg",
+    "https://www.attelle.fr/orthese-genou-donjoy-armor-instabilites-combinees-action-courte-p,276.html",
+    "Vérifier version, latéralité et tableau du modèle, qui peut utiliser tour de cuisse, de genou et de mollet. Centrer les articulations latérales selon la notice. Confirmer les butées et le protocole avant le réglage.",
+    "Cadre et sangles guident le genou en fonction de la lésion. Les butées sont une consigne du protocole, à noter et expliquer au patient. Ne pas choisir un réglage à partir de la seule photo."
+  ],
+  "cryo": [
+    "Igloo · attelle souple de genou avec poches de froid",
+    "https://cdn.sport-orthese.com/img/prod/2104/10316/attelle-de-genou-cryogenique-souple-igloo.jpg",
+    "https://www.igloo-cryo.com/produit/attelle-genou/",
+    "Mesurer le tour de cuisse environ 15 cm au-dessus de la rotule si la référence choisie utilise ce repère. Montrer la housse protectrice, la pose des poches et le réglage de la pompe selon le modèle. Vérifier la sensibilité cutanée.",
+    "Contre-indications et durée selon la notice. Le fabricant cite notamment troubles de sensibilité, intolérance au froid et troubles vasculaires. Si engourdissement, pâleur ou douleur croissante, arrêter le froid/la compression et faire réévaluer selon les signes. Le rôle premier est la cryothérapie compressive."
+  ],
+  "elbow": [
+    "Thuasne Epi-med · bracelet anti-épicondylite",
+    "https://tousortho.fr/3188-large_default/epi-med.jpg",
+    "https://se.thuasne.com/sites/thuasne_se/files/imports/notice_EPIMED.pdf",
+    "Mesurer l’avant-bras au repère du modèle. Positionner le bracelet juste sous le coude selon l’indication et la notice. Serrer progressivement puis contrôler que la main reste chaude, colorée et sensible.",
+    "La pelote agit sur la masse musculaire. Vérifier le confort lors du geste qui déclenche la douleur, puis adapter la charge de travail ou de sport selon les conseils du bilan."
+  ],
+  "back": [
+    "Thuasne Lombacross Activity · ceinture lombaire",
+    "https://www.thuasne.com/_next/image?q=75&url=https%3A%2F%2Fdxm.mediacenter.thuasne.com%2Fapi%2Fwedia%2Fdam%2Ftransform%2Fdrd3ezyz695eze7c4rzprgyfjy%2Fout.webp%3Ft%3Dfill%26width%3D1600&w=3840",
+    "https://www.thuasne.com/fr-fr/produits/undefined/null/lombacross-activity",
+    "Pour ce modèle, mesurer le tour de taille au niveau du nombril et vérifier la hauteur choisie. Centrer la ceinture sur les lombaires, ajuster la tension et tester une position assise puis un mouvement toléré.",
+    "Vérifier les contre-indications de cette référence. Discuter un port ponctuel pour faciliter l’activité. Si troubles sphinctériens, anesthésie en selle ou faiblesse progressive des jambes, orientation urgente."
+  ]
+};
+
   function encartAttelles() {
-    const renderAttelle = ({key, name, shape, use, counter, source, url}) =>
-      `<details class="fc-accordion fc-condition">
+    const renderAttelle = ({key, name, shape, use, counter, source}) => {
+      const [model, photo, url, fitting, tip] = ORTHO_MODELS[key];
+      return `<details class="fc-accordion fc-condition">
         <summary><span>${esc(name)}</span><span class="fc-chevron" aria-hidden="true">⌄</span></summary>
         <div class="fc-detail">
           <div class="ortho-card">
-            <figure><img src="${ORTHO_IMAGES[key]}" alt="${esc(name + ' : ' + shape)}" width="360" height="270" loading="lazy"></figure>
+            <figure>
+              <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+                <img src="${esc(photo)}" alt="${esc(model)}" width="360" height="270" loading="lazy"
+                  data-fallback="${ORTHO_IMAGES[key]}" onerror="this.onerror=null;this.src=this.dataset.fallback">
+              </a>
+              <figcaption class="small">${esc(model)}<br><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Notice ou fiche du modèle ↗</a></figcaption>
+            </figure>
             <dl>
               <div><dt>La reconnaître</dt><dd>${esc(shape)}</dd></div>
               <div><dt>Quand l’utiliser</dt><dd>${esc(use)}</dd></div>
-              <div><dt>À vérifier au comptoir</dt><dd>${esc(counter)}</dd></div>
+              <div><dt>Mesure et essayage du modèle</dt><dd>${esc(fitting)}</dd></div>
+              <div><dt>À vérifier au comptoir</dt><dd>${esc(counter)} ${esc(tip)}</dd></div>
             </dl>
           </div>
-          <p class="fc-secondary">${esc(source)}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Photos du fabricant</a>` : ""}</p>
+          <details class="card"><summary>Voir le schéma de la famille</summary>
+            <img class="pec-recall-ortho" src="${ORTHO_IMAGES[key]}" alt="${esc(name + ' : ' + shape)}" loading="lazy">
+          </details>
+          <p class="fc-secondary">${esc(source)}</p>
         </div>
       </details>`;
+    };
     return `<section class="ortho-guide pec-reading" aria-label="Guide des attelles">
       <section class="ortho-first" aria-label="Décider au comptoir">
         <h2>Quel niveau de maintien ?</h2>
@@ -11889,14 +12016,30 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
         <summary><span>Essayage et conseils de port</span><span class="fc-chevron" aria-hidden="true">⌄</span></summary>
         <div class="fc-detail">
           <ol class="ortho-fit">
-            <li>Vérifier la zone, le côté, le type de maintien, l’appui autorisé et les réglages prescrits.</li>
+            <li>Relire l’ordonnance s’il y en a une. Vérifier la zone, le côté, la lésion, le niveau de maintien, l’amplitude, l’appui, la durée de port et le retrait autorisé.</li>
+            <li>Si la référence est indisponible ou les réglages ambigus, contacter le prescripteur. Un changement de dispositif dépend du cadre de substitution et doit respecter les caractéristiques prescrites.</li>
             <li>Mesurer avec le tableau du modèle, essayer et vérifier l’alignement, le confort et l’absence de point de pression.</li>
             <li>Faire remettre l’attelle par le patient devant toi. Vérifier qu’il sait régler les sangles et qu’il a compris quand la porter ou l’enlever.</li>
-            <li>Indiquer qui recontacter et quand. Fourmillements, engourdissement, changement de couleur ou douleur croissante imposent un avis rapide.</li>
+            <li>Indiquer qui recontacter et quand. Douleur croissante, fourmillements ou plaie sous l’orthèse demandent un contrôle. Un pied froid, pâle, bleu ou insensible nécessite une évaluation urgente. Un mollet douloureux et gonflé sous immobilisation demande un avis rapide. Si essoufflement ou douleur thoracique associés, appeler le 15/112.</li>
           </ol>
         </div>
       </details>
-      <p class="ortho-refs">Dessins schématiques pour reconnaître les familles. Repères cliniques : <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-05/_reco475_entorse_cheville_diagdiff.pdf" target="_blank" rel="noopener noreferrer">HAS · cheville</a> et <a href="https://www.ameli.fr/assure/sante/themes/entorse-genou/traitement" target="_blank" rel="noopener noreferrer">Assurance Maladie · genou</a>.</p>
+      <details class="fc-accordion fc-family">
+        <summary><span>Trois situations pour t’entraîner à l’essayage</span><span class="fc-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="fc-detail stack">
+          <details class="card"><summary>Cheville stable après évaluation, tour de cheville de 22 cm</summary>
+            <p>Pour Ligastrap Malleo, le tableau donne la taille 2. Vérifie la consigne de soutien fonctionnel, montre le trajet des sangles et fais essayer la chaussure. Pour une autre chevillère, utilise son tableau.</p>
+          </details>
+          <details class="card"><summary>Genou gonflé et demande d’une genouillère ouverte « pour que la rotule respire »</summary>
+            <p>Demande si le gonflement est récent, s’il y a eu un traumatisme ou une intervention et s’il existe des signes d’alerte. Si le besoin évalué est une contention sur l’œdème, le CM6 donne l’exemple d’un manchon fermé. Une douleur rotulienne évaluée peut demander un insert, avec ou sans ouverture.</p>
+          </details>
+          <details class="card"><summary>Ordonnance d’une immobilisation à 0° et d’un appui interdit</summary>
+            <p>Identifie une attelle d’extension conforme à la prescription, vérifie la hauteur et le tour de cuisse, puis fais reformuler l’absence d’appui. Confirme les consignes de retrait et l’accessoire de marche si nécessaire.</p>
+          </details>
+        </div>
+      </details>
+      <button class="btn ghost" data-a="fiche-ouvrir" data-id="sport">Revoir les traumatismes et le cas 39</button>
+      <p class="ortho-refs">Photos des modèles illustrés et schémas de reconnaissance. Repères cliniques : <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-05/_reco475_entorse_cheville_diagdiff.pdf" target="_blank" rel="noopener noreferrer">HAS · cheville</a> et <a href="https://www.ameli.fr/assure/sante/themes/entorse-genou/traitement" target="_blank" rel="noopener noreferrer">Assurance Maladie · genou</a>.</p>
     </section>`;
   }
 
@@ -12270,7 +12413,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
     if (id === "attelles") {
       return ORTHO_GUIDE.map(([title, rows]) => ({ title, topics: rows.map(({key,name,shape,use,counter}) => ({
         title: name, cards: [
-          pecCard("attelles/" + key + "/indication", "Indications et points à vérifier", () => renderPecPoints(use) + renderPecPoints(counter)),
+          pecCard("attelles/" + key + "/indication", "Indications et points à vérifier", () =>
+            renderPecPoints(use) + renderPecPoints(counter) + renderPecPoints(ORTHO_MODELS[key][3])),
           pecCard("attelles/" + key + "/reconnaissance", "Reconnaître le dispositif", () =>
             '<img class="pec-recall-ortho" src="' + ORTHO_IMAGES[key] + '" alt="' + esc(name) + '">' + renderPecPoints(shape)),
         ],
@@ -13510,6 +13654,8 @@ for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5)
   D.PRODUITS_COMPTOIR.repulsif.usage = "Compléter par vêtements et moustiquaire. Le fabricant indique une utilisation dès 24 mois, avec précautions selon l’âge, les antécédents et le contexte. Chez l’enfant, l’adulte applique le produit en évitant les mains.";
 
   Object.assign(D.SRC, {
+    orthoSubstitution: {label:"Légifrance · Substitution de dispositifs médicaux, L5125-23-3", url:"https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000006171370/2026-08-15/"},
+    orthoImmobilisation: {label:"Assurance Maladie · Surveillance pendant l’immobilisation", url:"https://www.ameli.fr/assure/sante/themes/fracture-de-la-jambe/surveillance-medicale-arret-reprise-activite"},
     sportDiapos: {label:"Thomas Petit · Pathologies du sportif, 46 diapos", url:"https://chatgpt.com/library?file_id=libfile_6adc4924d87c819191381b5afd891e0b&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
     sportCM5: {label:"Thomas Petit · Ronéo CM5 du 22/09/2026", url:"https://drive.google.com/file/d/13XrU6ODmYg--VVHRyTSyCHAdpraJBF0I/view"},
     sportCM6: {label:"Thomas Petit · Ronéo CM6 du 02/10/2026", url:"https://drive.google.com/file/d/1XVGPb2JWcF2ZhHjcpD-On8TX4rSStWJD/view"},
