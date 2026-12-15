@@ -13946,7 +13946,7 @@ for (const med of NEUROPSY_PH3.drugs) {
         <div class="wrap">${ph3MedButton(name)}<a class="chip" href="${esc(med.source)}" target="_blank" rel="noopener">RCP ou base publique</a></div>
       </details>`;
     }).join("");
-    const image = ph3Images[map.asset];
+    const image = ph3Images[map.asset] || (location.protocol === "https:" ? "assets/ph3/" + map.asset + ".webp" : "");
     return `<section class="stack ph3-annexe">
       ${image ? `<p class="small">Sélectionne une molécule sur la carte pour ouvrir ses repères. Sur téléphone, fais défiler la carte horizontalement ou utilise la liste en dessous.</p>
       <div class="ph3-map" tabindex="0" role="region" aria-label="Carte mentale originale, défilement horizontal">
@@ -16417,6 +16417,10 @@ for (const med of NEUROPSY_PH3.drugs) {
     },
     "ph3-agrandir": (d) => {
       const image = ph3Images[d.id];
+      if (!image && location.protocol === "https:" && NEUROPSY_PH3.maps.some(map => map.asset === d.id)) {
+        window.open("assets/ph3/" + d.id + ".webp", "_blank", "noopener");
+        return;
+      }
       if (!image) return;
       const bytes = Uint8Array.from(atob(image.split(",")[1]), c => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], {type:"image/webp"}));
