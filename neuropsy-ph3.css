@@ -1,0 +1,51 @@
+.ph3-annexe { scroll-margin-top: 9rem; }
+.ph3-map {
+  overflow: auto;
+  border: 1px solid #d5dddf;
+  border-radius: .75rem;
+  background: white;
+}
+.ph3-map:focus-visible { outline: 3px solid #1e6280; outline-offset: 3px; }
+.ph3-map figure { position: relative; min-width: 760px; margin: 0; }
+.ph3-map img { display: block; width: 100%; height: auto; }
+.ph3-marker {
+  position: absolute;
+  display: block;
+  padding: 0;
+  min-height: 0;
+  border: 2px solid transparent;
+  border-radius: .4rem;
+  background: transparent;
+  cursor: pointer;
+}
+.ph3-marker:hover,
+.ph3-marker:focus-visible {
+  border-color: #163853;
+  outline: 2px solid white;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px #163853;
+}
+.ph3-reperes {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+.ph3-repere { scroll-margin-top: 9rem; }
+.ph3-repere summary { cursor: pointer; }
+.ph3-repere summary small { display: block; margin-top: .2rem; }
+.ph3-repere dl { display: grid; gap: .3rem; margin: .6rem 0; }
+.ph3-repere dt { font-weight: 700; }
+.ph3-repere dd { margin: 0 0 .4rem; }
+.ph3-marker::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  background: #163853;
+  border: 1px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+}
