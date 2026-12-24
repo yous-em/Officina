@@ -4,7 +4,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "../dist/index.html"), "utf8");
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const script = fs.readFileSync(path.join(__dirname, "../dist/neuropsy-ph3.js"), "utf8") + "\n" + html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const storage = new Map();
 let now = Date.parse("2026-12-06T12:00:00Z");
 let hash = "";
@@ -17,7 +17,7 @@ const boot = () => {
   const app = {
     innerHTML: "",
     querySelector: () => main,
-    addEventListener: (event, fn) => { handlers[event] = fn; }
+    addEventListener: (event, fn) => { const prev = handlers[event]; handlers[event] = prev ? e => { prev(e); fn(e); } : fn; }
   };
   const ctx = {
     window: { addEventListener() {}, scrollTo() {} }, location,
@@ -39,7 +39,7 @@ const boot = () => {
     count(pattern) { return [...app.innerHTML.matchAll(pattern)].length; },
     tick(ms) { now += ms; timers.find(timer => timer.delay === 250).fn(); },
     restore(backup) {
-      handlers.change({ target: { id: "sv-fichier", files: [{ text: async () => JSON.stringify(backup) }] } });
+      handlers.change({ target: { id: "sv-fichier", dataset: {}, files: [{ text: async () => JSON.stringify(backup) }] } });
       return new Promise(resolve => setImmediate(resolve));
     }
   };
@@ -75,7 +75,7 @@ const tab = t => ui.click("tab", { t });
   tab("accueil");
   tab("progres");
   ui.text("Antibiotiques de l&#39;enfant");
-  ui.text("Appliquer dans une ordonnance");
+  ui.text("Relire ma copie"); // Les autres corrections pédiatriques sont partielles.
 
   tab("examens");
   ui.click("epreuve-mode", { mode: "ed" });

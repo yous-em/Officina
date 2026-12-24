@@ -363,7 +363,7 @@ F({ id: "anti-aromatase", nom: "Inhibiteurs de l'aromatase", spe: "onco", sous: 
 
 F({ id: "methotrexate", nom: "Antifolates (méthotrexate)", spe: "onco", sous: "Antimétabolite, immunosuppresseur",
   mols: [["Méthotrexate", "Novatrex, Imeth (comprimés) ; Metoject, Nordimet, Imeth (seringues SC)"]],
-  refl: ["Méthotrexate en rhumatologie : **UNE prise par SEMAINE**, toujours le même jour ; l'erreur en prise **quotidienne** est **mortelle**.", "Acide folique **le lendemain** (ou à distance) de la prise, sur prescription ; pas de **cotrimoxazole** ni d'AINS à forte dose en automédication.", "Fièvre, angine, aphtes, toux, essoufflement → **NFS** et avis médical."],
+  refl: ["Méthotrexate pour maladie inflammatoire : **une prise par semaine**. Faire reformuler le jour à chaque délivrance. Une prise quotidienne par erreur peut être mortelle.", "Acide folique **le lendemain** (ou à distance) de la prise, sur prescription ; pas de **cotrimoxazole** ni d'AINS à forte dose en automédication.", "Fièvre, angine, aphtes, toux, essoufflement → **NFS** et avis médical."],
   meca: ["Inhibition de la **dihydrofolate réductase** → folates réduits ↓ → synthèse de l'ADN ↓", "À faible dose hebdomadaire : effet **anti-inflammatoire et immunomodulateur** (adénosine ↑)", "À forte dose : cytotoxique (cancérologie)"],
   ind: ["**Polyarthrite rhumatoïde**, rhumatisme psoriasique (traitement de fond de référence)", "**Psoriasis** sévère, maladie de Crohn", "Cancérologie (fortes doses, hôpital)"],
   poso: [["Méthotrexate (rhumatologie, dermatologie)", "**7,5-25 mg**", "**1×/semaine**, le même jour", "PO, SC"], ["Acide folique associé", "5-10 mg", "1×/semaine, à distance (souvent 24-48 h après)", "PO"]],

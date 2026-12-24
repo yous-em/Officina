@@ -310,7 +310,7 @@ F({ id: "antimusc", nom: "Antimuscariniques urinaires", spe: "uro", sous: "Antag
 /* ================= Cancérologie ================= */
 F({ id: "fluoropyr", nom: "Fluoropyrimidines", spe: "onco", sous: "Antimétabolites (analogues de la pyrimidine)", drugs: ["capecitabine"],
   mols: [["Capécitabine", "Xeloda", 1], ["Fluorouracile (5-FU)", "Injectable ; Efudix (crème)"], ["Trifluridine + tipiracil", "Lonsurf"]],
-  refl: ["Capécitabine ou 5-FU : **pas de délivrance** sans la mention « **résultats uracilémie pris en compte** » sur l'ordonnance.", "Sous fluoropyrimidine : **jamais de brivudine** (Zostex) ; diarrhée, mucite, fièvre, mains rouges et douloureuses → appeler l'équipe."],
+  refl: ["Capécitabine ou 5-FU systémique (hors crème) : **pas de délivrance** sans la mention « **résultats uracilémie pris en compte** » sur l'ordonnance.", "Sous fluoropyrimidine : **jamais de brivudine** (Zostex) ; diarrhée, mucite, fièvre, mains rouges et douloureuses → appeler l'équipe."],
   meca: ["Le 5-FU donne des métabolites qui bloquent la **thymidylate synthase** et s'incorporent à l'ARN et à l'ADN", "→ cellules en division tuées", "Le 5-FU est dégradé à 80 % par la **DPD** → déficit en DPD → **accumulation, toxicité grave voire mortelle**"],
   ind: ["Cancers colorectaux, du sein, gastriques", "Radiochimiothérapie (rectum)"],
   indS: [["Trifluridine + tipiracil", "Cancer colorectal ou gastrique métastatique prétraité"], ["Efudix crème", "Kératoses actiniques, carcinomes basocellulaires superficiels"]],

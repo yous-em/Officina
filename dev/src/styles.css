@@ -98,13 +98,33 @@ button.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--i
 .statut.verifie { background: var(--ok-bg); color: var(--ok); }
 .statut.partiel, .statut.a_verifier { background: #ECEFEE; color: var(--ink-2); border: 1px dashed var(--ink-3); }
 
-/* Gravité : couleur + forme */
+/* Repères visuels VIDAL */
+:root {
+  --vidal-ci: #cf123d;
+  --vidal-asdec: #ff4325;
+  --vidal-pe: #fa7c01;
+  --vidal-apec: #ffdd2b;
+}
+.grav.ci, .sigle-vidal.ci, .risques-grossesse .ci { background: var(--vidal-ci); color: #fff; }
+.grav.asdec, .sigle-vidal.asdec, .risques-grossesse .asdec { background: var(--vidal-asdec); color: #210900; }
+.grav.pe, .sigle-vidal.pe, .risques-grossesse .pe { background: var(--vidal-pe); color: #221000; }
+.grav.apec, .sigle-vidal.apec, .risques-grossesse .apec { background: var(--vidal-apec); color: #292000; }
+.grav .sigle-vidal { border: 1px solid currentColor; }
+.sigle-vidal { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 1.65em; height: 1.65em; padding-inline: .18em; border-radius: 50%; font: 700 .88em/1 system-ui, sans-serif; vertical-align: middle; flex-shrink: 0; }
+.sigle-vidal.ci { border-radius: .2em; }
+.sigle-vidal.inline { margin-inline-end: .38em; }
+.legende-vidal summary { cursor: pointer; font-weight: 600; }
+.legende-vidal .stack { gap: 7px; padding-top: 8px; }
+.legende-vidal p { font-size: .86rem; }
+.risques-grossesse { min-width: 20rem; text-align: center; }
+.risques-grossesse th, .risques-grossesse td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; font-size: .8rem; }
+.risques-grossesse th { background: #e8e8e8; color: #252525; }
+.risques-grossesse th[scope="col"]:not([rowspan]) { width: 7.5%; }
+.risques-grossesse .sigle-vidal { border: 1px solid currentColor; }
+.risques-molecule { border-top: 1px solid var(--line); padding-top: 12px; }
+
 .grav { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px 3px 7px; border-radius: 8px; }
 .grav svg { width: 15px; height: 15px; flex-shrink: 0; }
-.grav.ci { background: var(--g-ci-bg); color: var(--g-ci); }
-.grav.asdec { background: var(--g-asdec-bg); color: var(--g-asdec); }
-.grav.pe { background: var(--g-pe-bg); color: var(--g-pe); }
-.grav.apec { background: var(--g-apec-bg); color: var(--g-apec); }
 .grav.poso { background: var(--g-poso-bg); color: var(--g-poso); }
 .grav.inap { background: var(--g-inap-bg); color: var(--g-inap); }
 .grav.reg { background: var(--g-reg-bg); color: var(--g-reg); }
@@ -123,6 +143,15 @@ button.grav[aria-pressed="true"] { border-color: currentColor; box-shadow: inset
 .ligne .num { font-family: var(--font-display); font-weight: 600; color: var(--ink-3); width: 18px; font-variant-numeric: tabular-nums; }
 .ligne .nom { font-weight: 600; }
 .ligne.ouverte { background: #F7FAF9; }
+/* Medication cues in the written and timed corrections */
+.correction-ligne .grow { min-width: 0; overflow-wrap: anywhere; }
+.correction-ligne .num { flex: 0 0 20px; }
+.correction-ligne p { margin: 0; }
+.correction-ligne p + p { margin-top: 2px; }
+.correction-ligne .correction-identite { color: var(--ink-2); }
+.correction-ligne .correction-reflexe { margin-top: 4px; }
+.correction-reflexe .sigle-vidal { margin-right: 5px; }
+.correction-signalements { margin-top: 6px; }
 .editeur { border-top: 1px dashed var(--ink-3); background: #F7FAF9; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
 .editeur label, .champ label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 textarea, input[type="search"], input[type="text"] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); border: 1px solid var(--ink-3); border-radius: 10px; padding: 9px 11px; background: var(--surface); }
@@ -384,8 +413,9 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
 .epreuve-abandon { color: var(--g-ci); text-align: left; }
 
 .produit-conseil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
-.produit-conseil > img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
+.produit-conseil img { width: min(100px, 23vw); height: auto; aspect-ratio: 1; object-fit: contain; }
 .produit-conseil > div:only-child { grid-column: 1 / -1; }
+.produit-credit { display: block; }
 .produit-conseil h3 { font-size: 15px; color: var(--ink); }
 
 .notes-essais {
@@ -409,3 +439,27 @@ nav.tabs button{font-size:9px}nav.tabs button svg{width:20px;height:20px}
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.reperes-ordonnance { margin: 0; }
+.reperes-ordonnance > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: .75rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.reperes-ordonnance dt { font-weight: 700; }
+.reperes-ordonnance dd { margin: 0; }
+.reperes-ordonnance p { margin: .25rem 0 0; }
+@media (max-width: 600px) {
+  .reperes-ordonnance > div { grid-template-columns: 1fr; gap: .25rem; }
+}
+
+.basmalah {
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  color:#155f50; font:normal clamp(21px,6vw,27px)/1.9 "Noto Naskh Arabic","Geeza Pro",serif;
+  text-align:center; padding:4px 0 7px;
+}
+.basmalah::before,.basmalah::after {
+  content:""; height:1px; background:#b3cec4; flex:1; max-width:76px;
+}
+.home-reflex .wrap { margin-top:4px }
+.home-reflex .chip { min-height:40px }
+.passage-actif { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.vigilance summary { cursor:pointer; padding:10px 0; font-weight:600; }
+.vigilance details + details { border-top:1px solid var(--line); }
+.vigilance a { color:var(--accent); text-decoration:underline; }

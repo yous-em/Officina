@@ -55,6 +55,10 @@ function corrigerOrdo(ordo, flags) {
 const AUTO = { juste: 1, incomplet: 0.5, absent: 0 };
 /* auto : {pid: {mecanisme:'juste'|'incomplet'|'absent', conduite:...}} */
 function scoreOrdo(correction, auto) {
+  if (!correction.problemes.length) {
+    const score = correction.nonAttendus.length ? 0 : 1;
+    return {score, max:1, details:[{notion:"validation", score, max:1, trouve:!!score}]};
+  }
   let score = 0, max = 0; const details = [];
   correction.problemes.forEach(c => {
     const a = (auto && auto[c.p.id]) || {};
@@ -82,6 +86,18 @@ function scoreCas(cas, posees, hypAuto, optionId) {
 
 /* ---------- Statistiques ---------- */
 /* store : {cards:{}, reviews:[{id,g,day}], attempts:[{kind,id,day,score,max,details}], days:{}} */
+// Ancienne promotion. La liste explicite laisse les nouveaux cas actifs par défaut.
+const anciensCasPEC = new Set([
+  "c1", "c22", "c23", "c24", "c26", "c27", "c28", "c29", "c30", "c31", "c32",
+  "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42"
+]);
+function casDisponible(store, id) {
+  return store.anciensCasActifs === true || !anciensCasPEC.has(id);
+}
+function essaiDisponible(store, essai) {
+  return essai.kind !== "cas" || casDisponible(store, essai.id);
+}
+
 function stats(store, data, day) {
   const notions = {};
   Object.keys(data.NOTIONS).forEach(n => { notions[n] = { id: n, label: data.NOTIONS[n], sais: [0, 0], applique: [0, 0], rates: 0 }; });
@@ -90,7 +106,7 @@ function stats(store, data, day) {
     const c = cardById[r.id]; if (!c || !notions[c.notion]) return;
     notions[c.notion].sais[1] += 1; if (r.g >= 2) notions[c.notion].sais[0] += 1;
   });
-  store.attempts.forEach(a => (a.details || []).forEach(d => {
+  store.attempts.filter(a => essaiDisponible(store, a)).forEach(a => (a.details || []).forEach(d => {
     const n = notions[d.notion]; if (!n) return;
     n.applique[0] += d.score; n.applique[1] += d.max; if (!d.trouve) n.rates += 1;
   }));

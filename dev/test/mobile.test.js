@@ -9,7 +9,7 @@ const path = require("node:path");
     const page = await browser.newPage(devices["iPhone 13"]);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(pathToFileURL(path.resolve(__dirname, "../dist/index.html")).href);
+    await page.goto(process.env.OFFICINA_URL || pathToFileURL(path.resolve(__dirname, "../dist/index.html")).href);
     const click = (action, other = "") => page.locator(`[data-a="${action}"]${other}`).first().click();
     const session = await page.context().newCDPSession(page);
     const scrollY = () => page.evaluate(() => window.scrollY);
@@ -20,8 +20,8 @@ const path = require("node:path");
       for (let y = 520; y >= 170; y -= 70) await touch("touchMove", y);
       await touch("touchEnd");
     }
-    assert.equal(await page.locator("main > :first-child h2").textContent(), "Séance du jour");
-    const reflexe = page.locator("main > :nth-child(2) h1");
+    assert.equal(await page.locator("main .hero h2").textContent(), "Séance du jour");
+    const reflexe = page.locator("main .home-reflex h1");
     assert.equal(await reflexe.textContent(), "Réflexe au comptoir");
     assert(await reflexe.evaluate(h => h.getBoundingClientRect().bottom < document.querySelector("nav").getBoundingClientRect().top));
     assert(await page.locator("main .card.tap > svg").first().evaluate(svg => svg.getBoundingClientRect().width <= 20));
@@ -40,7 +40,10 @@ const path = require("node:path");
     for (const titre of ["Anxiété, insomnie & fatigue", "Dermatologie", "Ophtalmologie – Otologie", "Premiers soins & Urgences", "Pathologies du sportif", "Sevrage Tabagique", "Le voyageur"]) {
       assert(titres.includes(titre), titre);
     }
-    assert.deepEqual(titres, [...titres].sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" })));
+    for (const section of await page.locator("#fc-liste > section").all()) {
+      const noms = await section.locator(".fc-entry strong").allTextContents();
+      assert.deepEqual(noms, [...noms].sort((a,b) => a.localeCompare(b,"fr",{sensitivity:"base"})));
+    }
     await click("fiche-ouvrir", '[data-id="voyage"]');
     const heading = page.getByRole("heading", { name: "Le voyageur", exact: true });
     await heading.waitFor();
@@ -119,7 +122,7 @@ const path = require("node:path");
     await click("fiche-ouvrir", '[data-id="menopause"]');
     assert(await page.getByRole("heading", { name: "Ménopause", exact: true }).isVisible());
     assert.match(await page.getByRole("article").filter({ hasText: "Replens Hydratation vaginale" }).innerText(), /tous les trois jours/);
-    assert(await page.getByAltText("Boîte de Replens Hydratation vaginale").count());
+    assert(await page.getByAltText("Replens Hydratation vaginale").count());
     await click("cas-par-cours", '[data-id="menopause"]');
     assert.equal(await page.locator('[data-a="cas-open"]').count(), 6);
     await click("cas-open", '[data-id="chalumeau-secheresse"]');
@@ -155,7 +158,7 @@ const path = require("node:path");
     await page.getByRole("heading", { name: "Ménopause", exact: true }).waitFor();
     await click("tab", '[data-t="cas"]');
     await page.locator("#cas-cours").selectOption("petit");
-    assert.equal(await page.locator('[data-a="cas-open"]').count(), 39);
+    assert.equal(await page.locator('[data-a="cas-open"]').count(), 37);
     await page.getByLabel("Rechercher un cas").fill("cas n°37 tabac");
     assert.equal(await page.locator('[data-a="cas-open"]').count(), 1);
     assert.equal(await page.locator('[data-a="cas-open"]').getAttribute("data-id"), "petit-ed1-37");

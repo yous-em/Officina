@@ -13,9 +13,11 @@ const page = (pwa) => `<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 ${r("styles.css")}</style>
+<link rel="stylesheet" href="neuropsy-ph3.css">
 </head>
 <body>
 <div id="app"></div>
+<script src="neuropsy-ph3.js"></script>
 <script>
 ${strip(r("data.js"))}
 ${strip(r("data2.js"))}
@@ -47,6 +49,8 @@ ${r("medicaments-fiches.js")}
 ${r("medicaments-classes.js")}
 ${strip(r("medicaments-exercices.js"))}
 ${r("medicaments-ph5.js")}
+${r("vigilances.js")}
+${r("revisions.js")}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>
 </html>
@@ -70,11 +74,22 @@ console.log("dist/index.html", html.length, "caractères");
 const site = path.join(__dirname, "site"); fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(site, { recursive: true });
 fs.writeFileSync(path.join(site, "index.html"), page(true));
 for (const f of fs.readdirSync(path.join(__dirname, "pwa"))) fs.copyFileSync(path.join(__dirname, "pwa", f), path.join(site, f));
+for (const target of [site, path.join(__dirname, "dist")]) {
+  for (const asset of ["neuropsy-ph3.js", "neuropsy-ph3.css", "assets"]) {
+    fs.cpSync(path.join(__dirname, "..", asset), path.join(target, asset), { recursive: true });
+  }
+}
 const dev = path.join(site, "dev");
 for (const d of ["src", "test", "pwa"]) fs.cpSync(path.join(__dirname, d), path.join(dev, d), { recursive: true });
 for (const f of ["build.js", "LISEZMOI.md", "deploy.sh", "NOTES-PROJET.md"]) fs.copyFileSync(path.join(__dirname, f), path.join(dev, f));
 console.log("site/ prêt");
 
-for (const out of [site, path.join(__dirname, "dist")]) {
-  fs.cpSync(path.join(__dirname, "..", "assets", "cahiers"), path.join(out, "assets", "cahiers"), { recursive: true });
-}
+// Copie portable : conserver les cartes PH3 même sans serveur ni réseau.
+const root = path.join(__dirname, "..");
+const assetDir = path.join(root, "assets", "ph3");
+const maps = Object.fromEntries(fs.readdirSync(assetDir).filter(f => f.endsWith(".webp")).map(f =>
+  [path.basename(f, ".webp"), "data:image/webp;base64," + fs.readFileSync(path.join(assetDir,f),"base64")]));
+const portable = html.replace(/<link [^>]+fonts\.g[^>]+>\n/g, "")
+  .replace('<link rel="stylesheet" href="neuropsy-ph3.css">', () => "<style>" + fs.readFileSync(path.join(root,"neuropsy-ph3.css"),"utf8") + "</style>")
+  .replace('<script src="neuropsy-ph3.js"></script>', () => "<script>window.OFFICINA_PH3_PRIVATE_MAPS=" + JSON.stringify(maps) + ";\n" + fs.readFileSync(path.join(root,"neuropsy-ph3.js"),"utf8") + "</script>");
+fs.writeFileSync(path.join(__dirname,"dist","Officina.html"),portable);

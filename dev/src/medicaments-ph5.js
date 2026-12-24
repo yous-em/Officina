@@ -178,6 +178,13 @@ const POSOLOGIES_PH5 = {
 NOUVELLES_CLASSES_MEDICAMENTS.push(...CLASSES_MEDICAMENTS_PH5.map(
   ([id, spe, nom, meca]) => [id, spe, nom, [], meca]
 ));
+for (const map of NEUROPSY_PH3.maps) {
+  const names = new Set(map.spots.map(([name]) => name));
+  MEDICAMENTS_COURS[map.title] = NEUROPSY_PH3.drugs.filter(med => names.has(med.name))
+    .map(({name, brand}) => [name, brand]);
+}
+MEDICAMENTS_COURS["Compléments de dispensation — médicaments"] = NEUROPSY_PH3.drugs
+  .filter(med => med.tobacco).map(({name, brand}) => [name, brand]);
 MEDICAMENTS_COURS["PH5 S1 2026–2027"] = MEDICAMENTS_PH5.map(([, nom, alias]) => [nom, alias]);
 for (const [id, nom, , indication, vigilance, presentations] of MEDICAMENTS_PH5) {
   const key = cleMedicament(nom);

@@ -6,7 +6,7 @@ Object.assign(SRC, {
   supportPsyScan: { label: "Ordonnances de psychiatrie · documents transmis", url: "" },
   supportHbp26: { label: "Cas HBP · M. Boulin, novembre 2026", url: "" },
   supportBipolaire26: { label: "Cas trouble bipolaire · M. Boulin, novembre 2026", url: "" },
-  supportAnemie26: { label: "Cas anémies · support d’enseignement 2026", url: "" },
+  supportAnemie26: { label: "Boulin · ED 1 de dispensation · 09/09/2026 · Bilan biologique", url: "" },
   supportMuco26: { label: "Cas mucoviscidose · A. Cransac, septembre 2026", url: "" },
   rcpMet850Ed: { label: "RCP metformine · adaptation rénale", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63563250/extrait" },
   rcpSpasfon160Ed: { label: "RCP Spasfon Lyoc 160 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64970338/extrait" },

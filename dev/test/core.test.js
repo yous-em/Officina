@@ -4,6 +4,15 @@ const fs = require("fs"); fs.writeFileSync("/tmp/officina-data.cjs", fs.readFile
 const D = require("/tmp/officina-data.cjs"), C = require("../src/core.js");
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log("ok  " + name); };
 
+ok("ordonnance conforme avec ou sans signalement", () => {
+  for(const flags of [[],[{ligne:"l1"}]]) {
+    const sc=C.scoreOrdo(C.corrigerOrdo({problemes:[]},flags),{});
+    assert.strictEqual(sc.max,1);
+    assert.strictEqual(sc.score,flags.length?0:1);
+    assert.strictEqual(sc.details[0].trouve,!flags.length);
+  }
+});
+
 ok("données : références valides", () => {
   D.ORDOS.forEach((o) => {
     o.lignes.forEach((l) => assert(!l.drug || D.DRUGS[l.drug], "médicament inconnu " + l.drug)); o.domaines.forEach((x) => assert(D.DOMAINES[x], x)); assert.strictEqual(new Set(o.problemes.map((p) => p.id)).size, o.problemes.length);

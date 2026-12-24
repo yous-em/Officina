@@ -14,7 +14,7 @@ const ENTRAINEMENT = (() => {
     ["ED 1 transmis", ["o52", "o53"]],
     ["ED 2 transmis", ["o54"]],
     ["Ordonnance transmise", ["o55"]],
-    ["Cas de prise en charge transmis", ["c43", "c44", "c45", "c46"]],
+    ["Dispensation · Dossiers cliniques", ["c43", "c44", "c45", "c46"]],
     ["ED 1 · M. Petit · partie 1", ["petit-ed1-1", "petit-ed1-6", "petit-ed1-10", "petit-ed1-13", "petit-ed1-32"]],
     ["ED 1 · M. Petit · partie 2", ["petit-ed1-33", "petit-ed1-37", "petit-ed1-23", "petit-ed1-39"]]
   ];
@@ -29,6 +29,7 @@ const ENTRAINEMENT = (() => {
       if (carte) ranger(carte.notion, "carte:" + carte.id, reponse.day, reponse.g <= 2, { carte });
     }
     for (const essai of store.attempts) {
+      if (!essaiDisponible(store, essai)) continue;
       const parNotion = new Map();
       for (const detail of essai.details || []) {
         const manque = !detail.trouve || (detail.max > 0 && detail.score < 0.7 * detail.max);
@@ -37,6 +38,7 @@ const ENTRAINEMENT = (() => {
       for (const [notion, manque] of parNotion) ranger(notion, essai.kind + ":" + essai.id, essai.day, manque, { essai });
     }
     for (const copie of Object.values(store.simulations?.copies || {})) {
+      if (!casDisponible(store, copie.sujet)) continue;
       for (const detail of Object.values(copie.relecture || {})) {
         ranger(detail.notion, "simulation:" + copie.sujet, copie.jour ?? Math.floor(copie.fin / 86_400_000), detail.manque, { copie });
       }

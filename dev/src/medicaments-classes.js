@@ -25,6 +25,7 @@ const RATTACHEMENTS_MEDICAMENTS = {
 /* Chaque fiche supplémentaire regroupe les molécules réellement partageant une indication,
    une famille ou une voie. Les associations et produits de conseil gardent leur rubrique. */
 const NOUVELLES_CLASSES_MEDICAMENTS = [
+  ["imao-b-parkinson", "neuro", "Inhibiteurs de la MAO-B (Parkinson)", ["rasagiline"], "Inhibition de la MAO-B et réduction de la dégradation de la dopamine."],
   ["courant-if", "cardio", "Inhibiteurs du courant If du nœud sinusal", ["ivabradine"], "Diminution de la fréquence cardiaque par inhibition du courant If."],
   ["pcsk9", "cardio", "Anticorps monoclonaux anti-PCSK9", ["alirocumab", "evolocumab"], "Les anticorps neutralisent PCSK9 et favorisent le maintien des récepteurs du LDL à la surface des hépatocytes."],
   ["arn-pcsk9", "cardio", "ARN interférents ciblant PCSK9", ["inclisiran"], "Réduction de la synthèse hépatique de PCSK9 par interférence ARN."],
