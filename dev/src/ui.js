@@ -3441,6 +3441,18 @@
         <button class="btn primary block" data-a="epreuve-tirage" ${active ? "disabled" : ""}>Tirer une ordonnance</button>
         <details class="card"><summary>Choisir une ordonnance</summary><div class="stack">${corpusOral().map((sujet, index) => entree(sujet.id, index)).join("")}</div></details>`
         : `<p class="muted">${mode === "annales" ? "Exercices tirés d’anciennes annales de commentaire d’ordonnance, proposés sujet par sujet." : "Ordonnances d’ED et cas des supports transmis, utilisables comme sujets d’examen potentiels."}</p>
+          <section class="card stack">
+            <h2>Commentaire d’ordonnance · À imprimer</h2>
+            <p class="muted">Cahiers A4 sans corrigé, avec espaces de réponse.</p>
+            <a class="btn" href="./assets/cahiers/Annales.pdf" target="_blank" rel="noopener">Annales officielles · Cransac · 13 pages</a>
+            <p>2021–2022 (p. 1–4), 2022–2023 (p. 5–8) et 2024–2025 (p. 9–13). Les cinq questions du cas de diabète sont en page 5.</p>
+            <a class="btn" href="./assets/cahiers/ED.pdf" target="_blank" rel="noopener">Sujet blanc · 4 ED de Cransac · 4 pages</a>
+            <p>Questions et barème sur 20 créés pour l’entraînement. Les annales de M. Petit restent à venir.</p>
+            <details><summary>Hors annales · Source et semestre à confirmer</summary>
+              <p>Deux pages photographiées, questions 6 à 10. Le second semestre est une hypothèse.</p>
+              <a class="btn" href="./assets/cahiers/Extraits.pdf" target="_blank" rel="noopener">Lucentis et Prolia · 2 pages</a>
+            </details>
+          </section>
           ${ENTRAINEMENT.groupes[mode].map(([groupe, ids]) => {
             const visibles = mode === "ed" && S.epreuve.fiche ? ids.filter(id => examensDuCours(S.epreuve.fiche).includes(id)) : ids;
             return visibles.length ? `<section class="card stack"><h2>${esc(groupe)}</h2>${visibles.map(entree).join("")}</section>` : "";

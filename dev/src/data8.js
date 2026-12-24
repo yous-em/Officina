@@ -349,7 +349,7 @@ ORDOS.push(
   retenir: "Deux prescripteurs qui ne se parlent pas : c'est au pharmacien de croiser l'historique. IMAO sur l'historique → vérifier tout nouveau sérotoninergique.",
   rappels: ["lettre-prescripteur"] },
 
-{ id: "o22", titre: "70 ans, diabétique en surpoids, contente d'avoir maigri", domaines: ["endocrino", "geriatrie"], niveau: 2, resume: "Annale 2022-23, 6 lignes, questions au comptoir",
+{ id: "o22", titre: "70 ans, diabétique en surpoids, contente d'avoir maigri", domaines: ["endocrino", "geriatrie"], niveau: 2, resume: "Annale officielle Cransac 2022–2023 · Partie 1 · 7 points · Cahier p. 5",
   patient: { nom: "Mme", details: "70 ans, surpoids", chips: ["HbA1c 6,2 %", "A perdu quelques kilos en un an", "Ordonnance de dispositifs oubliée"], contexte: "Elle n'a que ces six médicaments, et une autre ordonnance de dispositifs médicaux qu'elle n'a pas apportée." },
   lignes: [
     L("l1", "Gliclazide 60 mg LM (Diamicron)", "2 comprimés le matin", "1 boîte", "Médecin traitant"),

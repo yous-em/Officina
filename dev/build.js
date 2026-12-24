@@ -74,3 +74,7 @@ const dev = path.join(site, "dev");
 for (const d of ["src", "test", "pwa"]) fs.cpSync(path.join(__dirname, d), path.join(dev, d), { recursive: true });
 for (const f of ["build.js", "LISEZMOI.md", "deploy.sh", "NOTES-PROJET.md"]) fs.copyFileSync(path.join(__dirname, f), path.join(dev, f));
 console.log("site/ prêt");
+
+for (const out of [site, path.join(__dirname, "dist")]) {
+  fs.cpSync(path.join(__dirname, "..", "assets", "cahiers"), path.join(out, "assets", "cahiers"), { recursive: true });
+}
