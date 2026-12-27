@@ -421,7 +421,7 @@ detailF("metoclopramide", "a_verifier", "Fiche détaillée écrite de mémoire (
   indications: ["Nausées et vomissements (postopératoires, chimio-induits, migraine)"],
   posologies: [["Adulte", "**10 mg jusqu'à 3 fois par jour**, **0,5 mg/kg/j** au maximum"], ["Durée", "**5 jours au maximum**"]],
   plafonds: [["Par jour", "**30 mg**"]],
-  administration: ["Au moins **6 heures** entre deux prises", "Avant les repas"],
+  administration: ["Au moins **6 heures** entre deux prises, même en cas de vomissement", "Métoclopramide Viatris 10 mg comprimé · pas de délai imposé avant le repas dans le RCP"],
   ci: ["**Lévodopa** et agonistes dopaminergiques", "Antécédent de dyskinésie sous neuroleptique", "Phéochromocytome", "Hémorragie ou occlusion digestive", "Épilepsie"],
   interactions: [["ci", "**Lévodopa**", "Antagonisme réciproque"], ["asdec", "Autres neuroleptiques", "Effets extrapyramidaux"], ["apec", "Médicaments qui allongent le QT", "Torsades"]],
   grossesse: { g: "ok", gTexte: "Données nombreuses et rassurantes ; utilisable (à vérifier sur le CRAT).", a: "pe", aTexte: "Ponctuel.", f: "Sans objet." },
