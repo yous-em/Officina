@@ -5,15 +5,39 @@ const ENTRAINEMENT = (() => {
     ["Annale 2022–2023", ["o22", "o23", "o24", "o25"]],
     ["Annale 2024–2025", ["o26", "o27", "o28"]]
   ];
+  // Numérotation des dossiers PH5. Une même séance peut avoir plusieurs ordonnances.
+  const catalogue = [
+    ["Dispensation", "Boulin", 1, "Anémie et bilan martial", [19], "anemies"],
+    ["Dispensation", "Boulin", 2, "Troubles bipolaires", [59], "bipolaire"],
+    ["Dispensation", "Boulin", 3, "HBP · Hypertrophie bénigne de la prostate", [58], "hbp"],
+    ["Dispensation", "Cransac", 1, "Mucoviscidose", [42, 43], "mucoviscidose"],
+    ["Dispensation", "Cransac", 2, "Ostéoporose", [18, 50], "osteoporose"],
+    ["Dispensation", "Cransac", 3, "Goutte", [40, 41], "goutte"],
+    ["Dispensation", "Cransac", 4, "Infections gynécologiques", [45, 46, 47], "inf-gyn"],
+    ["Dispensation", "Cransac", 5, "Glaucome", [60], "glaucome-dmla"],
+    ["Dispensation", "Fagnoni", 1, "AVC et AIT", [37, 38, 39], "avc-ait"],
+    ["Dispensation", "Fagnoni", 2, "Infections ostéoarticulaires", [44], "osteite-fagnoni"],
+    ["Commentaire", "Boulin", 1, "Hématologie", [13], "commentaire"],
+    ["Commentaire", "Boulin", 2, "Diabète et insuffisance pancréatique", [14], "commentaire"],
+    ["Commentaire", "Cadot", 1, "Douleur · Cas 1 à 4", [63, 64, 65, 66], "commentaire"],
+    ["Commentaire", "Cadot", 2, "Douleur · Cas 5 à 8", [67, 68, 69, 70], "commentaire"],
+    ["Commentaire", "Cransac", 1, "Pédiatrie", [4, 5, 6, 7, 8], "commentaire"],
+    ["Commentaire", "Cransac", 2, "TDAH", [17], "commentaire"],
+    ["Commentaire", "Cransac", 3, "Relais anticoagulant", [61], "commentaire"],
+    ["Commentaire", "Fagnoni", 1, "Chutes et iatrogénie", [15, 16], "commentaire"],
+    ["Commentaire", "Freppel", 1, "Grossesse", [29, 30, 31, 32, 33, 34, 35], "commentaire"],
+    ["Commentaire", "Méloux", 1, "Ordonnance bizone", [3, 52], "commentaire"],
+    ["Commentaire", "Méloux", 2, "Pédiatrie et migraine", [53, 54], "commentaire"],
+    ["Commentaire", "Petit", 1, "Psychotropes et personne âgée", [48, 49, 55], "commentaire"],
+    ["Commentaire", "Petit", 2, "HTA et diabète", [62, 51], "commentaire"],
+  ].map(([ue,prof,num,theme,numeros,fiche])=>({
+    ue, prof, num, theme, fiche, ids:numeros.map(n=>"o"+n),
+    label:ue+" · "+prof+" · ED "+num+" · "+theme
+  }));
+  const seances=catalogue.map(s=>({...s,ids:s.ids.filter(id=>Number(id.slice(1))<58 || (typeof ED_LOCAUX!=="undefined" && ED_LOCAUX.actif))})).filter(s=>s.ids.length);
+  const parOrdo = new Map(seances.flatMap(s=>s.ids.map(id=>[id,s])));
   const ed = [
-    ["ED · Boulin", ["o13", "o14", "o19"]],
-    ["ED · Fagnoni", ["o15", "o16"]],
-    ["ED · Cransac", ["o17", "o18"]],
-    ["ED · Freppel", ["o29", "o30", "o31", "o32", "o33", "o34", "o35"]],
-    ["Support transmis · Ordo 7c", ["o51"]],
-    ["ED 1 transmis", ["o52", "o53"]],
-    ["ED 2 transmis", ["o54"]],
-    ["Ordonnance transmise", ["o55"]],
+    ...seances.map(s=>[s.label,s.ids]),
     ["Dispensation · Dossiers cliniques", ["c43", "c44", "c45", "c46"]],
     ["ED 1 · M. Petit · partie 1", ["petit-ed1-1", "petit-ed1-6", "petit-ed1-10", "petit-ed1-13", "petit-ed1-32"]],
     ["ED 1 · M. Petit · partie 2", ["petit-ed1-33", "petit-ed1-37", "petit-ed1-23", "petit-ed1-39"]]
@@ -60,6 +84,6 @@ const ENTRAINEMENT = (() => {
     }).sort((a, b) => b.jour - a.jour || b.erreurs.length - a.erreurs.length);
   }
 
-  return { groupes, limite, ecoule, reprises };
+  return { seances, parOrdo, groupes, limite, ecoule, reprises };
 })();
 if (typeof module !== "undefined") module.exports = ENTRAINEMENT;

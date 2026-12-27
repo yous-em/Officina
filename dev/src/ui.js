@@ -104,6 +104,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   };
   const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ""}</svg>`;
   const FORME = {
+    suivi: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4h2v5H7zm0 6h2v2H7z"/>',
     poso: '<rect x="2" y="2" width="12" height="12" rx="1"/>',
     inap: '<polygon points="8,1 15,6.5 12.5,15 3.5,15 1,6.5"/>',
     reg: '<path d="M3 1h7l3 3v11H3z"/>',
@@ -4561,7 +4562,7 @@ for (const med of NEUROPSY_PH3.drugs) {
       bipolaire: ["o34"],
       commentaire: ["o13", "o14", "o19", "o51", "o52", "o53", "o54", "o55"],
     };
-    const linked = new Set([...(D.CAS_COURS[id] || []), ...(ordos[id] || []), ...(REPERES_COURS[id]?.[4]||[])]);
+    const linked = new Set([...ENTRAINEMENT.seances.filter(s=>s.fiche===id).flatMap(s=>s.ids), ...(D.CAS_COURS[id] || []), ...(ordos[id] || []), ...(REPERES_COURS[id]?.[4]||[])]);
     return ENTRAINEMENT.groupes.ed.flatMap(([, ids]) => ids.filter(subjectId => linked.has(subjectId)));
   }
 
@@ -5557,8 +5558,8 @@ for (const med of NEUROPSY_PH3.drugs) {
   }
   /* ---------- Ordonnances ---------- */
   const dossiersCliniques = {
-    c43: { cours: "hbp", origine: "Boulin · Cas HBP · novembre 2026" },
-    c44: { cours: "bipolaire", origine: "Boulin · Cas de trouble bipolaire · novembre 2026" },
+    c43: { cours: "hbp", origine: "Boulin · ED 3 · HBP", ...(ED_LOCAUX.actif ? {ordonnance:"o58", titre:"HBP · Ordonnance et entretien au comptoir"} : {}) },
+    c44: { cours: "bipolaire", origine: "Boulin · ED 2 · Troubles bipolaires", ordonnance: ED_LOCAUX.actif ? "o59" : null },
     c45: { cours: "anemies", origine: "Boulin · ED 1 de dispensation · 09/09/2026", ordonnance: "o19", titre: "Anémie · Interpréter le bilan martial" },
     c46: { cours: "mucoviscidose", origine: "Cransac · ED de mucoviscidose · cas 1 · 14/09/2026", ordonnance: "o42" },
     "petit-orthese": { cours: "attelles", origine: "Entraînement · Petit · Attelles et orthèses" },
@@ -5580,6 +5581,8 @@ for (const med of NEUROPSY_PH3.drugs) {
   }
 
   function origineOrdonnance(o) {
+    const seance = ENTRAINEMENT.parOrdo.get(o.id);
+    if (seance) return seance.label + (o.id==="o17" ? " · Annale 2024–2025" : "");
     if (!o.problemes.length) return "Entraînement Officina · situation fictive";
     const numero = Number(o.id.slice(1));
     if (o.id === "o19") return dossiersCliniques.c45.origine;
@@ -5623,6 +5626,8 @@ for (const med of NEUROPSY_PH3.drugs) {
   function complementPatient(o) {
     const c = D.CAS.find(c => dossiersCliniques[c.id]?.ordonnance === o.id);
     if (!c) return "";
+    if (o.id==="o58" || o.id==="o59") return S.ordo?.aveugle ? "" :
+      `<button class="btn ghost block" data-a="cas-open" data-id="${c.id}" data-retour="dossier">Travailler aussi l’entretien au comptoir</button>`;
     const bilan = o.id === "o19" ? `<h3>Bilan biologique</h3>
       <p>Hb de 10,5 à 10,6 g/dL · VGM de 102,7 à 95,6 fL</p>
       <p>Ferritine 91 µg/L · Saturation de la transferrine 15 % · Fer sérique 10,3 µmol/L</p>
@@ -5637,19 +5642,36 @@ for (const med of NEUROPSY_PH3.drugs) {
     if (S.ordoVue === "doses") return vDoses();
     if (EXO[S.ordoVue] && S.ordoVue !== "doses") return vCrListe();
     return `<header><h1>Ordonnances</h1><p class="muted">Analysez, signalez, puis comparez avec la correction.</p></header>${basculeOrdo()}
+    ${ED_LOCAUX.actif ? "" : `<section class="card stack">
+      <label for="ed-local"><strong>Importer les ED PH5</strong></label>
+      <p class="small">Choisis Officina_ED_PH5.json pour ajouter les 13 ordonnances sur cet appareil. Ta progression est conservée.</p>
+      <input type="file" id="ed-local" accept=".json,application/json" style="width:100%;min-width:0">
+      <p class="small" role="status" id="ed-etat"></p></section>`}
     <button class="btn primary block" data-a="tirage-ordo">Tirage examen · sans indice</button>
     <div class="wrap"><button class="chip" data-a="filtre" data-n="0" aria-pressed="${!S.filtre.niveau}">Tous les niveaux</button>${nivs.map((n) => `<button class="chip" data-a="filtre" data-n="${n}" aria-pressed="${S.filtre.niveau === n}">Niveau ${n}</button>`).join("")}</div>
     <div class="wrap"><button class="chip" data-a="dom" data-n="" aria-pressed="${!S.filtre.dom}">Tous les domaines</button>${doms0.map((t) => `<button class="chip" data-a="dom" data-n="${t}" aria-pressed="${S.filtre.dom === t}">${esc(D.DOMAINES[t].label)}</button>`).join("")}</div>
-    <input type="search" data-i="ordo-q" aria-label="Rechercher une ordonnance" placeholder="Médicament, thème, numéro…" value="${esc(S.filtre.ordoQ || "")}">
+    <select data-i="ordo-ed" aria-label="Choisir un ED" style="width:100%;min-width:0;max-width:100%">
+      <option value="">Toutes les ordonnances</option>
+      ${["Dispensation","Commentaire"].map(ue=>{
+        const groupe=ENTRAINEMENT.seances.filter(s=>s.ue===ue);
+        return `<optgroup label="${ue} · ${groupe.length} ED">${groupe.map(s=>`<option value="${s.ids[0]}" ${S.filtre.ed===s.ids[0]?"selected":""}>${esc(s.prof+" · ED "+s.num+" · "+s.theme)}</option>`).join("")}</optgroup>`;
+      }).join("")}
+    </select>
+    <input type="search" data-i="ordo-q" aria-label="Rechercher une ordonnance" placeholder="ED, enseignant, médicament, thème…" value="${esc(S.filtre.ordoQ || "")}">
     <div id="ordo-results" class="stack">${resultatsOrdos()}</div>`;
   }
   function resultatsOrdos() {
-    const mots = motsRecherche(S.filtre.ordoQ || "");
+    const requete = normaliserRecherche(S.filtre.ordoQ || "").replace(/\bed\s*(?:n\s*)?0*(\d+)\b/g,"ed$1");
+    const mots = motsRecherche(requete);
+    const selection = ENTRAINEMENT.parOrdo.get(S.filtre.ed);
     const liste = D.ORDOS.filter(o => {
       if ((S.filtre.niveau && o.niveau !== S.filtre.niveau) || (S.filtre.dom && !o.domaines.includes(S.filtre.dom))) return false;
-      const texte = normaliserRecherche([o.id,o.titre,o.resume,origineOrdonnance(o),
+      const seance = ENTRAINEMENT.parOrdo.get(o.id);
+      if (selection && selection!==seance) return false;
+      const texte = normaliserRecherche([o.id,o.titre,o.resume,origineOrdonnance(o),seance?"ed"+seance.num:"",
+        seance?.prof==="Cransac"?"Cranzac":"", seance?.prof==="Méloux"?"Melou":"",
         ...o.domaines.map(d=>D.DOMAINES[d].label), ...o.lignes.map(l=>l.libelle)].join(" "));
-      return mots.every(m=>texte.includes(m));
+      return mots.every(m=>/^ed\d+$/.test(m) ? "ed"+seance?.num===m : texte.includes(m));
     });
     return `<p class="small">${liste.length} ordonnance${liste.length > 1 ? "s" : ""}</p>
     <section class="stack">${liste.length ? "" : `<p class="muted">Aucune ordonnance trouvée. Modifie la recherche ou les filtres.</p>`}${liste.map((o) => { const a = dernier("ordo", o.id); return `<button class="card tap" data-a="ordo-open" data-id="${o.id}"><span class="tile">${ic("ordonnances")}</span><span class="grow stack" style="gap:4px"><span style="font-weight:600">${esc(o.titre)}</span><span class="small">${esc(origineOrdonnance(o))}</span><span class="small">${esc(o.resume)}</span><span class="wrap">${niv(o.niveau)}${doms(o.domaines)}${a ? `<span class="chip">Dernier essai ${Math.round(a.score / a.max * 100)} %</span>` : ""}</span></span></button>`; }).join("")}</section>
@@ -6058,6 +6080,7 @@ for (const med of NEUROPSY_PH3.drugs) {
               <p class="nom">${esc(l.libelle)}</p>
               ${identite ? `<p class="small correction-identite">${identite}</p>` : ""}
               ${prise || l.duree ? `<p class="small"><strong>Prescrit</strong> ${esc([prise, l.duree].filter(Boolean).join(" · "))}</p>` : ""}
+              ${l.repere ? `<p class="small correction-reflexe"><strong>Réflexe</strong> ${esc(l.repere)}</p>` : ""}
               ${reflexe ? `<p class="small correction-reflexe">${vigilance}<strong>Réflexe</strong> ${esc(probleme ? reflexes[probleme.id] : reflexe)}</p>` : ""}
               ${aideLigne(o,l)}${signalements.length ? `<div class="wrap correction-signalements">${signalements.map(flagChip).join("")}</div>` : ""}
             </div>
@@ -6107,7 +6130,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     ${p1.length || p2.length ? legendeVidal() : ""}
     ${(o.rappels || []).map(rappelCours).join("")}
     ${cor.nonAttendus.length ? `<section class="card stack"><h2>Signalements non attendus</h2>${cor.nonAttendus.map((f) => `<div class="row">${flagChip(f)}<span class="grow">${esc(o.lignes.find((l) => l.id === f.ligne).libelle)}</span></div>`).join("")}<p class="muted">Ils ne figurent pas dans cette correction. Si vous pensez avoir raison, vérifiez sur le RCP : la correction n'est pas exhaustive.</p></section>` : ""}
-    <section class="card stack"><h2>Lignes sans problème</h2>${o.sansProbleme.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
+    ${o.sansProbleme.length ? `<section class="card stack"><h2>${o.lignes[0]?.repere ? "Points complémentaires" : "Lignes sans problème"}</h2>${o.sansProbleme.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
     ${o.patientDire ? `<section class="card stack"><h2>À dire au patient</h2><p>${esc(o.patientDire)}</p></section>` : ""}
     <section class="card stack" style="border-color:var(--ink)"><h2>À retenir</h2><p>${esc(o.retenir)}</p></section>
     ${rappels(medIds)}
@@ -7809,6 +7832,10 @@ for (const med of NEUROPSY_PH3.drugs) {
       save();
     }
     else if (k === "rev-reponse" && S.rev) S.rev.reponse = v;
+    else if (k === "ordo-ed") {
+      Object.assign(S.filtre,{ed:v,ordoQ:"",niveau:0,dom:null});
+      render();
+    }
     else if (k === "ordo-q") { S.filtre.ordoQ = v; document.getElementById("ordo-results").innerHTML = resultatsOrdos(); }
     else if (k === "fiche-q") { S.ficheRecherche = v; document.getElementById("fc-liste").innerHTML = listeFichesCours(v); }
     else if (k === "med-q") { S.q = v; document.getElementById("liste-meds").innerHTML = medsListe(); }
@@ -7840,6 +7867,19 @@ for (const med of NEUROPSY_PH3.drugs) {
     });
   }
 
+  app.addEventListener("change", async event => {
+    const champ=event.target;
+    if(champ.id!=="ed-local"||!champ.files?.length)return;
+    const message=document.getElementById("ed-etat");
+    try {
+      await ED_LOCAUX.importer(champ.files[0]);
+      location.replace(location.pathname+location.search+"#ordonnances/o58");
+      location.reload();
+    } catch (e) {
+      champ.value="";
+      message.textContent=e.name==="QuotaExceededError"?"Stockage plein. Libère de l’espace sur cet appareil.":"Import impossible. Vérifie que le fichier est bien Officina_ED_PH5.json et que le stockage local est autorisé.";
+    }
+  });
   app.addEventListener("change", async event => {
     const input = event.target;
     if (input.dataset.i !== "ph3-import" || !input.files?.length) return;
@@ -7876,8 +7916,24 @@ for (const med of NEUROPSY_PH3.drugs) {
     }).catch(() => {});
   }
 
+  function ouvrirLienOrdonnance(h) {
+    if (!/^ordonnances\/o\d+$/.test(h)) return false;
+    const id=h.split("/")[1];
+    if (!D.ORDOS.some(o=>o.id===id)) {
+      S.tab="ordonnances"; S.ordo=null; S.ordoVue="ordos"; S.clinique=false; S.rev=null;
+      render(true);
+      return true;
+    }
+    if (S.ordo?.id!==id || S.tab!=="ordonnances" || S.clinique) {
+      memoriser();
+      history.replaceState(history.state,"","#ordonnances");
+      A["ordo-open"]({id});
+    }
+    return true;
+  }
   const depuisHash = () => {
     const h = decodeURIComponent((location.hash || "").slice(1));
+    if (ouvrirLienOrdonnance(h)) return;
     if(h==="planning" && S.tab!=="planning")planning.reset();
     if (!h && S.tab !== "accueil") { S.tab = "accueil"; S.rev = null; render(true); return; }
     if (h===S.tab && (S.rev || h==="planning")) return;
@@ -7895,7 +7951,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   }, true);
   window.addEventListener("focus", pecRefreshQueue);
   setInterval(pecRefreshQueue, 30000);
-  render(true);
+  if (!ouvrirLienOrdonnance(h0)) render(true);
   actualiserChrono();
   setInterval(actualiserChrono, 250);
   app.addEventListener("input", memoriser);
