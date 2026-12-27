@@ -46,7 +46,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     nuage.set(JSON.parse(JSON.stringify(store))).then(() => { etatNuage = "ok"; }, () => { etatNuage = "erreur"; }).then(() => { ecrit = false; if (sale) pousser(); });
   };
   const save = () => { store.maj = Date.now(); saveLocal(); pousser(); };
-  const aDuContenu = (o) => !!(o && (Object.keys(o.maitrise||{}).length || (o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || (o.exams || []).length || Object.keys(o.pecRecall || {}).length || o.simulations?.active || Object.keys(o.simulations?.copies || {}).length || Object.keys(o.simulations?.sujets || {}).length || Object.keys(o.edits || {}).length));
+  const aDuContenu = (o) => !!(o && (o.plans?.length || Object.keys(o.maitrise||{}).length || (o.reviews || []).length || (o.attempts || []).length || (o.custom || []).length || (o.exams || []).length || Object.keys(o.pecRecall || {}).length || o.simulations?.active || Object.keys(o.simulations?.copies || {}).length || Object.keys(o.simulations?.sujets || {}).length || Object.keys(o.edits || {}).length));
   const brancherNuage = async () => {
     try {
       const cl = window.claude; if (!cl || !cl.use) { etatNuage = "absent"; return; }
@@ -80,7 +80,10 @@ for (const med of NEUROPSY_PH3.drugs) {
   };
   const restaurerTexte = (txt) => {
     const o = JSON.parse(txt || ""); if (!o || !o.cards || !Array.isArray(o.reviews) || !Array.isArray(o.attempts)) throw 0;
-    oublier(); store = Object.assign(vide(), o); if (!Array.isArray(store.custom)) store.custom = []; save();
+    if(o.dailyPlan&&(!Array.isArray(o.dailyPlan.file)||!o.dailyPlan.file.every(id=>typeof id==="string")||!Number.isInteger(o.dailyPlan.fait)||!Array.isArray(o.dailyPlan.round)))throw Error();
+    if(!o.plans&&store.plans){o.plans=store.plans;o.planKey=store.planKey}
+    planning.restore(o); S.cas=S.ordo=S.dose=S.cr=null;S.clinique=false;
+    store = Object.assign(vide(), o); if (!Array.isArray(store.custom)) store.custom = []; save();
   };
   const marquerJour = () => { const d = day(); store.days[d] = (store.days[d] || 0) + 1; };
 
@@ -3157,8 +3160,8 @@ for (const med of NEUROPSY_PH3.drugs) {
 
   function pecIntervals(previous) {
     const days = Math.max(0, Math.min(365, Number(previous?.days) || 0));
-    const hard = Math.min(363, Math.max(1, Math.round(days * 1.2)));
-    const good = Math.min(364, Math.max(3, hard + 1, Math.round(days * 2)));
+    const hard = 1;
+    const good = Math.min(364, Math.max(3, Math.round(days * 2)));
     const easy = Math.min(365, Math.max(7, good + 1, Math.round(days * 3)));
     return [10 * PEC_MINUTE, hard * PEC_DAY, good * PEC_DAY, easy * PEC_DAY];
   }
@@ -3233,7 +3236,9 @@ for (const med of NEUROPSY_PH3.drugs) {
       return (course?.sections || []).map((section, index) => ({
         title: section.title, topics: [{
           title: section.title,
-          cards: [pecCard(id + "/chapitre/" + index, "Quels points dois-tu savoir expliquer ?", () => ulf(section.items))],
+          cards: [section.title==="Question de révision"&&course.answer
+            ? pecCard(id+"/chapitre/"+index,section.items[0],()=>"<p>"+fmt(course.answer)+"</p>")
+            : pecCard(id+"/chapitre/"+index,"Quels points dois-tu savoir expliquer ?",()=>ulf(section.items))],
         }],
       }));
     }
@@ -4361,7 +4366,7 @@ for (const med of NEUROPSY_PH3.drugs) {
 
   Object.assign(D.SRC, {
     anxCM: {label:"Thomas Petit · Ronéo CM6 du 02/10/2026", url:"https://drive.google.com/file/d/1XVGPb2JWcF2ZhHjcpD-On8TX4rSStWJD/view"},
-    anxDiapos: {label:"Thomas Petit · Anxiété, insomnie et fatigue, 46 diapos", url:"https://chatgpt.com/library?file_id=libfile_6e22878b7e0c8191aad84217d73dd83d&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+    anxDiapos: {label:"Thomas Petit · Anxiété, insomnie et fatigue, 46 diapos", url:""},
     anxAnses: {label:"Anses · Précautions des compléments à base de mélatonine", url:"https://www.anses.fr/fr/actualite/lanses-recommande-certaines-populations-deviter-consommation-complements-alimentaires"},
     anxCircadin: {label:"EMA · Circadin, RCP", url:"https://www.ema.europa.eu/fr/documents/product-information/circadin-epar-product-information_fr.pdf"},
     anxSlenyto: {label:"EMA · Slenyto, RCP", url:"https://www.ema.europa.eu/fr/documents/product-information/slenyto-epar-product-information_fr.pdf"},
@@ -4394,7 +4399,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   Object.assign(D.SRC, {
     brulureAmeli: {label:"Assurance Maladie · Brûlures", url:"https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/brulures-peau"},
     urgCM: {label:"Thomas Petit · Ronéo CM7, Premiers soins et urgences", url:"https://drive.google.com/file/d/1wendmAxbd2VE_QdbIVqJbLPsyiBZoGlW/view"},
-    urgDiapos: {label:"Thomas Petit · Premiers soins et urgences, 132 diapos", url:"https://chatgpt.com/library?file_id=libfile_e6b4d31522cc819187207d07d64bd6a5&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+    urgDiapos: {label:"Thomas Petit · Premiers soins et urgences, 132 diapos", url:""},
     urgRCPCroixRouge: {label:"Croix-Rouge · Arrêt cardiaque", url:"https://www.croix-rouge.fr/les-gestes-de-premiers-secours/arret-cardiaque"},
     urgPlaie: {label:"Assurance Maladie · Coupure cutanée", url:"https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/coupure-cutanee"},
     urgTetanos: {label:"Ministère de la Santé · Calendrier vaccinal et plaies", url:"https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/calendrier-vaccinal"},
@@ -4434,7 +4439,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   pratiquesPEC["petit-thorax"].t.unshift("0.0");
 
   Object.assign(D.SRC, {
-    voyageDiapos: {label:"Thomas Petit · Le voyageur, 45 diapos", url:"https://chatgpt.com/library?file_id=libfile_7e4ce49c9e3c8191b168b97baa5e7a79&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+    voyageDiapos: {label:"Thomas Petit · Le voyageur, 45 diapos", url:""},
     voyageCM: {label:"Thomas Petit · Ronéo CM2 du 18/09/2026", url:"https://drive.google.com/file/d/16ot4W-VoyF88WFOw-FUQWY4q_cfuk3YS/view"},
     voyageHCSP: {label:"HCSP · Recommandations sanitaires aux voyageurs 2026", url:"https://www.hcsp.fr/Explore.cgi/AvisRapportsDomaine?clefr=1528"},
     voyageTyphoide: {label:"HCSP · Typhoïde au Sénégal, actualisation d’octobre 2026", url:"https://www.hcsp.fr/explore.cgi/avisrapportsdomaine?clefr=1557"},
@@ -4464,7 +4469,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   Object.assign(D.SRC, {
     orthoSubstitution: {label:"Légifrance · Substitution de dispositifs médicaux, L5125-23-3", url:"https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000006171370/2026-08-15/"},
     orthoImmobilisation: {label:"Assurance Maladie · Surveillance pendant l’immobilisation", url:"https://www.ameli.fr/assure/sante/themes/fracture-de-la-jambe/surveillance-medicale-arret-reprise-activite"},
-    sportDiapos: {label:"Thomas Petit · Pathologies du sportif, 46 diapos", url:"https://chatgpt.com/library?file_id=libfile_6adc4924d87c819191381b5afd891e0b&account_id=8bd2a9ea-2fd0-43ca-ae56-a5fbd0348ade"},
+    sportDiapos: {label:"Thomas Petit · Pathologies du sportif, 46 diapos", url:""},
     sportCM5: {label:"Thomas Petit · Ronéo CM5 du 22/09/2026", url:"https://drive.google.com/file/d/13XrU6ODmYg--VVHRyTSyCHAdpraJBF0I/view"},
     sportCM6: {label:"Thomas Petit · Ronéo CM6 du 02/10/2026", url:"https://drive.google.com/file/d/1XVGPb2JWcF2ZhHjcpD-On8TX4rSStWJD/view"},
     sportHASCheville: {label:"HAS · Entorse latérale de cheville, avis 2025", url:"https://www.has-sante.fr/upload/docs/application/pdf/2025-05/_reco475_entorse_cheville_diagdiff.pdf"},
@@ -4723,7 +4728,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     if (f) return `<div class="fc-sticky"><button class="back" data-a="fiche-retour">${ic("retour")} Toutes les fiches</button><p class="fc-eyebrow">FICHE DE RÉVISION · PH5</p><h1>${esc(f.title)}</h1><p class="muted">${esc(f.source)}</p></div>
       ${canRecall ? pecToolbar() : ""}
       ${f.group === "complement" ? `<p class="small muted">Support 2025–2026. Pour les CM et ED Fagnoni de 2026–2027, ouvrir AVC et AIT ou Infections ostéo-articulaires.</p>` : ""}
-      <div class="wrap">${repereCours()}<button class="chip" data-a="saut" data-s="chapitres">Chapitres</button>
+      <div class="wrap">${repereCours()}${apprendre(f)}<button class="chip" data-a="saut" data-s="chapitres">Chapitres</button>
         ${f.id === "ophtalmo" ? `<button class="chip" data-a="saut" data-s="situations">Cas comptoir</button>` : ""}
         <button class="chip" data-a="saut" data-s="exercices">Exercices</button></div>
       ${f.priority ? `<section class="fc-focus${COURS_PEC[f.id] ? " fc-focus-pec" : ""}"><strong>À retenir en priorité</strong><p>${fmt(f.priority)}</p></section>` : ""}
@@ -4801,7 +4806,7 @@ for (const med of NEUROPSY_PH3.drugs) {
   const faitAujourdhui = (kind) => store.attempts.some((x) => x.kind === kind && !dossiersCliniques[x.id] && x.day === day() && essaiDisponible(store, x));
   const choisir = (kind, liste) => liste.slice().sort((a, b) => {
     const x = dernier(kind, a.id), y = dernier(kind, b.id);
-    return (x ? 1 + x.score / x.max : 0) - (y ? 1 + y.score / y.max : 0);
+    return (x ? 1 + x.score / x.max : 0) - (y ? 1 + y.score / y.max : 0) || (kind==="cas"?Number(prioriteCas(b.id))-Number(prioriteCas(a.id)):0);
   })[0];
 
   /* ---------- Fiche médicament (zones fixes) ---------- */
@@ -5396,78 +5401,122 @@ for (const med of NEUROPSY_PH3.drugs) {
 
   /* ---------- Accueil ---------- */
   function programme() {
-    const o = choisir("ordo", D.ORDOS), c = choisir("cas", casComptoir());
+    const o = D.ORDOS.find(x=>planning.ordosDuJour().includes(x.id))||choisir("ordo",D.ORDOS), c = choisir("cas", casComptoir());
     return { items: [
-      { a: "ordo-open", id: o.id, icone: "ordonnances", titre: `Ordonnance : ${o.titre}`, sous: `Niveau ${o.niveau} · ${o.resume}`, fait: faitAujourdhui("ordo") },
+      { a: "ordo-open", id: o.id, icone: "ordonnances", titre: `Ordonnance : ${o.titre}`, sous: `Niveau ${o.niveau} · ${o.resume}`, fait: planning.ordosDuJour().length?dernier("ordo",o.id)?.day===day():faitAujourdhui("ordo") },
       { a: "cas-open", id: c.id, icone: "cas", titre: `Cas : ${c.titre}`, sous: `Niveau ${c.niveau} · ${c.type}`, fait: faitAujourdhui("cas") }
     ] };
   }
 
-  function fileSeanceDuJour() {
-    const d = day();
-    const reponses = new Map();
-    const dernierAvis = new Map();
-    for (const review of store.reviews) {
-      dernierAvis.set(review.id, review.g);
-      if (review.day !== d) continue;
-      const vues = reponses.get(review.id) || [];
-      vues.push(review.g);
-      reponses.set(review.id, vues);
+  // La séance est figée au lancement. Les cartes libres ne rouvrent pas le quota du jour.
+  function questionActive(id){
+    if(store.maitrise[id] || store.susp[id])return false;
+    return id.startsWith("pec:") ? pecRecallCatalog().cards.has(id.slice(4)) : cartesActives().some(c=>c.id===id);
+  }
+  const axesPetit=["contraception-urgence","ophtalmo/otologie","ophtalmo/oeil","sport"];
+  function axeCarte(c){
+    if(c.id.startsWith("ophtalmo/"))return c.id.includes("/otologie-")?axesPetit[1]:axesPetit[2];
+    return c.id.split("/")[0];
+  }
+  const horsSelection=c=>/animaux-marins|qlaira|trinordiol|oursin|meduse|hors-examen/.test(c.id);
+  function rangFiche(c,d){
+    const axe=axeCarte(c),i=axesPetit.indexOf(axe);
+    const rotation=(i-d%4+4)%4;
+    return i<0?8:rotation*2+(/oubli-de-pilule|otite-externe|otite-moyenne|triage-au-comptoir|entorse/.test(c.id)?0:1);
+  }
+  function fileSeanceDuJour(){
+    const d=day(), plan=store.dailyPlan;
+    if(plan?.day===d && Array.isArray(plan.file))return plan.file.filter(questionActive);
+    const avis=new Map(store.reviews.map(x=>[x.id,x.g]));
+    const reprises=new Set(ENTRAINEMENT.reprises(store,DV()).map(x=>x.notion));
+    const file=[],themes=new Set(),axes=new Set();
+    let douleur=false;
+    const entries=[];
+    for(const c of cartesActives()){
+      const s=store.cards[c.id];
+      if(s&&(s.last===d||s.due>d))continue;
+      entries.push({id:c.id,kind:c.miniOrdo?"ordo":"carte",topic:c.notion||c.id,
+        due:s?.due,hard:avis.get(c.id)<=2||reprises.has(c.notion),pain:estDouleur(c.id)});
     }
-    const donnees = DV();
-    const stats = C.stats(store, donnees, d);
-    // Choisir avant de remplir la séance pour laisser les autres places aux autres sujets.
-    const dejaDouleur = [...reponses.keys()].some(estDouleur);
-    const candidates = stats.due.filter(c => estDouleur(c.id) && d - store.cards[c.id].last >= 3);
-    const difficile = c => (dernierAvis.get(c.id) ?? 3) <= 2;
-    candidates.sort((a, b) => Number(difficile(b)) - Number(difficile(a))
-      || store.cards[a.id].due - store.cards[b.id].due);
-    const selection = dejaDouleur ? null : candidates[0] || stats.nouvelles.find(c => estDouleur(c.id));
-    const inclure = c => !estDouleur(c.id) || c === selection;
-    const due = stats.due.filter(inclure);
-    const nouvelles = stats.nouvelles.filter(inclure);
-    const pec = pecDueCards().map(card => "pec:" + card.id);
-    const attente = new Set(ENTRAINEMENT.reprises(store, donnees).map(item => item.notion));
-    const ordre = (a, b) => Number(difficile(b))-Number(difficile(a)) || Number(attente.has(b.notion)) - Number(attente.has(a.notion));
-    const aRetester = due.filter(carte => reponses.get(carte.id)?.length === 1 && reponses.get(carte.id)[0] === 1);
-    const retenues = new Set(aRetester.map(c=>c.notion||c.id));
-    const echeances = due.filter(carte => !reponses.has(carte.id)).sort(ordre).filter(c=>{
-      if(retenues.has(c.notion||c.id)) return false;
-      retenues.add(c.notion||c.id); return true;
-    });
-    const priorites = echeances.filter(carte => difficile(carte)||attente.has(carte.notion));
-    const ordinaires = echeances.filter(carte => !priorites.includes(carte));
-    const nouvellesTriees = nouvelles.slice().sort(ordre);
-    const medi = ordinaires.filter(carte => !carte.miniOrdo).map(carte => carte.id);
-    const ordos = ordinaires.filter(carte => carte.miniOrdo).map(carte => carte.id);
-    const lanes = [ordos, medi, pec];
-    const file = priorites.map(carte => carte.id).slice(0, 8);
-    while (file.length < 8 && lanes.some(lane => lane.length)) {
-      for (let i = 0; i < lanes.length && file.length < 8; i++) {
-        const lane = lanes[(d + i) % lanes.length];
-        if (lane.length) file.push(lane.shift());
-      }
+    const now=Date.now(),prevues=planning.coursDuJour();
+    for(const c of pecRecallCatalog().cards.values()){
+      const id="pec:"+c.id,s=store.pecRecall?.[c.id];
+      if(horsSelection(c)||store.maitrise[id]||store.susp[id]||s?.due>now)continue;
+      entries.push({id,kind:"fiche",topic:c.path.join("|"),axe:axeCarte(c),
+        due:s?Math.floor(s.due/PEC_DAY):undefined,hard:s?.grade<=1,rank:rangFiche(c,d),
+        prevue:prevues.includes(c.id.split("/")[0]),precise:c.path[1]==="Question de révision"});
     }
-    file.push(...aRetester.map(carte => carte.id).slice(0, 8 - file.length));
-    const dejaVues = Object.values(store.cards).filter(carte => carte.first === d).length;
-    const quota = Math.min(8 - file.length, Math.max(0, 8 - dejaVues));
-    if (quota > 0) {
-      const axes = [nouvellesTriees.filter(carte => carte.miniOrdo), nouvellesTriees.filter(carte => !carte.miniOrdo)];
-      const notions = new Set(donnees.CARDS.filter(c=>file.includes(c.id)).map(c=>c.notion||c.id));
-      const choisies = [];
-      while (choisies.length < quota && axes.some(axe => axe.length)) {
-        for (const axe of axes) {
-          if (!axe.length || choisies.length >= quota) continue;
-          const index = axe.findIndex(carte => !notions.has(carte.notion||carte.id));
-          if(index<0){ axe.length=0; continue; }
-          const [carte] = axe.splice(index, 1);
-          notions.add(carte.notion||carte.id);
-          choisies.push(carte.id);
-        }
-      }
-      file.push(...choisies);
+    // À échéance comparable, varier les chapitres et faire avancer les notions des ED.
+    const rank=x=>x.due===undefined?40+(x.rank||0):Math.max(-90,x.due-d)-(x.hard?12:0);
+    entries.sort((a,b)=>rank(a)-rank(b)||Number(b.hard)-Number(a.hard));
+    function pick(condition,relax=false){
+      const x=entries.find(x=>condition(x)&&!file.includes(x.id)&&(!x.pain||!douleur)
+        &&(relax||(!themes.has(x.topic)&&(!x.axe||!axes.has(x.axe)))));
+      if(!x)return false;
+      file.push(x.id);themes.add(x.topic);if(x.axe)axes.add(x.axe);douleur||=!!x.pain;
+      return true;
     }
+    // Un rappel oublié ou très en retard passe avant les nouvelles cartes.
+    for(let i=0;i<4;i++)if(!pick(x=>x.due!==undefined&&(x.hard||x.due<=d-3)))break;
+    for(const kind of ["ordo","carte","programme","carte","fiche","ordo","fiche","carte"]){
+      if(file.length>=8)break;
+      if(kind==="programme"){
+        pick(x=>x.prevue&&x.precise)||pick(x=>x.prevue)||pick(x=>x.kind==="fiche"&&x.rank===8&&x.precise&&d%2===0)||pick(x=>x.kind==="fiche");
+      }else pick(x=>x.kind===kind);
+    }
+    while(file.length<8&&(pick(()=>true)||pick(()=>true,true))){}
     return file;
+  }
+  function lancerJour(){
+    const file=fileSeanceDuJour();
+    if(!file.length)return render();
+    let r=store.dailyPlan;
+    if(r?.day!==day()||!Array.isArray(r.file))r={day:day(),fait:0,round:[],initial:file.length};
+    store.dailyPlan={...r,file};
+    S.rev={...store.dailyPlan,daily:true,journee:true,montre:false,reponse:""};
+    const b=brouillon("rev:jour");
+    if(b?.x.day===day()&&b.x.file[0]===file[0])Object.assign(S.rev,{reponse:b.x.reponse,montre:b.x.montre});
+    save();render(true);
+  }
+  function noterRetour(id,oubli){
+    const r=S.rev;
+    if(!oubli||(r.round||[]).includes(id))return;
+    if(r.file.length){
+      r.round=[...(r.round||[]),id];
+      r.file.splice(Math.min(3,r.file.length),0,id);
+    }
+  }
+  function libelleRetour(r,id){
+    return r.file.length>1&&!r.round?.includes(id)?"dans la séance":"demain";
+  }
+  function entrainementCourt(type,fiche=""){
+    let liste=[];
+    if(type==="mini"){
+      liste=cartesActives().filter(c=>c.miniOrdo).map(c=>c.id);
+    }else{
+      liste=[...pecRecallCatalog().cards.values()].filter(c=>!horsSelection(c)&&(!fiche||c.id.startsWith(fiche+"/"))&&questionActive("pec:"+c.id)).map(c=>"pec:"+c.id);
+    }
+    const priorite=id=>{
+      const pec=id.startsWith("pec:"), c=pec?pecRecallCatalog().cards.get(id.slice(4)):null;
+      const s=pec?store.pecRecall?.[id.slice(4)]:store.cards[id];
+      if(!s)return 1+(c?rangFiche(c,day())/20:0);
+      return (pec?s.due<=Date.now():s.due<=day())?0:2;
+    };
+    liste.sort((a,b)=>priorite(a)-priorite(b));
+    const file=liste.slice(0,type==="mini"?3:5);
+    const b=brouillon("rev:"+(fiche||"Mini-ordonnances"));
+    if(b)return A.reprendre({key:b.key});
+    if(!file.length)return;
+    S.rev={file,libelle:type==="mini"?"Mini-ordonnances":"Apprentissage",fiche,daily:true,montre:false,fait:0,reponse:""};
+    render(true);
+  }
+  function raccourcis(){
+    return '<div class="express">'+(cartesActives().some(c=>c.miniOrdo)?'<button data-a="mini">Mini-ordos</button>':'')+
+      '<button data-a="mystere">Patient mystère</button></div>';
+  }
+  function apprendre(f){
+    const n=[...pecRecallCatalog().cards.values()].filter(c=>c.id.startsWith(f.id+"/")&&!horsSelection(c)&&questionActive("pec:"+c.id)).length;
+    return n?'<button class="chip" data-a="apprendre" data-id="'+esc(f.id)+'">Apprendre · '+Math.min(5,n)+' question'+(n>1?'s':'')+'</button>':"";
   }
 
   function homeReflex() {
@@ -5479,17 +5528,22 @@ for (const med of NEUROPSY_PH3.drugs) {
       <button class="chip" data-a="refl-autre">Un autre réflexe</button></div></article>` : "";
   }
   function vAccueil() {
+    dateAccueil=day();
     const { items } = programme();
     const reprises = reprisesCiblees();
     const count = fileSeanceDuJour().length;
+    const enCours=store.dailyPlan?.day===day()&&(store.dailyPlan?.fait>0||!!brouillon("rev:jour"));
+    const libelle=count?(enCours?"Reprendre":"Lancer la séance"):"Séance terminée";
     const jour = day();
     const prochaine = examensTries().find(e => Math.floor(Date.parse(e.date) / 86400000) >= jour);
     const jse = joursSansExport();
     const rappelExport = jse >= 7 ? `<button class="bandeau tap" data-a="sv-exporter" style="text-align:left;width:100%">${dernierExport() ? "Dernière sauvegarde exportée il y a " + jse + " jours." : "Aucune sauvegarde exportée pour l'instant."} Touchez ici pour l'exporter dans Fichiers ou iCloud.</button>` : "";
     return `<div class="basmalah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <section class="hero"><div class="grow"><h2>Séance du jour</h2>
-      <p>${count ? `${count} question${count > 1 ? "s" : ""} à travailler` : "Tu as fait les questions disponibles pour cette séance."}</p>
-      ${count ? '<button class="btn" data-a="seance-du-jour">Lancer la séance</button>' : ""}</div></section>
+      <p>${count?count+" question"+(count>1?"s":"")+(enCours?" restante"+(count>1?"s":""):" à travailler"):"Séance terminée pour aujourd’hui"}</p>
+      ${count?'<button class="btn" data-a="seance-du-jour">'+libelle+'</button>':""}
+      ${raccourcis()}</div></section>
+    <div class="pl-slot">${planning.home()}</div>
     ${reprendreLocal()}${homeReflex()}
     <button class="card tap" data-a="tab" data-t="examens"><span class="tile">${ic("examens")}</span><span class="grow stack"><b>S’entraîner pour une épreuve</b><span class="small">Annales et ED du PH5 · oral de 6e année</span></span>${ic("chevron")}</button>
     ${prochaine ? `${planExamen(prochaine,jour)}<button class="card tap" data-a="exam-calendrier">
@@ -5510,6 +5564,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     "petit-orthese": { cours: "attelles", origine: "Entraînement · Petit · Attelles et orthèses" },
     "petit-commentaire": { cours: "commentaire", origine: "Entraînement · Petit · Commentaire d’ordonnance", ecrit: true }
   };
+  const prioriteCas=id=>["c2","c3","c8","c9","c12","c13","petit-lentilles","petit-sport-retour","petit-ed1-1","petit-ed1-6","petit-ed1-10","petit-ed1-32","petit-ed1-33","petit-ed1-39"].includes(id);
   const casComptoir = () => D.CAS.filter(c => !dossiersCliniques[c.id]);
   const chapitreCas = c => c.chapitre || Object.keys(D.CAS_COURS).find(k => D.CAS_COURS[k].includes(c.id));
   const titreCas = c => dossiersCliniques[c.id]?.titre || c.titre;
@@ -6124,6 +6179,10 @@ for (const med of NEUROPSY_PH3.drugs) {
     </details>`;
   }
   const casCourant = () => D.CAS.find((c) => c.id === S.cas.id);
+  function scoreEntretien(c,k){
+    const option=k.option==="autre"&&k.equivalence==="oui"?c.options.find(o=>o.correct).id:k.option;
+    return C.scoreCas(c,k.posees,k.hypAuto,option);
+  }
   function vCas() {
     const c = casCourant(), k = S.cas, e = k.etape;
     const clinique = dossiersCliniques[c.id];
@@ -6135,13 +6194,23 @@ for (const med of NEUROPSY_PH3.drugs) {
     const obtenu = () => `<section class="stack"><h3>Ce que vous avez appris</h3>${c.questions.filter((q) => k.posees.includes(q.id)).map((q) => `<div class="question posee"><span style="font-weight:600">${esc(q.q)}</span><span class="rep">${esc(q.r)}</span></div>`).join("")}</section>`;
     if (e === 1) return `${tete}${demande}<p class="muted">Le patient est devant vous. À vous de mener l'entretien avant de décider.</p><button class="btn primary block" data-a="cas-next">Interroger le patient</button>`;
     if (e === 2) return `${tete}${demande}<section class="stack"><h3>Vos questions</h3><p class="muted">Touchez une question pour la poser. Toutes ne sont pas utiles.</p>${c.questions.map((q) => { const p = k.posees.includes(q.id); return `<button class="question ${p ? "posee" : ""}" data-a="cas-q" data-q="${q.id}" aria-pressed="${p}"><span style="font-weight:600">${esc(q.q)}</span>${p ? `<span class="rep">${esc(q.r)}</span>` : ""}</button>`; }).join("")}</section>${err}<button class="btn primary block" data-a="cas-next">J'ai fini mes questions</button>`;
-    if (e === 3) return `${tete}${obtenu()}<section class="stack champ"><label for="hyp">Votre hypothèse et son mécanisme</label><textarea id="hyp" data-i="cas-hyp" placeholder="${clinique ? "Problème identifié et justification" : "Ton hypothèse et les éléments qui la soutiennent"}">${esc(k.hyp)}</textarea></section>${err}<button class="btn primary block" data-a="cas-next">Continuer</button>`;
-    if (e === 4) return `${tete}${demande}<p class="bandeau">${clinique ? "Choisis la conduite à tenir en fonction du dossier patient." : "Avant de valider, formule ton conseil à voix haute. Si tu délivres, précise le produit, la dose, la fréquence et la durée. Si tu orientes, indique où et dans quel délai."}</p><section class="stack"><h3>Votre décision</h3>${c.options.map((o) => `<button class="option" data-a="cas-opt" data-o="${o.id}" aria-pressed="${k.option === o.id}">${esc(o.texte)}</button>`).join("")}</section>${err}<button class="btn primary block" data-a="cas-next">Valider ma décision</button>`;
-    const sc = C.scoreCas(c, k.posees, k.hypAuto, k.option), choix = c.options.find((o) => o.id === k.option);
+    const interroger='<button class="back" data-a="cas-suite">Compléter l’entretien</button>';
+    if (e === 3) return `${tete}${interroger}${obtenu()}<section class="stack champ"><label for="hyp">Votre hypothèse et son mécanisme</label><textarea id="hyp" data-i="cas-hyp" placeholder="${clinique ? "Problème identifié et justification" : "Ton hypothèse et les éléments qui la soutiennent"}">${esc(k.hyp)}</textarea></section>${err}<button class="btn primary block" data-a="cas-next">Continuer</button>`;
+    if (e === 4) return `${tete}${interroger}${demande}<p class="bandeau">${clinique ? "Choisis la conduite à tenir en fonction du dossier patient." : "Avant de valider, formule ton conseil à voix haute. Si tu délivres, précise le produit, la dose, la fréquence et la durée. Si tu orientes, indique où et dans quel délai."}</p><label class="stack" for="proposition">Ta proposition et sa justification<textarea id="proposition" rows="3" data-i="proposition" placeholder="Conduite, arguments, précautions, suivi…">${esc(k.proposition)}</textarea></label>
+    <section class="stack"><h3>Votre décision</h3>${c.options.map((o) => `<button class="option" data-a="cas-opt" data-o="${o.id}" aria-pressed="${k.option === o.id}">${esc(o.texte)}</button>`).join("")}
+    <button class="option" data-a="cas-opt" data-o="autre" aria-pressed="${k.option==="autre"}">Autre conduite justifiée</button></section>${err}<button class="btn primary block" data-a="cas-next">Valider ma décision</button>`;
+    const libre=k.option==="autre",attendu=c.options.find(o=>o.correct);
+    const sc=scoreEntretien(c,k),choix=c.options.find(o=>o.id===k.option);
+    const comparer=libre?`<section class="card stack"><h2>Ta conduite à comparer</h2>
+      <p class="copie-texte">${esc(k.proposition)}</p><p><b>Réponse de référence</b> · ${esc(attendu.texte)}</p>
+      <p>${texteRisque(attendu.pourquoi)}</p><p>Vérifie l’orientation et le délai, les précautions, le traitement éventuel et le suivi. En cas de doute, garde ce cas à revoir.</p>
+      ${k.saved?"":`<div class="wrap">${[["oui","Équivalente et justifiée"],["non","À revoir"]].map(([v,t])=>`<button class="chip" data-a="cas-equivalence" data-v="${v}" aria-pressed="${k.equivalence===v}">${t}</button>`).join("")}</div>`}
+      <p class="small">Autoévaluation · Le texte libre ne fait l’objet d’aucune validation clinique automatique.</p></section>`:"";
     const oubli = c.questions.filter((q) => q.attendue && !k.posees.includes(q.id)), inut = c.questions.filter((q) => !q.attendue && k.posees.includes(q.id));
     return `${tete}
-    ${sc.elimine ? `<p class="elim" role="status"><strong>Cas non validé.</strong> La décision est éliminatoire : une mauvaise prise en charge ou une orientation manquée annule le reste, même si tout le reste est juste.</p>` : ""}
-    <article class="corr" style="border-radius:14px;border-left:5px solid ${sc.decisionOk ? "var(--ok)" : "var(--g-ci)"}"><div class="zone stack" style="gap:6px"><h3>1 · Votre décision</h3><h2>${sc.decisionOk ? "Bonne décision" : "Décision éliminatoire"}</h2><p class="note-moi">${esc(choix.texte)}</p></div>
+    ${comparer}
+    ${!libre&&sc.elimine ? `<p class="elim" role="status"><strong>Cas non validé.</strong> La décision est éliminatoire : une mauvaise prise en charge ou une orientation manquée annule le reste, même si tout le reste est juste.</p>` : ""}
+    <article class="corr" style="border-radius:14px;border-left:5px solid ${sc.decisionOk ? "var(--ok)" : "var(--g-ci)"}"><div class="zone stack" style="gap:6px"><h3>1 · Votre décision</h3><h2>${libre?(k.equivalence==="oui"?"Équivalente selon ton évaluation":k.equivalence?"À revoir":"À comparer"):sc.decisionOk ? "Bonne décision" : "Décision éliminatoire"}</h2><p class="note-moi">${esc(choix?.texte||"Réponse libre")}${!libre&&k.proposition?" · "+esc(k.proposition):""}</p></div>
       <div class="zone stack" style="gap:8px"><h3>Les options proposées</h3>${c.options.map((o) => `<p><strong>${o.correct ? "Oui" : "Non"} · ${esc(o.texte)}.</strong> ${texteRisque(o.pourquoi)}</p>`).join("")}</div></article>
     <article class="corr" style="border-radius:14px"><div class="zone stack" style="gap:6px"><h3>2 · Raisonnement</h3><h2>${esc(c.hypothese.attendu)}</h2>${chaine(c.hypothese.mecanisme)}</div>
       <div class="zone stack" style="gap:6px"><h3>Votre hypothèse</h3><p class="note-moi">${esc(k.hyp)}</p>${k.saved ? "" : `<div class="auto">${[["juste", "Juste"], ["incomplet", "Incomplète"], ["absent", "Fausse"]].map(([v, t]) => `<button data-a="cas-auto" data-v="${v}" aria-pressed="${k.hypAuto === v}">${t}</button>`).join("")}</div>`}</div></article>
@@ -6507,26 +6576,29 @@ for (const med of NEUROPSY_PH3.drugs) {
   const fmtJ = (n) => (n <= 0 ? "ce jour" : n === 1 ? "1 jour" : n < 30 ? n + " jours" : Math.round(n / 30) + " mois");
   function vRev() {
     const r = S.rev;
-    const retour = r.douleur ? "Cartes" : r.seul ? "À revoir" : "Accueil";
+    const retour = r.fiche ? "Fiche" : r.douleur ? "Cartes" : r.seul ? "À revoir" : "Accueil";
     const ecrire = `<label class="stack" for="rev-reponse">Ta réponse (facultatif)<textarea id="rev-reponse" data-i="rev-reponse" rows="3" placeholder="Écris les mots-clés ou réponds à voix haute.">${esc(r.reponse)}</textarea></label>`;
     const maReponse = r.reponse?.trim() ? `<p class="copie-texte"><b>Ta réponse</b><br>${esc(r.reponse)}</p>` : "";
-    const tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${retour}</button><h1>${r.daily && r.seul ? "Mes erreurs" : r.daily ? "Séance du jour" : r.douleur ? (themesDouleur[r.douleur]?.[0] || "Pièges de dispensation") : "Révisions"}</h1></div>`;
+    const barre=r.file.length?`<div class="rev-bar" aria-hidden="true"><i style="width:${100*r.fait/(r.fait+r.file.length)}%"></i></div>`:"";
+    const tete = `<div><button class="back" data-a="rev-close">${ic("retour").replace("<svg", '<svg width="18" height="18"')} ${retour}</button><h1>${r.libelle ? esc(r.libelle) : r.daily && r.seul ? "Mes erreurs" : r.daily ? "Séance du jour" : r.douleur ? (themesDouleur[r.douleur]?.[0] || "Pièges de dispensation") : "Révisions"}</h1>${barre}</div>`;
     if (!r.file.length) return `${tete}<section class="card stack"><h2>${r.fait ? "Séance terminée" : "Rien à réviser aujourd'hui"}</h2><p class="muted">${r.fait ? `${r.fait} réponse${r.fait > 1 ? "s" : ""} enregistrée${r.fait > 1 ? "s" : ""}. Les cartes reviendront au bon moment.` : "Les prochaines cartes arriveront à leur date."}</p></section><button class="btn block" data-a="rev-close">Retour · ${retour}</button>`;
     const current = r.file[0];
     if (r.daily && current.startsWith("pec:")) {
       const card = pecRecallCatalog().cards.get(current.slice(4));
-      const intervals = pecIntervals(store.pecRecall?.[card.id]);
-      return `${tete}<p class="muted">${r.fait + 1} / ${r.fait + r.file.length} · ${esc(card.path.join(" › "))}</p>
-        <section class="flash"><p class="q">${esc(card.title)}</p>${r.montre ? `<div class="r pec-content">${maReponse}${pecRecallAnswer(card)}</div>` : ""}</section>
-        ${r.montre ? `<div class="notes4">${PEC_GRADES.map((label, grade) => `<button data-a="seance-pec-note" data-g="${grade}">${label}<span>${pecTimeLabel(intervals[grade])}</span></button>`).join("")}</div><button class="btn ghost block" data-a="maitrise">Je maîtrise</button>` :
+      const intervals = r.round?.includes(current)?[PEC_DAY,PEC_DAY,PEC_DAY,PEC_DAY]:pecIntervals(store.pecRecall?.[card.id]);
+      const chemin=[...new Set(card.path)].filter(t=>t!==card.title&&t!=="Restituer avant de relire");
+      const question=card.title.endsWith("?")||!card.path.includes(card.title)?card.title:card.title+" · Que dois-tu retenir pour le comptoir ?";
+      return `${tete}<p class="muted">${r.fait + 1} / ${r.fait + r.file.length} · ${esc(chemin.join(" › "))}</p>
+        <section class="flash"><p class="q">${esc(question)}</p>${r.montre ? `<div class="r pec-content">${maReponse}${pecRecallAnswer(card)}</div>` : ""}</section>
+        ${r.montre ? `<div class="notes4">${PEC_GRADES.map((label, grade) => `<button data-a="seance-pec-note" data-g="${grade}">${label}<span>${grade===0?libelleRetour(r,current):pecTimeLabel(intervals[grade])}</span></button>`).join("")}</div><button class="btn ghost block" data-a="maitrise">Je maîtrise</button>` :
           ecrire + '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
     }
     const c = toutesCartes().find((x) => x.id === current);
     if (!c) { r.file.shift(); return vRev(); }
-    const pv = C.FSRS.preview(store.cards[c.id], day()).map((n,i)=>espacement(c.id,i+1,n));
+    const pv = r.round?.includes(current)?[1,1,1,1]:C.FSRS.preview(store.cards[c.id], day()).map((n,i)=>espacement(c.id,i+1,n));
     return `${tete}<p class="muted">${r.daily ? `${r.fait + 1} / ${r.fait + r.file.length}` : `Encore ${r.file.length} carte${r.file.length > 1 ? "s" : ""}`} · ${c.miniOrdo ? "Mini-ordonnance" : esc(D.NOTIONS[c.notion] || "Mes cartes")}</p>
     <section class="flash"><p class="q">${esc(c.recto)}</p>${r.montre ? `<div class="r">${maReponse}${verso(c)}${c.sources?.length ? `<p class="small">${sources(c.sources)}</p>` : ""}${exempleOrdo(c)}</div>` : ""}</section>
-    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${estDouleur(c.id) ? fmtJ(Math.max(3, pv[g - 1])) : g === 1 && !r.daily && !r.seul ? "tout de suite" : fmtJ(pv[g - 1])}</span></button>`).join("")}</div><button class="btn ghost block" data-a="maitrise">Je maîtrise</button><p class="small">À revoir si un point essentiel manque. Difficile si tu as hésité ou oublié un détail. Correct si tu as retrouvé les points clés. Facile si tu les as retrouvés sans hésiter. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : ecrire + '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
+    ${r.montre ? `<div class="notes4">${[["À revoir", 1], ["Difficile", 2], ["Correct", 3], ["Facile", 4]].map(([t, g]) => `<button data-a="rev-note" data-g="${g}">${t}<span>${g===1 ? libelleRetour(r,current) : fmtJ(pv[g-1])}</span></button>`).join("")}</div><button class="btn ghost block" data-a="maitrise">Je maîtrise</button><p class="small">À revoir si un point essentiel manque. Difficile si tu as hésité ou oublié un détail. Correct si tu as retrouvé les points clés. Facile si tu les as retrouvés sans hésiter. <button class="lien" data-a="carte-edit" data-id="${c.id}">Modifier cette carte</button></p>` : ecrire + '<button class="btn primary block" data-a="rev-montrer">Voir la réponse</button>'}`;
   }
 
   /* ---------- Cartes : parcourir, trier, modifier, ajouter ---------- */
@@ -6745,6 +6817,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     const previous = historique.copies[cle];
     if (previous) copie.precedente = { jour: previous.jour ?? Math.floor(previous.fin / 86400000), note: previous.note };
     historique.copies[cle] = copie;
+    planning.completed(copie.sujet);
     historique.active = null;
     S.epreuve.copie = cle;
     S.epreuve.confirme = false;
@@ -6835,6 +6908,7 @@ for (const med of NEUROPSY_PH3.drugs) {
         ${resultatsRecents([last, copy?.precedente])}</div>`;
     };
     return `<header><h1>Examens</h1><p class="muted">PH5 · premier semestre et préparation à l’oral de 6e année</p></header>
+      <button class="card tap" data-plan="today"><span class="tile">${ic("examens")}</span><b class="grow">Mon planning</b>${ic("chevron")}</button>
       ${active ? `<section class="card stack"><h2>Simulation en cours</h2>
         <p class="muted">Reprends ta copie ou annule la simulation pour choisir un autre sujet.</p>
         <button class="btn primary block" data-a="epreuve-reprendre">Reprendre ma simulation</button>
@@ -6955,7 +7029,21 @@ for (const med of NEUROPSY_PH3.drugs) {
 
   /* ---------- Rendu ---------- */
   const app = document.getElementById("app");
+  const planning = creerPlanning({
+    app, state:()=>store, esc, ic, fiches:FICHES_COURS, ordos:D.ORDOS,
+    savePlan:()=>{save();return stockageOk}, onPlan:()=>S.tab==="planning"&&!S.rev,
+    open:target=>{
+      if(target.startsWith("f/")){
+        S.pecMode="cours";S.tab="fiches";S.rev=null;
+        A["fiche-ouvrir"]({id:target.slice(2)});
+      }else if(target.startsWith("o/")){
+        const id=target.slice(2);
+        A["ordo-open"]({id});
+      }else if(["planning","examens","cas","ordonnances","cartes"].includes(target))A.tab({t:target});
+    }
+  });
   function vue() {
+    if(S.tab==="planning" && !S.rev)return planning.view();
     if (S.rev) return vRev();
     if (S.tab === "ordonnances" && S.clinique && S.cas) return vCas();
     if (S.tab === "ordonnances" && S.cr) return vCourrier();
@@ -6969,17 +7057,22 @@ for (const med of NEUROPSY_PH3.drugs) {
     return vAccueil();
   }
   function espacement(id,g,intervalle) {
+    if(g<=2)return 1;
     const precedent=store.cards[id];
     if(g>=3 && precedent && store.reviews.findLast(r=>r.id===id)?.g>=3)
       intervalle=Math.max(intervalle,Math.ceil((precedent.due-precedent.last)*1.5));
-    return estDouleur(id)?Math.max(3,intervalle):intervalle;
+    return Math.max(1,intervalle);
   }
   function tirerExercice(liste,kind) {
     const autres=liste.filter(x=>x.id!==store.dernierTirage?.[kind]);
     const pool=autres.length?autres:liste;
     const inedits=pool.filter(x=>!dernier(kind,x.id));
     const difficiles=pool.filter(x=>{const a=dernier(kind,x.id);return a && (a.score<a.max||a.horsGrille?.length);});
-    const candidats=difficiles.length && (!inedits.length||Math.random()<0.4)?difficiles:inedits.length?inedits:pool;
+    let candidats=difficiles.length && (!inedits.length||Math.random()<0.4)?difficiles:inedits.length?inedits:pool;
+    if(kind==="cas"){
+      const cibles=candidats.filter(c=>prioriteCas(c.id));
+      if(cibles.length&&Math.random()<0.7)candidats=cibles;
+    }
     const id=candidats[Math.floor(Math.random()*candidats.length)].id;
     store.dernierTirage={...store.dernierTirage,[kind]:id}; save();
     return id;
@@ -7068,7 +7161,7 @@ for (const med of NEUROPSY_PH3.drugs) {
       if(a.kind==="cas"){
         const bon=x.options.find(o=>o.correct),choix=x.options.find(o=>o.id===a.choix);
         const oublis=x.questions.filter(q=>a.oublis?.includes(q.id));
-        html=(oublis.length?"<b>Questions oubliées</b>"+ulf(oublis.map(q=>q.q)):"")+
+        html=(a.proposition?"<p>Ta proposition · "+esc(a.proposition)+"</p>":"")+(oublis.length?"<b>Questions oubliées</b>"+ulf(oublis.map(q=>q.q)):"")+
           (choix&&!choix.correct?`<p>${fmt(choix.texte)} — ${fmt(choix.pourquoi)}</p>`:"")+`<p>${fmt(x.hypothese.attendu)}</p><p>${fmt(bon.texte)} · ${fmt(bon.pourquoi)}</p><p class="small">${statut(x.statut)} ${esc(x.note)} ${refs(x.sources)}</p>`;
       } else if(a.kind==="ordo"){
         html=x.problemes.map((p,i)=>{const d=a.details?.[i];return d?.score===d?.max && d?"":probleme(p);}).join("");
@@ -7089,28 +7182,58 @@ for (const med of NEUROPSY_PH3.drugs) {
     ${masquees.map(id=>lien("maitrise",id,"Réactiver · "+(pecRecallCatalog().cards.get(id.slice(4))?.title||"Carte PEC"))).join("")}</div></details>`;
   }
   const cleBrouillon="officina.exercice.v1";
-  function oublier(){try{localStorage.removeItem(cleBrouillon);}catch{}}
+  function identifiant(k,x){
+    return k==="rev"?"rev:"+(x.journee?"jour":x.seul?"erreurs":x.douleur?"douleur":x.fiche||x.libelle||"libre")
+      :[k,x.t||"",x.id].join(":");
+  }
+  function lireBrouillons(){
+    try{
+      const data=JSON.parse(localStorage.getItem(cleBrouillon));
+      return (Array.isArray(data)?data:data?.k?[data]:[]).filter(b=>b?.x&&b.k);
+    }catch{return []}
+  }
+  function ecrireBrouillons(list){
+    try{
+      if(!list.length)localStorage.removeItem(cleBrouillon);
+      else localStorage.setItem(cleBrouillon,JSON.stringify(list));
+    }catch{stockageOk=false}
+  }
+  function oublier(key){
+    ecrireBrouillons(key?lireBrouillons().filter(b=>identifiant(b.k,b.x)!==key):[]);
+  }
   function memoriser(){
     const k=S.rev?"rev":S.tab==="cas"&&!S.clinique?"cas":S.tab==="ordonnances"?S.clinique?"cas":S.cr?"cr":S.ordo?"ordo":S.ordoVue==="doses"?"dose":"":"";
     const x=S[k];
     if(!x)return;
-    if(x.saved||x.fait===true||x.file?.length===0)return oublier();
-    try{localStorage.setItem(cleBrouillon,JSON.stringify({k,x:{...x,cor:undefined}}));}catch{}
+    const key=identifiant(k,x);
+    if(x.saved||x.fait===true||x.file?.length===0)return oublier(key);
+    if(k==="rev"&&x.journee&&x.day!==day())return;
+    const others=lireBrouillons().filter(b=>identifiant(b.k,b.x)!==key&&!(b.x.journee&&b.x.day!==day()));
+    ecrireBrouillons([{k,x:{...x,cor:undefined}},...others]);
   }
-  function brouillon(){
-    try{
-      const {k,x}=JSON.parse(localStorage.getItem(cleBrouillon));
-      if(k==="rev"){
-        const ids=new Set(cartesActives().map(c=>c.id)),pec=pecRecallCatalog().cards;
-        x.file=x.file.filter(id=>ids.has(id)||(id.startsWith("pec:")&&pec.has(id.slice(4))&&!store.maitrise[id]));
-        if(x.file.length)return {k,x};
-      }
-      if(k==="cas"&&D.CAS.some(c=>c.id===x.id)||k==="ordo"&&D.ORDOS.some(o=>o.id===x.id)||k==="dose"&&D.DOSES.some(d=>d.id===x.id)||k==="cr"&&EXO[x.t]?.liste().some(c=>c.id===x.id))return {k,x};
-    }catch{}
+  function brouillons(){
+    const valid=[];
+    for(const {k,x} of lireBrouillons()){
+      if(k==="rev"&&Array.isArray(x.file)){
+        if(x.journee&&(x.day!==day()||!store.dailyPlan?.file?.length))continue;
+        const old=x.file[0];
+        x.file=x.file.filter(id=>typeof id==="string"&&questionActive(id));
+        if(old!==x.file[0]){x.reponse="";x.montre=false}
+        if(!x.file.length)continue;
+      }else if(!(k==="cas"&&D.CAS.some(c=>c.id===x.id)||k==="ordo"&&D.ORDOS.some(o=>o.id===x.id)||k==="dose"&&D.DOSES.some(d=>d.id===x.id)||k==="cr"&&EXO[x.t]?.liste().some(c=>c.id===x.id)))continue;
+      valid.push({k,x,key:identifiant(k,x)});
+    }
+    return valid;
   }
+  function brouillon(key){return brouillons().find(b=>!key||key===b.key)}
   function reprendreLocal(){
-    const b=brouillon();
-    return b?`<div class="row"><button class="btn grow" data-a="reprendre">Reprendre · ${({rev:"Cartes",cas:"Cas",ordo:"Ordonnance",dose:"Calcul",cr:"Rédaction"})[b.k]}</button><button class="chip" data-a="oublier">Abandonner</button></div>`:"";
+    const list=brouillons().filter(b=>!b.x.journee);
+    const ligne=({k,x,key})=>{
+      const label=({rev:x.libelle||"Cartes",cas:"Cas",ordo:"Ordonnance",dose:"Calcul",cr:"Rédaction"})[k];
+      const nom=x.aveugle||x.mystere?"Sujet mystère":k==="ordo"?D.ORDOS.find(o=>o.id===x.id)?.titre:k==="cas"?D.CAS.find(c=>c.id===x.id)?.titre:FICHES_COURS.find(c=>c.id===x.fiche)?.title;
+      return '<div class="row"><button class="btn grow draft" data-a="reprendre" data-key="'+esc(key)+'">Reprendre · '+esc(label)+(nom?'<small>'+esc(nom)+'</small>':'')+'</button><button class="chip" data-a="oublier" data-key="'+esc(key)+'">Abandonner</button></div>';
+    };
+    return !list.length?"":ligne(list[0])+(list.length>1?'<details class="stack"><summary>Autres brouillons ('+(list.length-1)+')</summary>'+list.slice(1).map(ligne).join("")+'</details>':"");
   }
 
   function render(haut) {
@@ -7118,7 +7241,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     const home = S.tab === "accueil" && !S.rev;
     if (home && !homeVisible) autreReflexe();
     homeVisible = home;
-    app.innerHTML = `<main id="contenu" tabindex="-1">${vue()}</main><nav class="tabs" aria-label="Sections">${TABS.map((t) => `<button data-a="tab" data-t="${t}" ${S.tab === t && !S.rev ? 'aria-current="page"' : ""}>${ic(t)}${TAB_LABEL[t]}</button>`).join("")}</nav>`;
+    app.innerHTML = `<main id="contenu" tabindex="-1">${vue()}</main><nav class="tabs" aria-label="Sections">${TABS.map((t) => `<button data-a="tab" data-t="${t}" ${(S.tab === t || S.tab==="planning" && t==="examens") && !S.rev ? 'aria-current="page"' : ""}>${ic(t)}${TAB_LABEL[t]}</button>`).join("")}</nav>`;
     if (haut) window.scrollTo(0, 0);
   }
   // Un cycle local indépendant des notes et de la sauvegarde de progression.
@@ -7147,6 +7270,15 @@ for (const med of NEUROPSY_PH3.drugs) {
     const card = app.querySelector(".home-reflex");
     if (card) card.outerHTML = homeReflex();
   }
+  let dateAccueil=day();
+  function actualiserJour(){
+    if(day()===dateAccueil)return;
+    dateAccueil=day();
+    if(homeVisible)render();
+  }
+  window.addEventListener("focus",actualiserJour);
+  document.addEventListener?.("visibilitychange",actualiserJour);
+  setInterval(actualiserJour,30000);
   let suspended = false;
   window.addEventListener("pagehide", () => { suspended = true; });
   window.addEventListener("pageshow", e => {
@@ -7163,13 +7295,17 @@ for (const med of NEUROPSY_PH3.drugs) {
     S.rev.montre = false;
     S.rev.reponse = "";
     S.rev.fait++;
+    if(S.rev.journee && S.rev.day===day()){
+      const {day:date,file,fait,initial,round}=S.rev;
+      store.dailyPlan={day:date,file:file.slice(),fait,initial,round};
+    }
     marquerJour(); save(); render(true);
   }
 
   /* ---------- Actions ---------- */
   const A = {
-    "reprendre":()=>{
-      const b=brouillon(); if(!b)return;
+    "reprendre":(d={})=>{
+      const b=brouillon(d.key); if(!b)return;
       const {k,x}=b;
       S.cas=S.ordo=S.cr=S.dose=null;
       S.clinique=k==="cas"&&!!dossiersCliniques[x.id];
@@ -7179,7 +7315,14 @@ for (const med of NEUROPSY_PH3.drugs) {
       if(k==="ordo"&&x.phase==="correction") x.cor=C.corrigerOrdo(ordoCourante(),x.flags);
       render(true);
     },
-    "oublier":()=>{oublier(); S.cas=S.ordo=S.dose=S.cr=null; S.clinique=false; render();},
+    "oublier":d=>{
+      const b=brouillon(d.key);
+      if(!b||!confirm("Supprimer ce brouillon ?"))return;
+      oublier(b.key);
+      if(S[b.k]&&identifiant(b.k,S[b.k])===b.key)S[b.k]=null;
+      if(!S.cas)S.clinique=false;
+      render();
+    },
     "maitrise":d=>{
       const id=d.id||S.rev?.file[0]; if(!id)return;
       if(store.maitrise[id]) delete store.maitrise[id];
@@ -7384,9 +7527,13 @@ for (const med of NEUROPSY_PH3.drugs) {
     filtre: (d) => { S.filtre.niveau = +d.n; render(); },
     dom: (d) => { S.filtre.dom = d.n || null; render(); },
     "ordo-vue": (d) => { S.ordoVue = d.v; S.dose = null; render(true); },
-    "cr-open": (d) => { const t = d.t || "courriers"; aller("ordonnances"); S.ordoVue = t; S.cr = { t, id: d.id, phase: "redaction", txt: "", coche: {}, err: "", saved: false }; render(true); },
-    "dose-open": (d) => { aller("ordonnances"); S.ordoVue = "doses"; S.dose = { id: d.id, val: "", fait: false, err: "" }; render(true); },
-    "dose-close": () => { oublier(); S.dose = null; render(true); },
+    "cr-open": (d) => { const t = d.t || "courriers";
+      const b=brouillon("cr:"+t+":"+d.id);if(b)return A.reprendre({key:b.key});
+      S.ordo=S.dose=null;aller("ordonnances"); S.ordoVue = t; S.cr = { t, id: d.id, phase: "redaction", txt: "", coche: {}, err: "", saved: false }; render(true); },
+    "dose-open": (d) => {
+      const b=brouillon("dose::"+d.id);if(b)return A.reprendre({key:b.key});
+      S.cr=S.ordo=null;aller("ordonnances"); S.ordoVue = "doses"; S.dose = { id: d.id, val: "", fait: false, err: "" }; render(true); },
+    "dose-close": () => { memoriser(); S.dose = null; render(true); },
     "dose-ok": () => {
       const x = D.DOSES.find((y) => y.id === S.dose.id), v = nombre(S.dose.val);
       if (v === null) { S.dose.err = "Entrez un nombre (la virgule est acceptée)."; return render(); }
@@ -7394,7 +7541,7 @@ for (const med of NEUROPSY_PH3.drugs) {
       store.attempts.push({ kind: "dose", id: x.id, day: day(), score: bon, max: 1, val: v, details: [{ notion: "dose-calcul", score: bon, max: 1, trouve: !!bon }] });
       marquerJour(); save(); S.dose.fait = true; S.dose.err = ""; render(true);
     },
-    "cr-close": () => { oublier(); S.cr = null; render(true); },
+    "cr-close": () => { memoriser(); S.cr = null; render(true); },
     "cr-voir": () => { if (S.cr.txt.trim().length < (S.cr.t === "qroc" ? 15 : 40)) { S.cr.err = "Écrivez votre réponse avant de voir la correction."; return render(); } S.cr.err = ""; S.cr.phase = "correction"; render(true); },
     "cr-crit": (d) => { if (S.cr.saved) return; S.cr.coche[d.c] = !S.cr.coche[d.c]; S.cr.err = ""; render(); },
     "cr-save": () => {
@@ -7403,10 +7550,16 @@ for (const med of NEUROPSY_PH3.drugs) {
       store.attempts.push({ kind: e.kind, id: c.id, day: day(), score, max: crit.length, txt: S.cr.txt, details: [{ notion: e.notion(c), score, max: crit.length, trouve: score / crit.length >= 0.7 }] });
       marquerJour(); save(); S.cr.saved = true; render();
     },
-    "ordo-open": (d) => { S.clinique = false; S.cr = null; aller("ordonnances"); S.ordo = { id: d.id, aveugle:!!d.aveugle, phase: "analyse", flags: [], ouvert: null, draft: draftVide(), err: "", auto: {}, saved: false, confirmVide: false }; render(true); },
-    "ordo-close": () => { oublier(); S.ordo = null; render(true); },
-    "ligne-open": (d) => { S.ordo.ouvert = S.ordo.ouvert === d.l ? null : d.l; S.ordo.draft = draftVide(); S.ordo.err = ""; S.ordo.confirmVide = false; render(); },
-    "ligne-close": () => { S.ordo.ouvert = null; S.ordo.err = ""; render(); },
+    "ordo-open": (d) => {
+      const b=brouillon("ordo::"+d.id);if(b)return A.reprendre({key:b.key});
+      S.ordoVue="ordos";S.clinique = false; S.cr = null; aller("ordonnances"); S.ordo = { id: d.id, aveugle:!!d.aveugle, phase: "analyse", flags: [], ouvert: null, draft: draftVide(), err: "", auto: {}, saved: false, confirmVide: false }; render(true); },
+    "ordo-close": () => { memoriser(); S.ordo = null; render(true); },
+    "ligne-open": (d) => {
+      const x=S.ordo;x.brouillons??={};
+      if(x.ouvert)x.brouillons[x.ouvert]=x.draft;
+      x.ouvert=x.ouvert===d.l?null:d.l;
+      x.draft=x.brouillons[x.ouvert]||draftVide(); S.ordo.err = ""; S.ordo.confirmVide = false; render(); },
+    "ligne-close": () => { if(S.ordo.ouvert)(S.ordo.brouillons??={})[S.ordo.ouvert]=S.ordo.draft; S.ordo.ouvert = null; S.ordo.err = ""; render(); },
     "draft-cat": (d) => { S.ordo.draft.cat = d.n; S.ordo.draft.sfpc = d.n === "3" ? null : d.n; S.ordo.err = ""; render(); },
     "draft-sfpc": (d) => { S.ordo.draft.sfpc = d.n; S.ordo.err = ""; render(); },
     "draft-inter": (d) => { S.ordo.draft.inter = d.n; S.ordo.err = ""; render(); },
@@ -7420,6 +7573,7 @@ for (const med of NEUROPSY_PH3.drugs) {
       if (!f.inter) { S.ordo.err = "Choisissez l'intervention."; return render(); }
       if (!f.priorite) { S.ordo.err = "Indiquez la priorité."; return render(); }
       S.ordo.flags.push({ ligne: d.l, sfpc: f.sfpc, inter: f.inter, partenaires: f.partenaires.slice(), priorite: f.priorite, note: f.note.trim() });
+      if(S.ordo.brouillons)delete S.ordo.brouillons[d.l];
       S.ordo.ouvert = null; S.ordo.draft = draftVide(); S.ordo.err = ""; S.ordo.confirmVide = false; render();
     },
     "flag-del": (d) => { S.ordo.flags.splice(+d.i, 1); render(); },
@@ -7433,6 +7587,7 @@ for (const med of NEUROPSY_PH3.drugs) {
       if (manque) { S.ordo.err = "Évaluez votre mécanisme et votre conduite pour chaque problème trouvé."; return render(); }
       const sc = C.scoreOrdo(S.ordo.cor, S.ordo.auto);
       store.attempts.push({ kind: "ordo", id: S.ordo.id, horsGrille:S.ordo.cor.nonAttendus.map(f=>f.ligne), day: day(), score: sc.score, max: sc.max, details: sc.details });
+      planning.completed(S.ordo.id);
       marquerJour(); save(); S.ordo.saved = true; S.ordo.err = ""; render();
     },
     "archives-pec": () => {
@@ -7443,6 +7598,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     },
     "cas-open": (d) => {
       if (!casDisponible(store, d.id)) return;
+      const b=brouillon("cas::"+d.id);if(b)return A.reprendre({key:b.key});
       S.clinique = Boolean(dossiersCliniques[d.id]);
       if (S.clinique && !d.retour) {
         S.ordoVue = "clinique";
@@ -7451,7 +7607,9 @@ for (const med of NEUROPSY_PH3.drugs) {
       }
       aller(S.clinique ? "ordonnances" : "cas");
       S.cas = { id: d.id, mystere:!!d.mystere, retourDossier: d.retour === "dossier", etape: 1, posees: [], hyp: "", option: null, hypAuto: null, err: "", saved: false }; render(true); },
-    "cas-close": () => { oublier(); S.clinique = false; S.cas = null; render(true); },
+    "cas-close": () => { memoriser(); S.clinique = false; S.cas = null; render(true); },
+    "cas-suite":()=>{S.cas.etape=2;S.cas.err="";render(true);},
+    "cas-equivalence":d=>{S.cas.equivalence=d.v;S.cas.err="";render();},
     "cas-q": (d) => { if (!S.cas.posees.includes(d.q)) S.cas.posees.push(d.q); S.cas.err = ""; render(); },
     "cas-opt": (d) => { S.cas.option = d.o; S.cas.err = ""; render(); },
     "cas-auto": (d) => { S.cas.hypAuto = d.v; S.cas.err = ""; render(); },
@@ -7459,14 +7617,16 @@ for (const med of NEUROPSY_PH3.drugs) {
       const k = S.cas;
       if (k.etape === 2 && !k.posees.length) { k.err = "Posez au moins une question avant de continuer."; return render(); }
       if (k.etape === 3 && !k.hyp.trim()) { k.err = "Écrivez votre hypothèse, même en quelques mots."; return render(); }
+      if(k.etape===4&&k.option==="autre"&&!k.proposition?.trim()){k.err="Indique ta proposition et justifie-la avant de comparer.";return render();}
       if (k.etape === 4 && !k.option) { k.err = "Choisissez une décision."; return render(); }
       k.err = ""; k.etape++; render(true);
     },
     "cas-save": () => {
       const k = S.cas;
       if (!k.hypAuto) { k.err = "Évaluez votre hypothèse avant d'enregistrer."; return render(); }
-      const sc = C.scoreCas(casCourant(), k.posees, k.hypAuto, k.option);
-      store.attempts.push({ kind: "cas", id: k.id, oublis:casCourant().questions.filter(q=>q.attendue&&!k.posees.includes(q.id)).map(q=>q.id), choix:k.option, day: day(), score: sc.score, max: sc.max, details: sc.details });
+      if(k.option==="autre"&&!k.equivalence){k.err="Compare ta conduite avec la réponse de référence.";return render();}
+      const sc=scoreEntretien(casCourant(),k);
+      store.attempts.push({ kind: "cas", id: k.id, oublis:casCourant().questions.filter(q=>q.attendue&&!k.posees.includes(q.id)).map(q=>q.id), choix:k.option,proposition:k.proposition,equivalence:k.equivalence, day: day(), score: sc.score, max: sc.max, details: sc.details });
       marquerJour(); save(); k.saved = true; k.err = ""; render();
     },
     "ph3-agrandir": (d) => {
@@ -7512,26 +7672,39 @@ for (const med of NEUROPSY_PH3.drugs) {
     "cls-close": () => { S.cls = null; S.hl = null; S.comparaison=null; render(true); },
     "cartes-cls": (d) => { aller("cartes"); Object.assign(S.cartes, { drug: "cls:" + d.id, etat: "toutes", q: "", ouvert: null, edit: null }); render(true); },
     "refl-autre": () => { refreshHome(); app.querySelector('[data-a="refl-autre"]').focus({preventScroll:true}); },
-    "seance-du-jour": () => { S.rev = { file: fileSeanceDuJour(), daily: true, montre: false, fait: 0 }; render(true); },
+    "seance-du-jour": lancerJour,
+    "mini":()=>entrainementCourt("mini"),
+    "apprendre":d=>entrainementCourt("cours",d.id),
     "seance-pec-note": (d) => {
       const r = S.rev, grade = Number(d.g);
       if (!r?.daily || !r.montre || !r.file[0]?.startsWith("pec:") || !Number.isInteger(grade) || grade < 0 || grade > 3) return;
       const id = r.file.shift().slice(4);
-      store.pecRecall = { ...store.pecRecall, [id]: pecSchedule(store.pecRecall?.[id], grade, Date.now()) };
+      const state=pecSchedule(store.pecRecall?.[id],grade,Date.now());
+      if(grade<=1 || r.round?.includes("pec:"+id)){
+        state.days=1;state.due=new Date(new Date().setHours(24,0,0,0)).getTime();
+      }
+      store.pecRecall={...store.pecRecall,[id]:state};
+      noterRetour("pec:"+id,grade===0);
       finirCarteRevision();
     },
     "rev-douleur": ({theme}={}) => { S.rev = { douleur:theme || true, file:cartesDouleur(theme), montre:false, fait:0, reponse:"" }; render(true); },
     "rev-start": () => A["seance-du-jour"](),
-    "rev-close": () => { oublier(); aller(S.rev.douleur ? "cartes" : S.rev.seul ? "progres" : "accueil"); render(true); },
+    "rev-close": () => {
+      const r=S.rev;memoriser();
+      if(r.fiche){S.rev=null;S.tab="fiches";return A["fiche-ouvrir"]({id:r.fiche});}
+      aller(r.douleur?"cartes":r.seul?"progres":"accueil");render(true);
+    },
     "rev-montrer": () => { S.rev.montre = true; render(); },
     "rev-note": (d) => {
+      if(!S.rev?.montre||!S.rev.file.length||S.rev.file[0].startsWith("pec:")||![1,2,3,4].includes(+d.g))return;
       const g = +d.g, id = S.rev.file.shift();
       const jour = day();
       const suivi = C.FSRS.review(store.cards[id], g, jour);
       suivi.due = jour + espacement(id,g,suivi.due-jour);
       store.cards[id] = suivi;
       store.reviews.push({ id, g, day: jour });
-      if (g === 1 && !S.rev.daily && !S.rev.seul && !estDouleur(id)) S.rev.file.push(id);
+      if(S.rev.round?.includes(id))suivi.due=jour+1;
+      noterRetour(id,g===1);
       finirCarteRevision();
     },
     passage: () => passage(app.querySelector('[data-a="passage"]')),
@@ -7572,7 +7745,7 @@ for (const med of NEUROPSY_PH3.drugs) {
     },
     "sv-exporter": () => { exporter(); },
     "sv-reset": () => { S.outil = { mode: "reset" }; render(); },
-    "sv-reset-ok": () => { store = { ...vide(), exams: exams() }; save(); S.outil = { msg: "Progression effacée." }; render(); },
+    "sv-reset-ok": () => { oublier(); S.cas=S.ordo=S.dose=S.cr=null; S.clinique=false;store = { ...vide(), exams: exams() }; save(); S.outil = { msg: "Progression effacée." }; render(); },
     "sv-annuler": () => { S.outil = null; render(); }
   };
   app.addEventListener("click", (e) => { const el = e.target.closest("[data-a]"); if (el && A[el.dataset.a]) A[el.dataset.a](el.dataset, el); });
@@ -7610,7 +7783,8 @@ for (const med of NEUROPSY_PH3.drugs) {
       return;
     }
     const k = e.target.dataset.i, v = e.target.value;
-    if (k === "draft-note") S.ordo.draft.note = v;
+    if(k==="proposition")S.cas.proposition=v;
+    else if (k === "draft-note") S.ordo.draft.note = v;
     else if (k === "cas-hyp") S.cas.hyp = v;
     else if (k === "cr-txt") S.cr.txt = v;
     else if (k === "dose-val") S.dose.val = v;
@@ -7704,17 +7878,18 @@ for (const med of NEUROPSY_PH3.drugs) {
 
   const depuisHash = () => {
     const h = decodeURIComponent((location.hash || "").slice(1));
+    if(h==="planning" && S.tab!=="planning")planning.reset();
     if (!h && S.tab !== "accueil") { S.tab = "accueil"; S.rev = null; render(true); return; }
-    if (h===S.tab && S.rev) return;
+    if (h===S.tab && (S.rev || h==="planning")) return;
     if (h.startsWith("fiches/")) { if (S.pecMode === "jour") S.pecMode = "cours"; const id = h.slice(7); if (FICHES_COURS.some(f=>f.id===id)) { S.tab="fiches"; S.ficheCours=id; S.rev=null; render(true); } return; }
-    if (h === "progres" || TABS.includes(h)) { S.tab=h; S.ficheCours=null; S.rev=null; render(true); }
+    if (h === "planning" || h === "progres" || TABS.includes(h)) { S.tab=h; S.ficheCours=null; S.rev=null; render(true); }
   };
   window.addEventListener("hashchange", depuisHash);
   window.addEventListener("popstate", depuisHash);
   let ficheTouch = null;
   app.addEventListener("touchstart", e => { if (S.tab !== "fiches" || !S.ficheCours || e.touches.length !== 1) { ficheTouch=null; return; } const t=e.touches[0]; ficheTouch=t.clientX < 28 ? {x:t.clientX,y:t.clientY} : null; }, {passive:true});
   app.addEventListener("touchend", e => { if (!ficheTouch || !S.ficheCours || !e.changedTouches.length) return; const t=e.changedTouches[0], dx=t.clientX-ficheTouch.x,dy=t.clientY-ficheTouch.y; ficheTouch=null; if(dx>85 && Math.abs(dy)<Math.abs(dx)*0.65) { S.ficheCours=null; history.replaceState({officinaFiche:null},"","#fiches"); render(true); } }, {passive:true});
-  const h0 = decodeURIComponent((location.hash || "").slice(1)); if (h0 === "progres" || TABS.includes(h0)) S.tab = h0; else if (h0.startsWith("fiches/") && FICHES_COURS.some(f=>f.id===h0.slice(7))) { S.tab="fiches"; S.ficheCours=h0.slice(7); }
+  const h0 = decodeURIComponent((location.hash || "").slice(1)); if (h0 === "planning" || h0 === "progres" || TABS.includes(h0)) S.tab = h0; else if (h0.startsWith("fiches/") && FICHES_COURS.some(f=>f.id===h0.slice(7))) { S.tab="fiches"; S.ficheCours=h0.slice(7); }
   app.addEventListener("toggle", (e) => {
     if (S.pecMode === "jour" && e.target.matches("details[data-pec-card]") && !e.target.open) pecRefreshQueue();
   }, true);

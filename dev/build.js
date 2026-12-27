@@ -51,6 +51,7 @@ ${strip(r("medicaments-exercices.js"))}
 ${r("medicaments-ph5.js")}
 ${r("vigilances.js")}
 ${r("revisions.js")}
+${r("planning.js")}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>
 </html>
@@ -72,7 +73,12 @@ fs.writeFileSync(path.join(__dirname, "dist", "index.html"), html);
 console.log("dist/index.html", html.length, "caractères");
 // 2. Application installable (dépôt GitHub) : le site à la racine, les sources dans dev/
 const site = path.join(__dirname, "site"); fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(site, { recursive: true });
-fs.writeFileSync(path.join(site, "index.html"), page(true));
+// La PWA charge les modules existants dans le même ordre que la version portable.
+const scripts=Array.from(page.toString().matchAll(/r\("([^"]+\.js)"\)/g),m=>m[1]);
+const modular=page(true).replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="dev/src/styles.css?v=8">')
+  .replace(/<script>\n[\s\S]*?<\/script>/,()=>scripts.map(name=>'<script defer src="dev/src/'+name+'?v=8"></script>').join('\n'));
+if(!scripts.includes("planning.js")||scripts.at(-1)!=="ui.js"||modular.length>10000)throw Error("Modules manquants");
+fs.writeFileSync(path.join(site, "index.html"), modular);
 for (const f of fs.readdirSync(path.join(__dirname, "pwa"))) fs.copyFileSync(path.join(__dirname, "pwa", f), path.join(site, f));
 for (const target of [site, path.join(__dirname, "dist")]) {
   for (const asset of ["neuropsy-ph3.js", "neuropsy-ph3.css", "assets"]) {
