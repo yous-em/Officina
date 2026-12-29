@@ -14,7 +14,7 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
   const clean = (x,n=350) => typeof x==="string" ? x.trim().slice(0,n) : "";
   const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,9);
   const courseMap = {
-    "P-01":"sevrage","P-02":"voyage","P-03":"ophtalmo","P-04":"dermato","P-05":"sport","P-06":"anxiete","P-07":"urgence","P-08":"menopause","P-09":"menopause",
+    "P-01":"sevrage","P-02":"voyage","P-03":"ophtalmo","P-04":"dermato","P-05":"sport","P-06":"anxiete","P-07":"urgence","P-08":"menopause","P-09":"sgum","C-40":"grossesse-freppel",
     "D-12":"mucoviscidose","D-13":"osteoporose","D-14":"goutte","D-15":"inf-gyn","D-16":"glaucome-dmla","D-17":"anemies","D-18":"bipolaire","D-19":"hbp","D-20":"avc-ait","D-21":"osteite-fagnoni",
     "DE-22":"mucoviscidose","DE-23":"osteoporose","DE-24":"goutte","DE-25":"inf-gyn","DE-26":"glaucome-dmla","DE-28":"bipolaire","DE-29":"hbp","DE-30":"avc-ait","DE-31":"osteite-fagnoni"
   };
@@ -49,8 +49,9 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
       p.notes[day.date]=day.note;
       for(const t of day.items){
         const id=t.id, c=passages.get(id), ord=/^ordobank-(o\d+)$/.exec(id);
-        const fiche=/otologie/i.test(t.label)?"ophtalmo":c && courseMap[c.id];
-        const link=ord?"o/"+ord[1]:fiche?"f/"+fiche:/^Dermato/i.test(t.label)?"f/dermato":t.kind==="O"?(/^Comptoir/.test(t.label)?"cas":/^Commentaire/.test(t.label)?"examens":"ordonnances"):t.kind==="C"||t.kind==="PE"?"examens":"";
+        const fiche=/^fin-dermato-/.test(id)?"dermato":/otologie/i.test(t.label)?"ophtalmo":c && courseMap[c.id];
+        const linkedCase=/^cas-cadot-(o6[3-6])$/.exec(id);
+        const link=linkedCase&&ordos.some(o=>o.id===linkedCase[1])?"o/"+linkedCase[1]:ord?"o/"+ord[1]:fiche?"f/"+fiche:/^Dermato/i.test(t.label)?"f/dermato":t.kind==="O"?(/^Comptoir/.test(t.label)?"cas":/^Commentaire/.test(t.label)?"examens":"ordonnances"):t.kind==="C"||t.kind==="PE"?"examens":"";
         p.tasks.push({id,date:day.date,label:t.label,archive:t.archive,pass:!!c,done:done.has(id),group:labels[t.kind]||"Autre",link});
         seen.add(id);
       }
@@ -73,7 +74,8 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
     const prev=all().find(x=>x.source===p.source);
     if(prev){
       const before=new Map(prev.tasks.map(t=>[t.id,t]));
-      for(const t of p.tasks)if(before.has(t.id))t.done=before.get(t.id).done;
+      const additions=new Set(Array.isArray(raw.newlyConfirmed)?raw.newlyConfirmed:[]);
+      for(const t of p.tasks)if(before.has(t.id))t.done=before.get(t.id).done||(t.done&&additions.has(t.id));
       p.tasks.push(...prev.tasks.filter(t=>t.id.startsWith("perso-")&&!p.tasks.some(x=>x.id===t.id)));
       p.key=prev.key;
     }
@@ -111,10 +113,20 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
       <strong>${s.total?(next?s.done+" sur "+s.total+" aujourd’hui":"Journée terminée"):"Journée libre"}</strong>
       <span class="pl-next">${esc(next?.label.split(" · ").at(-1)||(next?"":p.title)||p.notes[d]||p.title)}</span></span>${ic("chevron")}</button>`;
   }
+  // Résoudre aussi les anciens suivis enregistrés, sans toucher à leurs coches.
+  function target(t){
+    const link=t.link||"";
+    if(t.id.startsWith("perso-"))return link;
+    if((!link||link==="examens") && (/^C-40:/.test(t.id)||/fr[ée]pp?el.*grossesse|médicaments à risque (?:et|pour la) grossesse/i.test(t.label)))return "f/grossesse-freppel";
+    if(/^P-09:/.test(t.id)&&link==="f/menopause")return "f/sgum";
+    if(/^DE-28:/.test(t.id)&&link==="f/bipolaire"&&ordos.some(o=>o.id==="o59"))return "o/o59";
+    return link;
+  }
   function action(t){
-    if(t.link.startsWith("o/")&&ordos.some(o=>o.id===t.link.slice(2)))return "Ouvrir";
-    if(t.link.startsWith("f/")&&fiches.some(f=>f.id===t.link.slice(2)))return "Fiche";
-    return ({"cas":"Cas","examens":"Examens","ordonnances":"Ordos","cartes":"Cartes"})[t.link]||"";
+    const link=target(t);
+    if(link.startsWith("o/")&&ordos.some(o=>o.id===link.slice(2)))return "Ouvrir";
+    if(link.startsWith("f/")&&fiches.some(f=>f.id===link.slice(2)))return "Fiche";
+    return ({"cas":"Cas","examens":"Examens","ordonnances":"Ordos","cartes":"Cartes"})[link]||"";
   }
   function row(p,t){
     const i=p.tasks.indexOf(t),link=action(t);
@@ -227,7 +239,7 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
       case "jump":date=clamp(p,button.dataset.day);follow=false;break;
       case "prev":case "next":date=clamp(p,iso(number(date)+(a==="prev"?-1:1)));follow=date===now();break;
       case "today":follow=true;break;
-      case "link":open(p.tasks[index].link);return;
+      case "link":open(target(p.tasks[index]));return;
     }
     redraw();
   });
@@ -285,7 +297,7 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
   function completed(id){
     const p=active(),d=now();
     if(!p||d<p.from||d>p.to)return;
-    const task=visible(p,d).find(t=>t.link==="o/"+id&&!t.done);
+    const task=visible(p,d).find(t=>target(t)==="o/"+id&&!t.done);
     if(task)task.done=true;
   }
   function restore(o){
@@ -297,7 +309,7 @@ function creerPlanning({ app, state, savePlan, esc, ic, fiches, ordos, open, onP
   }
   function liensDuJour(prefix){
     const p=active();
-    return p?visible(p,now()).filter(t=>!t.done&&t.link?.startsWith(prefix)).map(t=>t.link.slice(2)):[];
+    return p?visible(p,now()).filter(t=>!t.done&&target(t).startsWith(prefix)).map(t=>target(t).slice(2)):[];
   }
   return {view,home,completed,restore,reset,coursDuJour:()=>liensDuJour("f/"),ordosDuJour:()=>liensDuJour("o/")};
 }
