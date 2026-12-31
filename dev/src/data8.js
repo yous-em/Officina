@@ -202,7 +202,7 @@ ORDOS.push(
     L("l3", "Cholécalciférol 400 UI / calcium 500 mg", "1 sachet le midi", "", "Médecin"),
     L("l4", "Fumarate ferreux 66 mg", "1 comprimé matin et soir", "", "Médecin"),
     L("l5", "Dapagliflozine 10 mg", "1 comprimé le midi", "", "Médecin"),
-    L("l6", "Metformine 500 mg", "1 comprimé 3 fois par jour", "", "Médecin"),
+    L("l6", "Metformine 500 mg", "1 comprimé 3 fois par jour", "", "Médecin", "metformine"),
     L("l7", "Sacubitril/valsartan 49/51 mg", "1 comprimé 2 fois par jour", "", "Médecin"),
     L("l8", "Fidaxomicine 200 mg (Difficlir)", "1 comprimé le soir", "5 jours", "Médecin")],
   problemes: [
@@ -215,7 +215,7 @@ ORDOS.push(
       mecanisme: ["Posologie usuelle de l'AMM : **200 mg deux fois par jour, 10 jours**", "Ici : 200 mg une fois par jour, 5 jours", "**Sous-traitement** d'une infection à *Clostridioides difficile*, récidive"],
       conduite: "Faire confirmer la posologie au prescripteur.",
       statut: "a_verifier", note: "Point non relevé dans l'ED ; posologie de l'AMM écrite de mémoire, à vérifier sur le RCP (un schéma prolongé existe aussi).", sources: ["edFagnoni"] })],
-  sansProbleme: ["Faux piège : les selles noires. Le fer colore les selles en noir, c'est attendu. Mais des selles noires, collantes, malodorantes, avec malaise ou pâleur font penser à un saignement digestif : consulter.", "Clostridioides difficile après l'amoxicilline : diarrhée, parfois sanglante (rouge), pas noire.", "Fer et calcium à distance : ici, fer matin et soir, calcium le midi, c'est bien.", "Il pourrait manquer un antialdostérone, mais sans kaliémie ni fonction rénale on ne peut pas conclure."],
+  sansProbleme: ["Complément de révision · Si l’insuffisance cardiaque est confirmée, la dapagliflozine peut protéger le cœur même si l’HbA1c est à la cible. Son association à la metformine ne prouve donc pas un déséquilibre glycémique. Vérifier le DFG et l’hydratation, surtout en cas de diarrhée.", "Faux piège : les selles noires. Le fer colore les selles en noir, c'est attendu. Mais des selles noires, collantes, malodorantes, avec malaise ou pâleur font penser à un saignement digestif : consulter.", "Clostridioides difficile après l'amoxicilline : diarrhée, parfois sanglante (rouge), pas noire.", "Fer et calcium à distance : ici, fer matin et soir, calcium le midi, c'est bien.", "Il pourrait manquer un antialdostérone, mais sans kaliémie ni fonction rénale on ne peut pas conclure."],
   patientDire: "Gonflement du visage, des lèvres, de la langue, gêne pour respirer : 15. Fer : selles noires normales. Aller au bout du Difficlir.",
   retenir: "Ajout de sacubitril/valsartan : toujours vérifier que l'IEC a été arrêté (36 heures avant).",
   rappels: ["lettre-prescripteur"] },
