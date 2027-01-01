@@ -218,19 +218,43 @@ F({ id: "varenicline", nom: "Agonistes partiels nicotiniques", spe: "psy", sous:
   cin: ["Peu métabolisée, élimination **rénale** ; peu d'interactions"] });
 
 /* ================= Endocrinologie, diabète ================= */
+Object.assign(SRC, {
+  hasDt2: { label: "HAS 2024 · DT2, R.59 et R.64–67", url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/strategie_therapeutique_du_patient_vivant_avec_un_diabete_de_type_2_-_recommandations.pdf#page=20" },
+  sfdDt2: { label: "SFD 2025 · Stratégies du DT2, avis 8 à 14", url: "https://doi.org/10.1016/j.mmm.2025.10.002" },
+  consensusDt2: { label: "ADA/EASD 2026 · Consensus DT2", url: "https://doi.org/10.2337/dci26-0141" },
+  adaDt2: { label: "ADA 2027 · Chap. 9, publié en décembre 2026", url: "https://doi.org/10.2337/dc27-S009" },
+  rcpGlucophage: { label: "RCP Glucophage 500 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68583940/extrait" },
+  rcpStagid: { label: "RCP Stagid 700 mg", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61232102/extrait" }
+});
+const sourcesStrategieDT2 = ["hasDt2", "sfdDt2", "consensusDt2", "adaDt2"];
+const placeMetformine = [
+  "**Diabète de type 2 chez l’adulte · HAS 2024** — La metformine reste le premier choix médicamenteux habituel pour abaisser la glycémie. Maintenir les mesures sur l’alimentation et l’activité physique.",
+  "**Risque cardiovasculaire faible ou modéré, IMC < 30 kg/m², sans atteinte cardiaque ou rénale** — Si l’HbA1c reste au-dessus de la cible après 3 à 6 mois de ces mesures, la metformine seule convient généralement, sauf contre-indication ou intolérance (SFD 2025).",
+  "**Insuffisance cardiaque stable ou maladie rénale chronique** — La SFD propose d’emblée metformine + gliflozine (iSGLT2) si les deux sont utilisables. La gliflozine protège le cœur et les reins même si l’HbA1c est à la cible.",
+  "**Risque cardiovasculaire élevé ou très élevé, ou athérosclérose avérée** — La SFD propose d’associer d’emblée à la metformine un traitement au bénéfice cardiovasculaire démontré, notamment un iSGLT2 ou un agoniste du récepteur du GLP-1.",
+  "**Obésité** — Si la perte de poids est prioritaire, la SFD envisage dès le départ d’associer la metformine à un agoniste du GLP-1 ou à un double agoniste GIP/GLP-1.",
+  "**Hyperglycémie majeure au diagnostic** — À partir de 10 % d’HbA1c, demander un avis spécialisé. En présence de polyurie, de soif intense ou d’une perte de poids involontaire, une insulinothérapie est généralement nécessaire (SFD).",
+  "**ADA 2027 · publication du 14 décembre 2026** — En cas de maladie cardiovasculaire athéroscléreuse ou de risque élevé, un iSGLT2 ou un agoniste du GLP-1 au bénéfice démontré peut être choisi en première intention, quelle que soit l’HbA1c. En cas d’insuffisance cardiaque, privilégier un iSGLT2.",
+  "**À retenir pour l’ordonnance** — Quand une protection cardiaque ou rénale est indiquée, inutile d’attendre l’échec de la metformine. Son absence ne suffit pas à conclure à une erreur (ADA/EASD 2026). Vérifier l’indication et le DFG pour chaque molécule."
+];
+const reinMetformine = "Glucophage chez l’adulte · plafonds selon le DFG (mL/min) — **≥ 60** → 3 000 mg/j, **45–59** → 2 000 mg/j, **30–44** → 1 000 mg/j, **< 30** → contre-indiqué.";
+const contrasteMetformine = "**Contraste iodé intravasculaire** — Selon le RCP, suspendre avant ou au moment de l’examen. Reprendre au moins 48 h après, uniquement si la fonction rénale a été réévaluée et jugée stable.";
+const deshydratationMetformine = "**Déshydratation** (diarrhée importante, vomissements ou apports hydriques insuffisants) → suspendre temporairement la metformine et contacter un professionnel de santé.";
+
 F({ id: "biguanides", nom: "Biguanides", spe: "endocrino", sous: "Insulinosensibilisateurs",
+  statut: "partiel", note: "Actualisation du 31/12/2026 · Stratégie du DT2 et précautions de la metformine. Les doses indiquées concernent le chlorhydrate chez l’adulte.",
   mols: [["Metformine", "Glucophage, Stagid"]],
-  refl: ["Metformine : **pendant ou à la fin des repas** (tolérance digestive) ; ne donne pas d'hypoglycémie seule.", "Injection de produit de contraste iodé, chirurgie, déshydratation : **suspendre** la metformine (sur avis), reprendre 48 heures après si la fonction rénale est stable."],
-  meca: ["Production hépatique de glucose (**néoglucogenèse**) ↓ (via l'AMPK, la chaîne respiratoire)", "Sensibilité à l'insuline ↑ (muscle), absorption intestinale du glucose ↓", "→ glycémie ↓ **sans hypoglycémie** ni prise de poids"],
-  ind: ["**Diabète de type 2** : 1re intention (avec les règles hygiéno-diététiques)"],
-  poso: [["Metformine", "Début **500 mg × 1-2**, augmentation progressive ; 2 000-3 000 mg/j au maximum ; clairance 30-45 : 1 000 mg/j au maximum", "2 à 3×/j, **pendant ou en fin de repas**", "PO"]],
-  adm: ["Augmentation **progressive** sur plusieurs semaines (digestif)"],
-  ci: ["**Insuffisance rénale** (clairance inférieure à 30 mL/min)", "Situations à risque d'**acidose lactique** : déshydratation, infection grave, choc, insuffisance hépatique, alcoolisme, insuffisance cardiaque ou respiratoire décompensée", "Produits de contraste iodés (suspension)"],
-  inter: [["asdec", "Alcool", "**Acidose lactique**"], ["pe", "Produits de contraste iodés", "Insuffisance rénale → acidose lactique"], ["pe", "AINS, IEC, diurétiques", "Insuffisance rénale (surveillance)"]],
-  gr: ["pe", "Possible dans certaines situations ; l'**insuline** reste la référence.", "pe", "Passage faible ; utilisable."],
-  ei: ["**Diarrhée**, nausées, douleurs abdominales, goût métallique (début)", "Carence en **vitamine B12** au long cours"],
-  eiG: ["**Acidose lactique** (rare, grave) : douleurs musculaires, abdominales, dyspnée, malaise"],
-  surv: ["**Clairance de la créatinine** au moins une fois par an (plus si sujet âgé)", "HbA1c, vitamine B12 si neuropathie ou anémie"],
+  refl: ["**Metformine seule en premier chez tout le monde ?** Non. En cas de DT2 avec insuffisance cardiaque stable, une gliflozine peut être indiquée dès le départ, même si l’HbA1c est à la cible.", "Metformine **pendant ou à la fin des repas** pour limiter les troubles digestifs. Très faible risque d’hypoglycémie en monothérapie.", deshydratationMetformine],
+  meca: ["Diminution de la production hépatique de glucose, notamment de la **néoglucogenèse**", "Amélioration de la sensibilité musculaire à l’insuline", "Baisse de la glycémie sans stimulation directe de la sécrétion d’insuline"],
+  ind: placeMetformine,
+  poso: [["Glucophage", "500 ou 850 mg par prise", "2 à 3 fois/j au début si DFG ≥ 90 mL/min", "PO"]],
+  adm: ["Prendre pendant ou en fin de repas. Adapter progressivement après 10 à 15 jours selon glycémie et tolérance.", reinMetformine, "Si DFG 30–59, évaluer le risque d’acidose lactique et commencer au plus à la moitié du plafond. Répartir 3 g/j en 3 prises.", "**Stagid 700 mg** contient de l’embonate de metformine. Les doses de chlorhydrate (Glucophage) ne se transposent pas mg pour mg.", contrasteMetformine, "Chirurgie sous anesthésie générale, rachidienne ou péridurale → interruption lors de l’intervention. Reprise sur avis médical après au moins 48 h, alimentation orale reprise et fonction rénale recontrôlée stable."],
+  ci: ["**DFG < 30 mL/min**", "Acidose métabolique aiguë, précoma diabétique", "Déshydratation, infection grave, choc, hypoxie, insuffisance cardiaque décompensée, insuffisance hépatique, intoxication alcoolique aiguë ou alcoolisme"],
+  inter: [["asdec", "Alcool", "Risque d’acidose lactique, surtout en cas d’excès"], ["pe", "Contraste iodé intravasculaire", "Atteinte rénale → accumulation → acidose lactique"], ["pe", "AINS, IEC, diurétiques", "Surveiller la fonction rénale"]],
+  gr: ["pe", "Sur décision spécialisée, en complément ou en alternative à l’insuline si nécessaire.", "asdec", "Allaitement non recommandé selon le RCP de Glucophage. Évaluer le bénéfice et le risque avec le prescripteur."],
+  ei: ["**Diarrhée**, nausées, douleurs abdominales, modification du goût", "Baisse de la **vitamine B12** ou carence, surtout à forte dose et au long cours"],
+  eiG: ["**Acidose lactique** très rare mais grave. Dyspnée, crampes, douleurs abdominales et fatigue intense → arrêt et prise en charge urgente."],
+  surv: ["**DFG** avant initiation, puis au moins une fois par an. Tous les 3 à 6 mois chez le sujet âgé ou à risque d’aggravation rénale.", "HbA1c, vitamine B12 si anémie ou neuropathie et surveillance régulière si risque de carence"],
   cin: ["Non métabolisée, élimination **rénale** inchangée"],
   asso: ["Avec une gliptine : Janumet, Velmetia, Galvus-met (Eucreas)…", "Avec une gliflozine : Xigduo, Synjardy"] });
 
@@ -271,7 +295,8 @@ F({ id: "aglp1", nom: "Agonistes du récepteur du GLP-1", spe: "endocrino", sous
   mols: [["Sémaglutide", "Ozempic (SC hebdomadaire), Rybelsus (oral) ; Wegovy (obésité)"], ["Dulaglutide", "Trulicity"], ["Liraglutide", "Victoza ; Saxenda (obésité)"], ["Exénatide", "Byetta, Bydureon"], ["Tirzépatide (agoniste GIP + GLP-1)", "Mounjaro"]],
   refl: ["Agoniste du GLP-1 : nausées au début → **petits repas**, s'arrêter dès la satiété ; douleur abdominale violente → **pancréatite** à éliminer.", "Stylos neufs au **réfrigérateur** ; en cours d'utilisation, selon la notice (souvent à température ambiante quelques semaines).", "Rybelsus : **à jeun**, avec **120 mL d'eau au maximum**, 30 minutes avant de manger, boire ou prendre d'autres médicaments."],
   meca: ["Stimulation du récepteur du **GLP-1** → insuline ↑, glucagon ↓ **selon la glycémie**", "**Vidange gastrique ↓**, satiété ↑ (hypothalamus) → **perte de poids**", "Bénéfice **cardiovasculaire** démontré (sémaglutide, dulaglutide, liraglutide)"],
-  ind: ["Diabète de type 2 (surtout avec maladie cardiovasculaire ou obésité)", "**Obésité** (Wegovy, Saxenda, Mounjaro selon AMM et prise en charge)"],
+  src: sourcesStrategieDT2, statut: "partiel", note: "Place dans le traitement du DT2 actualisée le 31/12/2026. Vérifier les autres rubriques dans le RCP de chaque spécialité.",
+  ind: ["Diabète de type 2 avec maladie athéroscléreuse établie. Un agoniste du GLP-1 au bénéfice cardiovasculaire démontré peut être proposé dès le départ, sans attendre l’échec de la metformine.", "**Obésité** (Wegovy, Saxenda, Mounjaro selon AMM et prise en charge)"],
   poso: [["Sémaglutide SC (Ozempic)", "**0,25 mg** puis 0,5 mg, 1 mg (2 mg)", "**1×/semaine**", "SC"], ["Sémaglutide oral (Rybelsus)", "3 mg puis 7 mg, 14 mg", "1×/j, à jeun", "PO"], ["Dulaglutide", "0,75-4,5 mg", "1×/semaine", "SC"], ["Liraglutide", "0,6 puis 1,2-1,8 mg (diabète)", "1×/j", "SC"], ["Tirzépatide", "2,5 mg puis paliers de 2,5 mg jusqu'à 15 mg", "1×/semaine", "SC"]],
   adm: ["Injection SC (abdomen, cuisse, bras), n'importe quel moment de la journée (même jour chaque semaine pour les hebdomadaires)", "Paliers d'au moins **4 semaines**"],
   ci: ["Diabète de type 1, acidocétose", "Antécédent de **pancréatite**", "Antécédent personnel ou familial de **cancer médullaire de la thyroïde**, NEM2 (à vérifier selon la molécule)", "Gastroparésie sévère"],
@@ -286,7 +311,8 @@ F({ id: "gliflozines", nom: "Inhibiteurs du SGLT2 (gliflozines)", spe: "endocrin
   mols: [["Dapagliflozine", "Forxiga"], ["Empagliflozine", "Jardiance"], ["Canagliflozine", "Invokana (commercialisation à vérifier)"]],
   refl: ["Gliflozine : **hygiène intime** (mycoses génitales) ; bien boire ; **suspendre** en cas de maladie aiguë, déshydratation, chirurgie, jeûne (acidocétose).", "Acidocétose sous gliflozine possible **même avec une glycémie normale** : nausées, douleurs abdominales, essoufflement → urgence."],
   meca: ["Inhibition du **SGLT2** du tube proximal → réabsorption du glucose ↓ → **glycosurie**", "→ glycémie ↓ (indépendamment de l'insuline), perte calorique et de poids", "Natriurèse, effets hémodynamiques → **protection cardiaque et rénale**"],
-  ind: ["Diabète de type 2", "**Insuffisance cardiaque** (quelle que soit la fraction d'éjection)", "**Maladie rénale chronique** (dapagliflozine, empagliflozine)"],
+  src: sourcesStrategieDT2, statut: "partiel", note: "Place dans le traitement du DT2 actualisée le 31/12/2026. Vérifier les autres rubriques dans le RCP de chaque spécialité.",
+  ind: ["Diabète de type 2 avec insuffisance cardiaque ou maladie rénale chronique. Si indiquée, la gliflozine peut être introduite précocement même si l’HbA1c est à la cible, avec ou sans metformine selon le terrain.", "**Insuffisance cardiaque** (quelle que soit la fraction d'éjection)", "**Maladie rénale chronique** (dapagliflozine, empagliflozine)"],
   poso: [["Dapagliflozine", "**10 mg**", "1×/j", "PO"], ["Empagliflozine", "**10 mg** (25 mg dans le diabète)", "1×/j", "PO"], ["Canagliflozine", "100-300 mg", "1×/j", "PO"]],
   adm: ["Le matin, avec ou sans repas", "Efficacité **glycémique** ↓ quand la clairance baisse (mais bénéfice cardio-rénal conservé)"],
   ci: ["Diabète de type 1 (sauf exceptions)", "Antécédent d'**acidocétose**"],

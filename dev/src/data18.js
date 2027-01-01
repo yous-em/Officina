@@ -18,6 +18,7 @@ Object.assign(SRC, {
 });
 Object.assign(DOMAINES, { pneumo: { label: "Pneumologie" }, gyneco: { label: "Gynécologie" } });
 Object.assign(NOTIONS, {
+  "dt2-strategie": "Diabète de type 2 · choix du traitement",
   "avc": "AVC : prévention secondaire et anticoagulation",
   "goutte": "Goutte : crise et traitement de fond",
   "muco": "Mucoviscidose",
@@ -51,10 +52,10 @@ Object.assign(DRUGS, {
     conseils: ["Prise **à heure fixe**, carnet de suivi", "INR après toute modification de traitement", "Saignement, urines rouges, selles noires : consulter"],
     statut: "partiel", note: "Points de l'ED AVC ; à relire sur le RCP de Coumadine.", sources: ["edAvc", "rcpBase"] },
   metformine: { dci: "Metformine", classe: "Antidiabétique, biguanide", domaine: "endocrino",
-    poso: ["500 mg deux fois par jour au départ, jusqu'à 2 à 3 g/j", "**Adapter à la fonction rénale** ; contre-indiquée sous 30 mL/min"],
-    alertes: ["Troubles digestifs fréquents", "**Acidose lactique** (rare) : insuffisance rénale, déshydratation", "**Produit de contraste iodé** : arrêt"],
-    conseils: ["Au cours ou à la fin du repas, toujours de la même façon", "Pas d'hypoglycémie seule", "Vomissements, diarrhée importante : prévenir"],
-    statut: "partiel", note: "Points des ED Meloux et AVC ; seuils rénaux à relire sur le RCP.", sources: ["edAvc", "rcpBase"] },
+    poso: ["Glucophage, adulte avec DFG ≥ 90 mL/min — début habituel à 500 ou 850 mg par prise, 2 ou 3 fois/j. Ajuster après 10 à 15 jours.", reinMetformine],
+    alertes: ["**Acidose lactique** en cas d’accumulation, notamment si insuffisance rénale aiguë.", contrasteMetformine],
+    conseils: ["Pendant ou à la fin du repas. Augmenter progressivement pour limiter les diarrhées.", deshydratationMetformine],
+    sources: [...sourcesStrategieDT2, "rcpGlucophage", "rcpStagid", "edAvc"] },
   alfuzosine: { dci: "Alfuzosine", classe: "Alpha-1 bloquant à visée urologique", domaine: "geriatrie",
     poso: ["**10 mg LP** une fois par jour, après le repas du soir"],
     alertes: ["**Hypotension orthostatique**, surtout avec les antihypertenseurs", "Syndrome de l'iris flasque (chirurgie de la cataracte)"],
@@ -163,18 +164,18 @@ detailF("warfarine", "partiel", NOTE_L11 + "dose initiale, liste des interaction
   surveillance: ["**INR** régulier et après chaque changement de traitement", "Signes de saignement", "Carnet de suivi"],
   cinetique: ["Absorption complète", "**Forte liaison à l'albumine** (déplacement par d'autres médicaments)", "Métabolisme hépatique (**CYP2C9**) : nombreuses interactions", "Demi-vie d'environ **40 heures**"]
 });
-detailF("metformine", "partiel", NOTE_L11 + "seuils rénaux exacts, délai de reprise après produit de contraste.", {
-  identite: [["Spécialités", "Glucophage, Stagid, génériques ; associations (Janumet, Velmetia avec la sitagliptine)"], ["Classe", "**Biguanide**"], ["Délivrance", "Liste II"], ["Formes", "Comprimés à 500, 850 et 1 000 mg"], ["Conservation", "Pas de condition particulière"]],
-  mecanisme: ["**Diminue la production hépatique** de glucose", "Augmente la **sensibilité à l'insuline** des muscles", "Retarde l'absorption intestinale du glucose", "**Pas d'hypoglycémie** en monothérapie"],
-  indications: ["**Diabète de type 2**, en première intention"],
-  posologies: [["Début", "500 mg deux fois par jour (tolérance digestive)"], ["Maximum", "2 à 3 g/j selon la spécialité"], ["Insuffisance rénale", "Dose réduite ; **contre-indiquée sous 30 mL/min**"]],
-  plafonds: [["Clairance 30 à 45 mL/min", "Dose réduite (à relire)"]],
-  administration: ["Au cours ou à la fin des repas", "Toujours de la même façon (l'alimentation modifie l'absorption)"],
-  ci: ["**Insuffisance rénale sévère** (moins de 30 mL/min)", "Acidocétose, situation à risque d'**hypoxie** (insuffisance cardiaque ou respiratoire décompensée)", "Insuffisance hépatique, alcoolisme aigu", "**Produit de contraste iodé** : arrêt le jour de l'examen, reprise 48 h après (contrôle rénal)"],
+detailF("metformine", "partiel", "DT2 · 31/12/2026 — Premier choix fréquent pour la glycémie. Si le cœur ou les reins nécessitent une protection, le traitement adapté peut commencer sans attendre l’échec de la metformine. Voir Indications.", {
+  identite: [["Spécialités", "Glucophage et génériques, Stagid (sel différent), Janumet avec sitagliptine"], ["Classe", "**Biguanide**"], ["Délivrance", "Glucophage · Liste I"], ["Formes", "Glucophage 500, 850 et 1 000 mg. Stagid 700 mg d’embonate."]],
+  mecanisme: ["**Diminue la production hépatique** de glucose", "Améliore la sensibilité à l’insuline des muscles", "Très faible risque d’hypoglycémie en monothérapie"],
+  indications: placeMetformine,
+  posologies: [["Glucophage · adulte, DFG ≥ 90 mL/min", "500 ou 850 mg, 2 à 3 fois/j au début. Adapter après 10 à 15 jours."], ["Fonction rénale", reinMetformine], ["DFG 30–59 mL/min", "Évaluer les facteurs de risque d’acidose lactique et débuter au plus à la moitié du plafond."]],
+  plafonds: [],
+  administration: ["Au cours ou à la fin des repas. Fractionner en 3 prises pour 3 g/j.", deshydratationMetformine, contrasteMetformine],
+  ci: ["**DFG < 30 mL/min**", "Acidose métabolique aiguë, précoma diabétique, déshydratation, infection grave, choc, hypoxie dont insuffisance cardiaque décompensée", "Insuffisance hépatique, intoxication alcoolique aiguë, alcoolisme"],
   interactions: [["pe", "**Produits de contraste iodés**", "Acidose lactique en cas d'insuffisance rénale induite"], ["apec", "Diurétiques, AINS, IEC", "Altération rénale"], ["asdec", "**Alcool**", "Acidose lactique"]],
-  grossesse: { g: "pe", gTexte: "L'insuline reste la référence ; la metformine peut être poursuivie selon le diabétologue (à vérifier sur le CRAT).", a: "ok", aTexte: "Possible.", f: "Sans objet." },
-  ei: { frequents: ["**Diarrhée, nausées**, goût métallique"], rares: ["**Carence en vitamine B12** au long cours"], graves: ["**Acidose lactique** (rare, grave)"], classe: "" },
-  surveillance: ["**Fonction rénale** au moins une fois par an (plus chez l'âgé)", "HbA1c", "Vitamine B12 au long cours"],
+  grossesse: { g: "pe", gTexte: "Si nécessaire, en complément ou en alternative à l’insuline sur décision spécialisée.", a: "asdec", aTexte: "Allaitement non recommandé selon le RCP de Glucophage. Évaluer le bénéfice et le risque avec le prescripteur.", f: "Sans objet." },
+  ei: { frequents: ["**Diarrhée, nausées**, goût métallique", "Baisse de la vitamine B12 ou carence"], rares: [], graves: ["**Acidose lactique** très rare, urgence"], classe: "" },
+  surveillance: ["DFG avant initiation, puis au moins annuel ou tous les 3 à 6 mois si sujet âgé ou à risque de dégradation rénale", "HbA1c", "Vitamine B12 si anémie ou neuropathie, régulièrement si risque de carence"],
   cinetique: ["Pas de métabolisme", "**Élimination rénale** inchangée : accumulation en insuffisance rénale", "Demi-vie d'environ 6 heures"]
 });
 detailF("alfuzosine", "partiel", NOTE_L11 + "niveau exact de l'interaction avec les antihypertenseurs, contre-indications.", {
@@ -487,9 +488,9 @@ ORDOS.push(
       conduite: "Rechercher l'indication (RGO, antécédent d'ulcère) ; à défaut, proposer une déprescription progressive. S'il est gardé : le matin.",
       statut: "verifie", note: FAG, sources: ["edAvc"] }),
     PB({ id: "p4", titre: "Metformine : fonction rénale et imagerie", lignes: ["l3"], cle: ["l3"], niveau: "apec", notion: "surveillance-bio", sfpc: ["10"], interv: ["4"],
-      mecanisme: ["Élimination **rénale** : le **DFG** manque", "**Produit de contraste iodé** : arrêt le jour de l'examen, reprise 48 h après", "D'où le choix d'une **IRM** ici selon l'ED"],
-      conduite: "Demander le DFG ; vérifier l'arrêt et la reprise de la metformine autour des examens injectés.",
-      statut: "verifie", note: FAG, sources: ["edAvc"] })],
+      mecanisme: ["Le **DFG** manque. À 1 500 mg/j, le plafond serait dépassé si le DFG était de 30 à 44 mL/min.", contrasteMetformine, "L’ED rapporte une IRM. Vérifier la nature du produit injecté avant d’appliquer la consigne liée à l’iode."],
+      conduite: "Demander le DFG et vérifier les consignes de l’équipe pour l’interruption et la reprise. En phase aiguë, ne jamais retarder l’imagerie urgente pour cette vérification.",
+      statut: "verifie", note: FAG, sources: ["edAvc", "rcpGlucophage"] })],
   sansProbleme: ["Paracétamol 1 g × 3 : posologie correcte.", "Ramipril, amlodipine : HTA ; macrogol : constipation.", "Correction des notes d'ED : la thrombolyse est contre-indiquée quand l'INR est **supérieur** à 1,7 ; avec 1,6 elle reste possible (les notes écrivent l'inverse). À vérifier sur le RCP de l'altéplase."],
   patientDire: "Anticoagulant tous les jours à la même heure, avec ses contrôles. Se lever doucement. Saignement, selles noires : consulter. Faiblesse d'un côté, trouble de la parole : 15.",
   retenir: "Un AVC sous AVK doit faire regarder l'INR : sous la cible, c'est un sous-dosage (observance, interactions, alimentation)." },
@@ -872,6 +873,18 @@ ORDOS.push(
 
 /* ---------- Cartes ---------- */
 CARDS.push(
+  { id: "dt2-metformine-place", notion: "dt2-strategie", drug: "metformine",
+    recto: "DT2 sans complication, risque cardiovasculaire faible, IMC 26. Après 4 mois de mesures sur le mode de vie, l’HbA1c reste légèrement au-dessus de la cible. Quel premier médicament proposer ?",
+    cle: "**Metformine seule** en général, si elle est tolérée et que le DFG le permet.",
+    points: [["Justification", "Efficace sur l’HbA1c, peu coûteuse, très faible risque d’hypoglycémie seule. Maintenir les mesures sur le mode de vie."], ["Piège", "La monothérapie initiale n’est pas systématique. Rechercher une indication de protection cardiovasculaire ou rénale."]] },
+  { id: "dt2-metformine-ic", notion: "dt2-strategie", drug: "metformine",
+    recto: "DT2 sous metformine, insuffisance cardiaque stable, HbA1c à la cible. Pourquoi ajouter de la dapagliflozine ?",
+    cle: "Pour **réduire le risque d’hospitalisation pour insuffisance cardiaque**, même quand la glycémie est équilibrée.",
+    points: [["Choix", "La gliflozine est indiquée pour le cœur indépendamment de l’HbA1c. Inutile d’attendre l’échec de la metformine."], ["Metformine", "Elle peut être maintenue si l’insuffisance cardiaque est stable, avec surveillance cardiaque et rénale, en l’absence de contre-indication."]] },
+  { id: "dt2-metformine-rein", notion: "dt2-strategie", drug: "metformine",
+    recto: "Glucophage 500 mg matin, midi et soir. DFG à 38 mL/min. Peux-tu valider la posologie ?",
+    cle: "**Non.** Les 1 500 mg/j prescrits dépassent le plafond de 1 000 mg/j pour ce DFG.",
+    points: [["Conduite", "Vérifier la date et l’évolution du DFG. Contacter le prescripteur pour adapter avant validation."], ["Repères", reinMetformine]] },
   { id: "k52", notion: "avc", drug: "warfarine", recto: "Patient sous warfarine pour une FA, AVC avec INR à 1,6 : interprétation ?", cle: "**Sous-dosage** (cible 2 à 3) : anticoagulation insuffisante",
     points: [["Chercher", "Observance, interactions (inducteurs), alimentation"], ["Reprise", "Après imagerie, si déglutition sûre ; AOD à discuter"]] },
   { id: "k53", notion: "goutte", drug: "colchicine", recto: "Colchicine dans la crise de goutte : schéma, contre-indication rénale, signal d'alarme ?", cle: "**1 mg puis 0,5 mg 1 h après** · CI si clairance **< 30 mL/min** · **diarrhée**",
