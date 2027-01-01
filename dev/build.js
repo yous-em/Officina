@@ -54,6 +54,7 @@ ${r("vigilances.js")}
 ${r("revisions.js")}
 ${r("freppel.js")}
 ${r("planning.js")}
+${r("commentaires.js")}
 ${r("ui.js")}</script>${pwa ? PWA_SW : ""}
 </body>
 </html>
@@ -77,8 +78,8 @@ console.log("dist/index.html", html.length, "caractères");
 const site = path.join(__dirname, "site"); fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(site, { recursive: true });
 // La PWA charge les modules existants dans le même ordre que la version portable.
 const scripts=Array.from(page.toString().matchAll(/r\("([^"]+\.js)"\)/g),m=>m[1]);
-const modular=page(true).replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="dev/src/styles.css?v=12">')
-  .replace(/<script>\n[\s\S]*?<\/script>/,()=>scripts.map(name=>'<script defer src="dev/src/'+name+'?v=12"></script>').join('\n'));
+const modular=page(true).replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="dev/src/styles.css?v=13">')
+  .replace(/<script>\n[\s\S]*?<\/script>/,()=>scripts.map(name=>'<script defer src="dev/src/'+name+'?v=13"></script>').join('\n'));
 if(!scripts.includes("planning.js")||scripts.at(-1)!=="ui.js"||modular.length>10000)throw Error("Modules manquants");
 fs.writeFileSync(path.join(site, "index.html"), modular);
 for (const f of fs.readdirSync(path.join(__dirname, "pwa"))) fs.copyFileSync(path.join(__dirname, "pwa", f), path.join(site, f));
