@@ -84,20 +84,28 @@ F({ id: "amiodarone", nom: "Antiarythmiques de classe III", spe: "cardio", sous:
   surv: ["**TSH** avant puis tous les 6 mois ; transaminases", "ECG (QT), kaliémie", "Radiographie pulmonaire si toux, essoufflement", "Examen ophtalmologique si troubles visuels"],
   cin: ["Amiodarone : **demi-vie très longue** (1 à 2 mois), stockage tissulaire → effets et interactions persistent des mois après l'arrêt", "Contient de l'**iode** (37 %)"] });
 
-F({ id: "classe1c", nom: "Antiarythmiques de classe Ic", spe: "cardio", sous: "Bloqueurs des canaux sodiques cardiaques",
+SRC.flecaineLP100 = { label: "RCP · Flécaïne LP 100 mg, rubriques 4.1 à 4.4 et 5.2", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64645960/extrait" };
+SRC.flecaineLI100 = { label: "RCP · Flécaïne 100 mg, comprimé", url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61264178/extrait" };
+SRC.faIc2024 = { label: "ESC 2024 · FA, cardioversion médicamenteuse", url: "https://doi.org/10.1093/eurheartj/ehae176" };
+SRC.esvIc2022 = { label: "ESC 2022 · Arythmies ventriculaires idiopathiques", url: "https://doi.org/10.1093/eurheartj/ehac262" };
+F({ id: "classe1c", src: ["flecaineLP100", "flecaineLI100", "faIc2024", "esvIc2022"], nom: "Antiarythmiques de classe Ic", spe: "cardio", sous: "Bloqueurs des canaux sodiques cardiaques",
   mols: [["Flécaïnide", "Flécaïne, Flécaïne LP"], ["Propafénone", "Rythmol"]],
-  refl: ["Flécaïnide : réservé au **cœur sain** (pas d'infarctus ancien ni d'insuffisance cardiaque) ; toujours associé à un freinateur du nœud AV en cas de flutter."],
-  meca: ["Blocage des canaux **sodiques** rapides → vitesse de conduction ↓ (QRS ↑)", "→ ré-entrées ↓ → maintien du rythme sinusal"],
-  ind: ["Fibrillation atriale paroxystique sur cœur sain (prévention des récidives, « pilule de poche »)", "Tachycardies supraventriculaires"],
-  poso: [["Flécaïnide", "100-200 mg/j ; LP 100-200 mg ; pilule de poche : 200-300 mg en une prise", "LI 2×/j ; LP 1×/j", "PO"], ["Propafénone", "450-900 mg/j", "3×/j", "PO"]],
-  adm: ["Débuter à l'hôpital ou sous surveillance ECG"],
+  refl: ["**Flécaïnide** · Vérifier l’indication. Une extrasystole ventriculaire (ESV) est un battement prématuré qui part d’un ventricule. Certaines ESV justifient ce traitement, même sans fibrillation atriale (FA).", "**Flécaïnide dans la FA** · Vérifier la présence d’un ralentisseur du nœud auriculo-ventriculaire (ex. bêtabloquant). Il limite le risque de flutter conduit 1:1, où chaque signal de l’oreillette atteint les ventricules."],
+  meca: ["Blocage des canaux **sodiques** rapides", "Ralentissement de la conduction électrique dans le cœur (élargissement du QRS)", "Peut interrompre certains circuits électriques anormaux"],
+  mecaNote: "**Conduction** = vitesse de propagation du signal. **Fréquence** = nombre de battements par minute. La flécaïnide ralentit la conduction sans ralentir systématiquement le pouls.",
+  ind: ["Tachycardies **supraventriculaires** documentées (oreillettes ou jonction auriculo-ventriculaire) nécessitant une prévention des récidives. Exemple : FA paroxystique, en l’absence de coronaropathie ou de cardiopathie structurelle significative."],
+  indS: [["Flécaïnide", "Troubles du rythme **ventriculaires** documentés, symptomatiques et invalidants, dont certaines **extrasystoles ventriculaires**. Traitement et prévention des récidives si la fonction ventriculaire gauche est préservée et en l’absence de coronaropathie."], ["Flécaïnide", "Prévention des chocs électriques chez certains porteurs de défibrillateur implantable."]],
+  poso: [["Flécaïnide", "Prévention des récidives supraventriculaires chez l’adulte : début usuel 50 mg × 2/j en libération immédiate (LI) ou 100 mg × 1/j en libération prolongée (LP). Maximum 300 mg/j", "LI 2×/j ; LP 1×/j", "PO"], ["Propafénone", "450-900 mg/j", "3×/j", "PO"]],
+  adm: ["Débuter à faible dose sous surveillance ECG."],
+  admS: [["Flécaïnide LP", "Une prise par jour, toujours dans les mêmes conditions par rapport aux repas. Chez le sujet âgé, début à 50–100 mg/j selon le profil. Vérifier la fonction rénale et l’ECG avant adaptation."], ["« Pilule de poche »", "Prise ponctuelle de flécaïnide à libération immédiate au début d’une crise de FA reconnue, pour rétablir le rythme normal. Réservée à certains patients avec crises rares, après essai surveillé à l’hôpital. Suivre le protocole du cardiologue avec ralentisseur du nœud AV. La dose unique de 200–300 mg citée par l’ESC ne doit jamais être improvisée ni ajoutée à la LP quotidienne."]],
   ci: ["**Cardiopathie ischémique**, antécédent d'infarctus", "**Insuffisance cardiaque**, altération de la fonction ventriculaire", "BAV, bloc de branche, maladie du sinus non appareillés", "Syndrome de Brugada"],
   inter: [["asdec", "Autres antiarythmiques", "Effets pro-arythmiques"], ["pe", "Inhibiteurs du CYP2D6 (paroxétine, fluoxétine, quinidine)", "Concentrations ↑"], ["pe", "Bêtabloquants", "Bradycardie, effet inotrope négatif"]],
   gr: ["pe", "Utilisable seulement si nécessaire.", "pe", "Passage dans le lait ; prudence."],
   ei: ["Vertiges, troubles visuels", "Nausées"],
-  eiG: ["**Effet pro-arythmique** (tachycardie ventriculaire), surtout sur cœur pathologique", "Flutter 1/1 (sans freinateur du nœud AV)", "Insuffisance cardiaque"],
-  surv: ["ECG (QRS), concentrations si insuffisance rénale"],
-  cin: ["Métabolisme par le **CYP2D6**"] });
+  eiG: ["**Effet pro-arythmique** = apparition ou aggravation d’un trouble du rythme sous traitement. Une arythmie peut être lente ou rapide, régulière ou irrégulière.", "**Bradycardie** (pouls trop lent) possible si le nœud sinusal fonctionne mal ou si certaines impulsions ne parviennent plus aux ventricules.", "**Tachycardie ventriculaire** (rythme rapide issu des ventricules) possible si le ralentissement de la conduction favorise un circuit en boucle, notamment sur une cicatrice d’infarctus. Même régulière, elle est anormale.", "**Flutter** : un signal électrique tourne en boucle, typiquement dans l’oreillette droite. La flécaïnide peut transformer une FA en flutter. Si la boucle ralentit, le nœud AV peut transmettre chaque signal. Exemple : 300/min dans les oreillettes et 150/min dans les ventricules (2:1), puis 200/min dans les deux (1:1).", "Insuffisance cardiaque"],
+  surv: ["ECG (largeur du QRS), fonction rénale et électrolytes. Palpitations rapides avec malaise, douleur thoracique ou essoufflement important → appeler le 15 ou le 112."],
+  cin: ["Le **CYP2D6** hépatique participe au métabolisme."],
+  cinS: [["Flécaïnide LP", "**Élimination surtout urinaire** du médicament et de ses métabolites. En 24 h, les reins éliminent environ 25 % de la dose sous forme inchangée. Chez le sujet âgé ou insuffisant rénal, l’élimination peut ralentir, avec un risque d’accumulation et de troubles du rythme. Vérifier la clairance de la créatinine, la dose et l’ECG (largeur du QRS)."]] });
 
 F({ id: "digitaliques", nom: "Digitaliques", spe: "cardio", sous: "Inhibiteurs de la pompe Na/K-ATPase",
   mols: [["Digoxine", "Digoxine Nativelle (comprimés, solution pédiatrique)"]],
